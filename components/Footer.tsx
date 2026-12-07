@@ -150,8 +150,10 @@ export default function Footer({ lang }: FooterProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isRtl = lang === 'fa' || lang === 'fa-af' || lang === 'ar';
+
   return (
-    <footer className="bg-[#141517] text-gray-400 border-t border-white/5 relative mt-auto">
+    <footer dir={isRtl ? 'rtl' : 'ltr'} className="bg-[#141517] text-gray-400 border-t border-white/5 relative mt-auto">
       {/* Main Footer Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">

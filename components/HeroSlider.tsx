@@ -95,6 +95,10 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
   const sliderRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  const isRtl = lang === 'fa' || lang === 'fa-af' || lang === 'ar';
+  const sliderFontFamily = isRtl
+    ? "'IRANSansWeb', 'shabnam', 'vazir', Tahoma, sans-serif"
+    : "'Montserrat', 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
   const texts = SLIDER_TEXTS[lang] || SLIDER_TEXTS.fa;
 
   const changeSlide = useCallback((dir: number) => {
@@ -135,7 +139,9 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
     <div
       ref={sliderRef}
       id="exir-hero-slider"
+      dir={isRtl ? 'rtl' : 'ltr'}
       data-active-slide={currentIdx + 1}
+      style={{ fontFamily: sliderFontFamily }}
       className="exir-slider-container relative w-full h-screen min-h-[620px] bg-[#1c1c1c] overflow-hidden select-none"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -157,13 +163,13 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
         #exir-hero-slider .exir-layers-box {
           position: absolute;
           top: 50%;
-          left: calc(50% - 356px);
+          left: max(360px, calc(50% - 320px));
           transform: translate(-50%, -50%);
           display: flex;
           flex-direction: column;
           align-items: center;
           gap: 14px;
-          max-width: min(680px, 88vw);
+          max-width: min(540px, 78vw);
           z-index: 10;
         }
 
@@ -178,31 +184,37 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
         }
 
         #exir-hero-slider .exir-layer-sub {
-          background: rgba(0, 0, 0, 0.72);
-          backdrop-filter: blur(2px);
-          color: #ffffff;
+          display: inline-block;
+          background: rgba(0, 0, 0, 0.65) !important;
+          color: #ffffff !important;
+          padding: 8px 18px !important;
+          border-radius: 3px !important;
           font-size: 20px;
-          font-weight: 400;
+          font-weight: 500;
           line-height: 28px;
-          padding: 10px 16px;
-          letter-spacing: -0.025em;
+          margin-bottom: 8px;
+          letter-spacing: -0.015em;
           text-align: center;
           max-width: 100%;
-          border-radius: 2px;
+          font-family: inherit;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
         }
 
         #exir-hero-slider .exir-layer-title {
-          background: rgba(0, 0, 0, 0.76);
-          backdrop-filter: blur(2px);
-          color: #ffffff;
+          display: inline-block;
+          background: rgba(0, 0, 0, 0.70) !important;
+          color: #ffffff !important;
+          padding: 16px 26px !important;
+          border-radius: 3px !important;
           font-size: 30px;
-          font-weight: 400;
-          line-height: 36px;
-          padding: 20px 24px;
-          letter-spacing: -0.025em;
+          font-weight: 700;
+          line-height: 38px;
+          margin: 0;
+          letter-spacing: -0.02em;
           text-align: center;
           max-width: 100%;
-          border-radius: 2px;
+          font-family: inherit;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
         }
 
         #exir-hero-slider .exir-layer-lab-wrap {
@@ -212,17 +224,21 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           transform: translate(-50%, -50%);
           z-index: 10;
           max-width: 90%;
+          text-align: center;
         }
 
         #exir-hero-slider .exir-layer-lab {
-          background: rgba(0, 0, 0, 0.72);
-          backdrop-filter: blur(2px);
-          color: #ffffff;
+          display: inline-block;
+          background: rgba(0, 0, 0, 0.68) !important;
+          color: #ffffff !important;
+          padding: 18px 30px !important;
+          border-radius: 4px;
           font-size: 24px;
+          font-weight: 600;
           line-height: 1.5;
-          padding: 18px 28px;
           text-align: center;
-          border-radius: 2px;
+          font-family: inherit;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
         }
 
         #exir-hero-slider .exir-arrow {
@@ -339,8 +355,8 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
                   transition={{ duration: 0.4, ease: PARALLAX_EASE }}
                 >
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.96, y: 8 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ delay: 2.14, duration: 0.59, ease: REV_EASE }}
                   >
                     <img

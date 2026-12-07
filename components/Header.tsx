@@ -64,6 +64,7 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
   return (
     <>
       <header
+        dir={isRtl ? 'rtl' : 'ltr'}
         className={`site-header ${
           isHeaderScrolled ? 'scrolled' : 'top-header'
         } transition-all duration-300`}
