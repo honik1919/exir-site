@@ -1,0 +1,8 @@
+{
+  "name": "Exir Pouyan Chemical Manufacturing Company | شرکت صنایع شیمیایی اکسیر پویان",
+  "description": "Official website of Exir Pouyan Chemical Manufacturing Company, manufacturer and exporter of ester solvents, hydrocarbons, and glycols.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

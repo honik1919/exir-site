@@ -1,0 +1,1167 @@
+export type Language = 'fa' | 'en' | 'tr' | 'ru' | 'ar';
+
+export interface ProductItem {
+  slug: string;
+  categorySlug: string;
+  pdf: string;
+  image: string;
+  translations: Record<
+    Language,
+    {
+      title: string;
+      categoryTitle: string;
+      metaTitle: string;
+      description: string;
+      applications: string[];
+      packaging: string[];
+    }
+  >;
+}
+
+export interface NavDropdownItem {
+  title: string;
+  href: string;
+}
+
+export interface NavMenuItem {
+  title: string;
+  href: string;
+  items?: NavDropdownItem[];
+}
+
+export const SITE_LANGUAGES: { code: Language; label: string; dir: 'rtl' | 'ltr'; flag: string }[] = [
+  { code: 'fa', label: 'فارسی', dir: 'rtl', flag: '/images/flags/fa.png' },
+  { code: 'en', label: 'English', dir: 'ltr', flag: '/images/flags/en.png' },
+  { code: 'tr', label: 'Türkçe', dir: 'ltr', flag: '/images/flags/tr.png' },
+  { code: 'ru', label: 'Русский', dir: 'ltr', flag: '/images/flags/ru.png' },
+  { code: 'ar', label: 'العربية', dir: 'rtl', flag: '/images/flags/ar.png' },
+];
+
+export const PRODUCTS_DATA: ProductItem[] = [
+  // 1. Light Ester Solvents
+  {
+    slug: 'normal-butyl-acetate',
+    categorySlug: 'light-ester-solvents',
+    pdf: '/pdf/Butyl_Acetate.pdf',
+    image: '/wp-content/uploads/2026/11/Normal-Butyl-Acetate.jpeg',
+    translations: {
+      fa: {
+        title: 'نرمال بوتیل استات (اورتان گرید)',
+        categoryTitle: 'حلال های استری سبک',
+        metaTitle: 'نرمال بوتیل استات (اورتان گرید) – اکسیرپویان',
+        description:
+          'نرمال بوتیل استات نوعی استر با بویی شبیه به بوی میوه می‌باشد که به عنوان حلال با قدرت حلالیت بالا در صنایع رنگ و رزین، به‌ویژه در رنگ‌های اتومبیلی و رنگ‌های صنعتی مورد مصرف در صنایع پتروشیمی و پالایشگاهی کاربرد دارد. همچنین در تولید چسب‌ها، تینرها، پلیمرها، نیتروسلولز، جلاها، روکش‌ها، چرم مصنوعی و شوینده‌ها به کار می‌رود. شرکت اکسیر پویان مفتخر است نرمال بوتیل استات اورتان گرید را برای پوشش‌های پلی‌یورتان تولید و عرضه نماید.',
+        applications: ['صنایع رنگ و رزین اتومبیلی', 'صنایع چسب و تینرسازی', 'پلیمرها و نیتروسلولز', 'چرم مصنوعی و پوشش‌های صنعتی'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Normal Butyl Acetate (Urethane Grade)',
+        categoryTitle: 'Light Ester Solvents',
+        metaTitle: 'Normal Butyl Acetate (Urethane Grade) – ExirPouyan',
+        description:
+          'Normal Butyl Acetate is a fruity-smelling ester widely used as a premium high-solvency solvent in paint and resin industries, specifically automotive and heavy industrial refinishes. It is also applied in synthetic leather, nitrocellulose lacquers, thinners, and adhesives. Exir Pouyan proudly manufactures Urethane Grade Normal Butyl Acetate suitable for polyurethane coatings.',
+        applications: ['Automotive OEM & refinish coatings', 'Adhesives and printing thinners', 'Nitrocellulose lacquers and polymers', 'Synthetic leather production'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Normal Butil Asetat (Üretan Kalitesi)',
+        categoryTitle: 'Hafif Ester Çözücüler',
+        metaTitle: 'Normal Butil Asetat (Üretan Kalitesi) – ExirPouyan',
+        description:
+          'Normal Butil Asetat, boya ve reçine endüstrilerinde, özellikle otomotiv ve endüstriyel kaplamalarda yüksek çözücü güce sahip bir solvent olarak kullanılır. Exir Pouyan, poliüretan kaplamalar için özel üretan kalitesinde üretim yapmaktadır.',
+        applications: ['Otomotiv ve endüstriyel boyalar', 'Yapıştırıcı ve tiner üretimi', 'Sentetik deri kaplamaları'],
+        packaging: ['Dökme / Tanker', 'IBC Tank', 'Varil (Drum)'],
+      },
+      ru: {
+        title: 'Нормальный бутилацетат (уретановый сорт)',
+        categoryTitle: 'Легкие эфирные растворители',
+        metaTitle: 'Нормальный бутилацетат – ExirPouyan',
+        description:
+          'Нормальный бутилацетат — эфир с фруктовым запахом, используемый в качестве растворителя высокой растворяющей способности в лакокрасочной промышленности, автомобильных эмалях и производстве полимеров.',
+        applications: ['Автомобильные и промышленные ЛКМ', 'Клеи и разбавители', 'Синтетическая кожа'],
+        packaging: ['Наливом / Автоцистерна', 'Кубовые емкости IBC', 'Металлические бочки'],
+      },
+      ar: {
+        title: 'بوتيل أسيتات عادي (درجة اليوريثان)',
+        categoryTitle: 'مذيبات إسترية خفيفة',
+        metaTitle: 'بوتيل أسيتات عادي – إكسير بويان',
+        description:
+          'بوتيل أسيتات عادي هو إستر ذو رائحة تشبه الفاكهة، ويُستخدم كمذيب عالي القدرة في صناعات الطلاء والراتنج، وخاصة في طلاءات السيارات والطلاءات الصناعية المستخدمة في صناعات البتروكيماويات والمصافي.',
+        applications: ['طلاءات السيارات والطلاء الصناعي', 'المواد اللاصقة والتنرات', 'الجلود الاصطناعية'],
+        packaging: ['فله (صهريج)', 'حاويات IBC', 'برميل (Drum)'],
+      },
+    },
+  },
+  {
+    slug: 'isobutyl-acetate',
+    categorySlug: 'light-ester-solvents',
+    pdf: '/pdf/Isobutyl_Acetate.pdf',
+    image: '/wp-content/uploads/2026/11/Iso-Butyl-Acetate.jpeg',
+    translations: {
+      fa: {
+        title: 'ایزوبوتیل استات',
+        categoryTitle: 'حلال های استری سبک',
+        metaTitle: 'ایزوبوتیل استات – اکسیرپویان',
+        description:
+          'ایزوبوتیل استات حلالی شفاف با سرعت تبخیر متوسط و بوی میوه‌ای ملایم است که در تولید انواع رنگ‌های نیتروسلولزی، جوهرهای چاپ، چسب‌ها و صنایع آرایشی به کار می‌رود.',
+        applications: ['لاک‌های نیتروسلولزی', 'جوهرهای چاپ فلکسوگرافی', 'پوشش‌های چوب و فلز'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Isobutyl Acetate',
+        categoryTitle: 'Light Ester Solvents',
+        metaTitle: 'Isobutyl Acetate – ExirPouyan',
+        description:
+          'Isobutyl Acetate is a clear solvent with medium volatility and pleasant odor, widely utilized in nitrocellulose lacquers, rotogravure and flexographic inks, coatings, and sealants.',
+        applications: ['Nitrocellulose wood finishes', 'Gravure printing inks', 'Industrial coatings'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'İzobütil Asetat',
+        categoryTitle: 'Hafif Ester Çözücüler',
+        metaTitle: 'İzobütil Asetat – ExirPouyan',
+        description: 'İzobütil Asetat, nitroselüloz vernikler ve baskı mürekkeplerinde kullanılan orta uçuculukta berrak bir ester solventtir.',
+        applications: ['Ahşap vernikleri', 'Baskı mürekkepleri', 'Endüstriyel kaplamalar'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Изобутилацетат',
+        categoryTitle: 'Легкие эфирные растворители',
+        metaTitle: 'Изобутилацетат – ExirPouyan',
+        description: 'Изобутилацетат — прозрачный растворитель со средней летучестью для нитроцеллюлозных лаков и флексографических чернил.',
+        applications: ['Нитролаки', 'Печатные краски', 'Покрытия по дереву'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'إيزوبوتيل أسيتات',
+        categoryTitle: 'مذيبات إسترية خفيفة',
+        metaTitle: 'إيزوبوتيل أسيتات – إكسير بويان',
+        description: 'إيزوبوتيل أسيتات مذيب شفاف ذو تطاير متوسط ورائحة مقبولة، يُستخدم في دهانات النتروسليلوز وأحبار الطباعة واللواصق.',
+        applications: ['دهانات النتروسليلوز', 'أحبار الطباعة', 'الطلاءات الصناعية'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+  {
+    slug: 'ethyl-acetate',
+    categorySlug: 'light-ester-solvents',
+    pdf: '/pdf/Ethyl_Acetate.pdf',
+    image: '/wp-content/uploads/2026/11/Ethyl-Acetate.jpeg',
+    translations: {
+      fa: {
+        title: 'اتیل استات',
+        categoryTitle: 'حلال های استری سبک',
+        metaTitle: 'اتیل استات – اکسیرپویان',
+        description:
+          'اتیل استات از پرکاربردترین حلال‌های آلی با سرعت تبخیر بالا است که در صنایع بسته‌بندی، جوهرهای چاپ، چسب‌سازی، داروسازی و صنایع شیمیایی کاربرد استراتژیک دارد.',
+        applications: ['چاپ و بسته‌بندی انعطاف‌پذیر', 'صنایع داروسازی و استخراج مواد مؤثره', 'صنایع چسب و رزین'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Ethyl Acetate',
+        categoryTitle: 'Light Ester Solvents',
+        metaTitle: 'Ethyl Acetate – ExirPouyan',
+        description:
+          'Ethyl Acetate is a fast-evaporating active ester solvent extensively consumed in flexible packaging, printing inks, pharmaceutical purification, and adhesive formulations.',
+        applications: ['Flexible packaging printing', 'Pharmaceutical extraction', 'Adhesive manufacturing'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Etil Asetat',
+        categoryTitle: 'Hafif Ester Çözücüler',
+        metaTitle: 'Etil Asetat – ExirPouyan',
+        description: 'Etil Asetat, esnek ambalaj, baskı mürekkepleri ve ilaç endüstrisinde yaygın olarak kullanılan hızlı buharlaşan güçlü bir çözücüdür.',
+        applications: ['Ambalaj ve matbaa', 'İlaç sanayisi', 'Yapıştırıcılar'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Этилацетат',
+        categoryTitle: 'Легкие эфирные растворители',
+        metaTitle: 'Этилацетат – ExirPouyan',
+        description: 'Этилацетат — быстроиспаряющийся растворитель для гибкой упаковки, типографских красок и фармацевтической промышленности.',
+        applications: ['Упаковочная печать', 'Фармацевтика', 'Клеи'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'إيثيل أسيتات',
+        categoryTitle: 'مذيبات إسترية خفيفة',
+        metaTitle: 'إيثيل أسيتات – إكسير بويان',
+        description: 'إيثيل أسيتات مذيب عضوي واسع الانتشار سريع التبخر يُستخدم في صناعات الطباعة والتغليف المرن والأدوية والمواد اللاصقة.',
+        applications: ['الطباعة والتغليف', 'الصناعات الدوائية', 'صناعة اللواصق'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+  {
+    slug: 'methyl-acetate',
+    categorySlug: 'light-ester-solvents',
+    pdf: '/pdf/Methyl_Acetate.pdf',
+    image: '/wp-content/uploads/2026/11/Methyl-Acetate-1001.jpeg',
+    translations: {
+      fa: {
+        title: 'متیل استات',
+        categoryTitle: 'حلال های استری سبک',
+        metaTitle: 'متیل استات – اکسیرپویان',
+        description:
+          'متیل استات حلالی فوق‌العاده فرار و با قدرت قطبی بالا است که به عنوان جایگزین اقتصادی استون در تولید فوم پلی‌یورتان، چسب‌های فوری و صنایع رنگ کاربرد دارد.',
+        applications: ['فوم‌های پلی‌یورتان و اسفنج', 'چسب‌های سریع و اسپری', 'رنگ‌ها و پوشش‌های سریع‌خشک'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Methyl Acetate',
+        categoryTitle: 'Light Ester Solvents',
+        metaTitle: 'Methyl Acetate – ExirPouyan',
+        description:
+          'Methyl Acetate is an ultra-fast evaporating polar solvent widely used as a cost-effective substitute for acetone in polyurethane foam blowing, contact adhesives, and quick-dry paints.',
+        applications: ['PU foam blowing', 'Contact adhesives', 'Quick-drying lacquers'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Metil Asetat',
+        categoryTitle: 'Hafif Ester Çözücüler',
+        metaTitle: 'Metil Asetat – ExirPouyan',
+        description: 'Metil Asetat, poliüretan sünger ve hızlı kuruyan boyalarda aseton alternatifi olarak kullanılan çok hızlı buharlaşan bir solventtir.',
+        applications: ['Poliüretan köpük', 'Hızlı yapıştırıcılar', 'Boya formülasyonları'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Метилацетат',
+        categoryTitle: 'Легкие эфирные растворители',
+        metaTitle: 'Метилацетат – ExirPouyan',
+        description: 'Метилацетат — быстролетучий полярный растворитель, используемый в пенополиуретанах, контактных клеях и быстросохнущих эмалях.',
+        applications: ['Пенополиуретаны', 'Контактные клеи', 'Быстросохнущие покрытия'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'ميثيل أسيتات',
+        categoryTitle: 'مذيبات إسترية خفيفة',
+        metaTitle: 'ميثيل أسيتات – إكسير بويان',
+        description: 'ميثيل أسيتات مذيب قطبي سريع التبخر للغاية يُستخدم كبديل اقتصادي للأسيتون في إنتاج رغوة البولي يوريثان واللواصق السريعة والدهانات.',
+        applications: ['رغوة البولي يوريثان', 'اللواصق السريعة', 'الدهانات سريعة الجفاف'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+
+  // 2. Heavy Ester Solvents
+  {
+    slug: 'butyl-glycol-acetate',
+    categorySlug: 'heavy-ester-solvents',
+    pdf: '/pdf/Butyl_Glycol_Acetate.pdf',
+    image: '/wp-content/uploads/2026/11/Butyl-Glycol-Acetate.jpeg',
+    translations: {
+      fa: {
+        title: 'بوتیل گلیکول استات (BGA)',
+        categoryTitle: 'حلال های استری سنگین',
+        metaTitle: 'بوتیل گلیکول استات – اکسیرپویان',
+        description:
+          'بوتیل گلیکول استات حلالی با نقطه جوش بالا و سرعت تبخیر پایین است که به عنوان بهبوددهنده جریان‌پذیری و براقیت در رنگ‌های کوره‌ای و جوهرهای پیشرفته مصرف می‌شود.',
+        applications: ['رنگ‌های کوره‌ای خودرویی و صنعتی', 'پوشش‌های رول کلاف (Coil Coating)', 'جوهرهای چاپ سرامیک و فلز'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Butyl Glycol Acetate (BGA)',
+        categoryTitle: 'Heavy Ester Solvents',
+        metaTitle: 'Butyl Glycol Acetate – ExirPouyan',
+        description:
+          'Butyl Glycol Acetate is a high-boiling ester solvent that provides outstanding flow, leveling, and gloss control in baking enamels and industrial coil coatings.',
+        applications: ['Baking finishes and stoving lacquers', 'Coil and can coatings', 'High-grade ceramic inks'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Butil Glikol Asetat (BGA)',
+        categoryTitle: 'Ağır Ester Çözücüler',
+        metaTitle: 'Butil Glikol Asetat – ExirPouyan',
+        description: 'Butil Glikol Asetat, fırın boyaları ve rulo kaplamalarda mükemmel yayılma ve parlaklık sağlayan yüksek kaynama noktalı bir esterdir.',
+        applications: ['Fırın boyaları', 'Rulo kaplama', 'Seramik mürekkepleri'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Бутилгликольацетат (BGA)',
+        categoryTitle: 'Тяжелые эфирные растворители',
+        metaTitle: 'Бутилгликольацетат – ExirPouyan',
+        description: 'Бутилгликольацетат — высококипящий эфирный растворитель, улучшающий растекаемость и глянец в эмалях горячей сушки.',
+        applications: ['Эмали горячей сушки', 'Рулонные покрытия (Coil Coatings)', 'Керамические краски'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'بوتيل غليكول أسيتات (BGA)',
+        categoryTitle: 'مذيبات إسترية ثقيلة',
+        metaTitle: 'بوتيل غليكول أسيتات – إكسير بويان',
+        description: 'بوتيل غليكول أسيتات مذيب ذو درجة غليان عالية يُحسن من انسيابية ولمعان دهانات الأفران والطلاءات الصناعية المتقدمة.',
+        applications: ['دهانات الأفران الصناعية', 'طلاءات اللفائف المعدنية', 'أحبار السيراميك'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+  {
+    slug: 'methoxy-propyl-acetate',
+    categorySlug: 'heavy-ester-solvents',
+    pdf: '/pdf/Methoxy_Propyl_Acetate.pdf',
+    image: '/wp-content/uploads/2026/11/Methoxy-Propyl-Acetate.jpeg',
+    translations: {
+      fa: {
+        title: 'متوکسی پروپیل استات (PMA)',
+        categoryTitle: 'حلال های استری سنگین',
+        metaTitle: 'متوکسی پروپیل استات – اکسیرپویان',
+        description:
+          'متوکسی پروپیل استات (PMA) از حلال‌های کلیدی در سیستم‌های پلی‌یورتان و اکریلیک با عملکرد بالا، صنایع الکترونیک، مقاوم در برابر رطوبت و غیر واکنشی با ایزوسیانات است.',
+        applications: ['پوشش‌های پلی‌یورتان ۲ جزئی', 'صنایع الکترونیک و مقاومت‌سنجی', 'پوشش‌های با دوام دریایی و ساختمانی'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Methoxy Propyl Acetate (PMA)',
+        categoryTitle: 'Heavy Ester Solvents',
+        metaTitle: 'Methoxy Propyl Acetate (PMA) – ExirPouyan',
+        description:
+          'Methoxy Propyl Acetate (PMA / PGMEA) is a premium grade solvent for 2K polyurethane systems, high-solids acrylic enamels, electronics, and microfabrication photoresists.',
+        applications: ['2K Polyurethane coatings', 'Electronics & photoresists', 'Marine and protective coatings'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Metoksi Propil Asetat (PMA)',
+        categoryTitle: 'Ağır Ester Çözücüler',
+        metaTitle: 'Metoksi Propil Asetat – ExirPouyan',
+        description: 'PMA, iki bileşenli poliüretan sistemler ve yüksek katılı boyalar için ideal bir çözücüdür.',
+        applications: ['Poliüretan boyalar', 'Elektronik kaplamaları', 'Denizcilik boyaları'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Метоксипропилацетат (ПМА)',
+        categoryTitle: 'Тяжелые эфирные растворители',
+        metaTitle: 'Метоксипропилацетат – ExirPouyan',
+        description: 'ПМА — ключевой растворитель для двухкомпонентных полиуретановых и акриловых систем, а также микроэлектроники.',
+        applications: ['2K Полиуретановые эмали', 'Электроника', 'Защитные покрытия'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'ميثوكسي بروبيل أسيتات (PMA)',
+        categoryTitle: 'مذيبات إسترية ثقيلة',
+        metaTitle: 'ميثوكسي بروبيل أسيتات – إكسير بويان',
+        description: 'ميثوكسي بروبيل أسيتات هو مذيب ممتاز لأنظمة البولي يوريثان ثنائية المكونات والطلاءات عالية المتانة والإلكترونيات.',
+        applications: ['طلاءات البولي يوريثان', 'الصناعات الإلكترونية', 'الطلاءات البحرية'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+  {
+    slug: 'diacetate',
+    categorySlug: 'heavy-ester-solvents',
+    pdf: '/pdf/catalog.pdf',
+    image: '/wp-content/uploads/2026/11/Diacetate.jpeg',
+    translations: {
+      fa: {
+        title: 'دی استات (اتیلن گلیکول دی استات)',
+        categoryTitle: 'حلال های استری سنگین',
+        metaTitle: 'دی استات – اکسیرپویان',
+        description:
+          'دی استات استری سنگین با بوی بسیار کم، قدرت حل کنندگی فوق العاده و نقطه اشتعال بالا است که در سیستم‌های ریخته‌گری، رزین‌های فنولیک و پاک‌کننده‌های صنعتی مصرف می‌شود.',
+        applications: ['سیستم‌های ریخته‌گری دقیق و چسب‌های ماسه', 'رزین‌های فنولیک و اپوکسی', 'حلال تمیزکننده بدون بو'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Diacetate (EGDA)',
+        categoryTitle: 'Heavy Ester Solvents',
+        metaTitle: 'Diacetate (EGDA) – ExirPouyan',
+        description:
+          'Ethylene Glycol Diacetate (EGDA) is a low-odor, high-boiling ester solvent widely utilized as a foundry core binder, resin modifier, and safe alternative solvent.',
+        applications: ['Foundry resin binders', 'Phenolic and epoxy systems', 'Eco-friendly industrial cleaners'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Diasetat (EGDA)',
+        categoryTitle: 'Ağır Ester Çözücüler',
+        metaTitle: 'Diasetat – ExirPouyan',
+        description: 'Düşük kokulu ve yüksek alevlenme noktasına sahip ağır ester çözücü.',
+        applications: ['Döküm sanayisi', 'Epoksi sistemler', 'Endüstriyel temizleyiciler'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Диацетат (ЭГДА)',
+        categoryTitle: 'Тяжелые эфирные растворители',
+        metaTitle: 'Диацетат – ExirPouyan',
+        description: 'Этиленгликольдиацетат — высококипящий растворитель со слабым запахом для литейных смол и очистителей.',
+        applications: ['Литейное производство', 'Фенольные смолы', 'Очистители'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'دي أسيتات (EGDA)',
+        categoryTitle: 'مذيبات إسترية ثقيلة',
+        metaTitle: 'دي أسيتات – إكسير بويان',
+        description: 'دي أسيتات هو إستر ثقيل قليل الرائحة وذو درجة اشتعال عالية يُستخدم في صناعات المسابك وراتنجات الفينول والمذيبات الصديقة للبيئة.',
+        applications: ['مسابك المعادن', 'راتنجات الإيبوكسي والفينول', 'المنظفات الصناعية'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+  {
+    slug: 'hexyl-acetate',
+    categorySlug: 'heavy-ester-solvents',
+    pdf: '/pdf/catalog.pdf',
+    image: '/wp-content/uploads/2026/11/2-Ethylhexyl-Acetate.jpeg',
+    translations: {
+      fa: {
+        title: '۲-اتیل هگزیل استات',
+        categoryTitle: 'حلال های استری سنگین',
+        metaTitle: '۲-اتیل هگزیل استات – اکسیرپویان',
+        description:
+          '۲-اتیل هگزیل استات حلالی سنگین و آب‌گریز با حلالیت بسیار کم در آب است که انعطاف‌پذیری و چسبندگی عالی به فیلم رنگ در برابر آب و عوامل جوی می‌بخشد.',
+        applications: ['پوشش‌های مقاوم در برابر رطوبت', 'تعدیل‌کننده‌های رزین و پلاستی سایزرها', 'صنایع کشاورزی و سموم'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: '2-Ethylhexyl Acetate',
+        categoryTitle: 'Heavy Ester Solvents',
+        metaTitle: '2-Ethylhexyl Acetate – ExirPouyan',
+        description:
+          '2-Ethylhexyl Acetate is a hydrophobic, high-boiling ester solvent providing excellent water resistance, flow, and plasticizing properties in specialized coatings.',
+        applications: ['Moisture-resistant coatings', 'Emulsion coalescence aid', 'Agricultural formulations'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: '2-Etilhekzil Asetat',
+        categoryTitle: 'Ağır Ester Çözücüler',
+        metaTitle: '2-Etilhekzil Asetat – ExirPouyan',
+        description: 'Suya dayanıklı özel kaplamalar için hidrofobik yüksek kaynamalı ester.',
+        applications: ['Neme dayanıklı boyalar', 'Plastikleştiriciler', 'Tarım ilaçları'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: '2-Этилгексилацетат',
+        categoryTitle: 'Тяжелые эфирные растворители',
+        metaTitle: '2-Этилгексилацетат – ExirPouyan',
+        description: 'Гидрофобный тяжелый эфирный растворитель, обеспечивающий водостойкость и эластичность покрытий.',
+        applications: ['Влагостойкие покрытия', 'Пластификаторы', 'Агрохимия'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: '2-إيثيل هكسيل أسيتات',
+        categoryTitle: 'مذيبات إسترية ثقيلة',
+        metaTitle: '2-إيثيل هكسيل أسيتات – إكسير بويان',
+        description: '2-إيثيل هكسيل أسيتات مذيب إستر كاره للماء ذو درجة غليان عالية يوفر مقاومة ممتازة للماء والرطوبة في الدهانات والطلاءات.',
+        applications: ['الطلاءات المقاومة للرطوبة', 'الملدنات وتعديل الراتنج', 'الكيماويات الزراعية'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+
+  // 3. Hydrocarbons
+  {
+    slug: 'heavy-hydrocarbon',
+    categorySlug: 'hydrocarbons',
+    pdf: '/pdf/catalog.pdf',
+    image: '/wp-content/uploads/2026/04/1-1-scaled.jpg',
+    translations: {
+      fa: {
+        title: 'هیدروکربن های سنگین',
+        categoryTitle: 'هیدروکربن ها',
+        metaTitle: 'هیدروکربن سنگین – اکسیرپویان',
+        description:
+          'شرکت اکسیر پویان سالیانه بیش از ۲۰۰,۰۰۰ تن هیدروکربن سنگین تقطیری را با استانداردهای بین‌المللی برای صادرات و صنایع سوختی تولید و عرضه می‌نماید.',
+        applications: ['صنایع سوخت و انرژی', 'پالایشگاه‌ها و صنایع پتروشیمی', 'صادرات فرآورده‌های نفتی'],
+        packaging: ['فله (تانکر / کشتی)'],
+      },
+      en: {
+        title: 'Heavy Hydrocarbons',
+        categoryTitle: 'Hydrocarbons',
+        metaTitle: 'Heavy Hydrocarbons – ExirPouyan',
+        description:
+          'Exir Pouyan produces and exports over 200,000 tons annually of high-grade distilled heavy hydrocarbons meeting rigorous international fuel and petroleum specifications.',
+        applications: ['Fuel blending & energy sectors', 'Refineries and petrochemical plants', 'Global energy exports'],
+        packaging: ['Bulk (Vessel / Tanker)'],
+      },
+      tr: {
+        title: 'Ağır Hidrokarbonlar',
+        categoryTitle: 'Hidrokarbonlar',
+        metaTitle: 'Ağır Hidrokarbonlar – ExirPouyan',
+        description: 'Exir Pouyan, yılda 200.000 tondan fazla yüksek kaliteli ağır hidrokarbon üreterek bölge ülkelerine ihraç etmektedir.',
+        applications: ['Yakıt ve enerji sanayisi', 'Rafineriler', 'İhracat'],
+        packaging: ['Dökme (Tanker / Gemi)'],
+      },
+      ru: {
+        title: 'Тяжелые углеводороды',
+        categoryTitle: 'Углеводороды',
+        metaTitle: 'Тяжелые углеводороды – ExirPouyan',
+        description: 'Компания Exir Pouyan производит и экспортирует более 200 000 тонн дистиллированных тяжелых углеводородов в год.',
+        applications: ['Топливная промышленность', 'Нефтепереработка', 'Экспорт нефтепродуктов'],
+        packaging: ['Наливом (Танкеры / Автоцистерны)'],
+      },
+      ar: {
+        title: 'الهيدروكربونات الثقيلة',
+        categoryTitle: 'الهيدروكربونات',
+        metaTitle: 'الهيدروكربونات الثقيلة – إكسير بويان',
+        description: 'تُنتج شركة إكسير بويان وتصدّر سنوياً أكثر من 200,000 طن من الهيدروكربونات الثقيلة عالية الجودة وفقاً للمعايير العالمية.',
+        applications: ['صناعات الوقود والطاقة', 'المصافي والبتروكيماويات', 'تصدير المشتقات النفطية'],
+        packaging: ['فله (ناقلات بحرية / صهاريج)'],
+      },
+    },
+  },
+  {
+    slug: 'light-hydrocarbon',
+    categorySlug: 'hydrocarbons',
+    pdf: '/pdf/catalog.pdf',
+    image: '/wp-content/uploads/2026/04/2-1-scaled.jpg',
+    translations: {
+      fa: {
+        title: 'هیدروکربن های سبک',
+        categoryTitle: 'هیدروکربن ها',
+        metaTitle: 'هیدروکربن سبک – اکسیرپویان',
+        description:
+          'هیدروکربن سبک تولیدی اکسیرپویان به روش تقطیر و شیرین‌سازی پیشرفته جهت بهینه‌سازی سوخت، صنایع تولید تینر و خوراک پتروشیمی عرضه می‌گردد.',
+        applications: ['بهینه‌سازی و اختلاط سوخت', 'فرمولاسیون تینرهای فوری و روغنی', 'صنایع شیمیایی بالادستی'],
+        packaging: ['فله (تانکر / کشتی)'],
+      },
+      en: {
+        title: 'Light Hydrocarbons',
+        categoryTitle: 'Hydrocarbons',
+        metaTitle: 'Light Hydrocarbons – ExirPouyan',
+        description:
+          'Produced via advanced distillation and sweetening units, our light hydrocarbons serve as premier feedstocks for fuel blenders, thinner manufacturers, and petrochemical facilities.',
+        applications: ['Fuel formulation & blending', 'Industrial thinner manufacturing', 'Downstream chemical synthesis'],
+        packaging: ['Bulk (Vessel / Tanker)'],
+      },
+      tr: {
+        title: 'Hafif Hidrokarbonlar',
+        categoryTitle: 'Hidrokarbonlar',
+        metaTitle: 'Hafif Hidrokarbonlar – ExirPouyan',
+        description: 'Tiner ve yakıt üretiminde kullanılan üstün nitelikli hafif hidrokarbon fraksiyonları.',
+        applications: ['Yakıt karışımları', 'Tiner üretimi', 'Petrokimya'],
+        packaging: ['Dökme (Tanker / Gemi)'],
+      },
+      ru: {
+        title: 'Легкие углеводороды',
+        categoryTitle: 'Углеводороды',
+        metaTitle: 'Легкие углеводороды – ExirPouyan',
+        description: 'Легкие углеводороды глубокой дистилляции для смешения топлив и производства растворителей.',
+        applications: ['Топливные смеси', 'Производство растворителей', 'Нефтехимия'],
+        packaging: ['Наливом'],
+      },
+      ar: {
+        title: 'الهيدروكربونات الخفيفة',
+        categoryTitle: 'الهيدروكربونات',
+        metaTitle: 'الهيدروكربونات الخفيفة – إكسير بويان',
+        description: 'تُنتج الهيدروكربونات الخفيفة بواسطة وحدات تقطير متطورة لاستخدامها في مزج الوقود وصناعة التنرات ومصافي التكرير.',
+        applications: ['خلط ومزج الوقود', 'صناعة التنرات والمذيبات', 'الصناعات البتروكيماوية'],
+        packaging: ['فله (صهاريج / ناقلات)'],
+      },
+    },
+  },
+  {
+    slug: 'octane-booster',
+    categorySlug: 'hydrocarbons',
+    pdf: '/pdf/catalog.pdf',
+    image: '/wp-content/uploads/2026/04/15-scaled.jpg',
+    translations: {
+      fa: {
+        title: 'افزاینده عدد اکتان (اکتان بوستر)',
+        categoryTitle: 'هیدروکربن ها',
+        metaTitle: 'اکتان بوستر – اکسیرپویان',
+        description:
+          'مکمل‌های افزاینده عدد اکتان اکسیر پویان با دانش بومی و خلوص بالا، باعث احتراق بهینه، کاهش ناک موتور و کاهش آلایندگی در سوخت‌های بنزینی می‌گردند.',
+        applications: ['بهبود عدد اکتان بنزین (RON / MON)', 'صنایع اختلاط سوخت و پالایشگاهی', 'کاهش آلودگی زیست‌محیطی خودروها'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Octane Booster',
+        categoryTitle: 'Hydrocarbons',
+        metaTitle: 'Octane Booster – ExirPouyan',
+        description:
+          'High-performance fuel additive specifically engineered to significantly enhance Research Octane Number (RON), eliminate engine knocking, and reduce harmful tailpipe emissions.',
+        applications: ['Gasoline octane upgrading', 'Refinery fuel blending', 'Engine knock protection'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Oktan Artırıcı (Octane Booster)',
+        categoryTitle: 'Hidrokarbonlar',
+        metaTitle: 'Oktan Artırıcı – ExirPouyan',
+        description: 'Benzin oktan sayısını artıran, motor vuruntusunu önleyen ve emisyonları azaltan yüksek kaliteli yakıt katkısı.',
+        applications: ['Oktan artırma', 'Yakıt harmanlama', 'Motor koruma'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Октан-корректор (Октан бустер)',
+        categoryTitle: 'Углеводороды',
+        metaTitle: 'Октан бустер – ExirPouyan',
+        description: 'Высокоэффективная добавка для повышения октанового числа бензинов, предотвращения детонации и снижения токсичности выхлопа.',
+        applications: ['Повышение ОЧ бензина', 'НПЗ и нефтебазы', 'Снижение токсичности выбросов'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'معزز الأوكتان (أوكتان بوستر)',
+        categoryTitle: 'الهيدروكربونات',
+        metaTitle: 'معزز الأوكتان – إكسير بويان',
+        description: 'مضاف وقود فائق الجودة صُمم لرفع رقم أوكتان البنزين ومنع خبط المحرك وتقليل الانبعاثات الضارة في البيئة.',
+        applications: ['رفع رقم أوكتان الوقود', 'مزج الوقود في المصافي', 'حماية وتحسين أداء المحركات'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+  {
+    slug: 'white-spirit',
+    categorySlug: 'hydrocarbons',
+    pdf: '/pdf/catalog.pdf',
+    image: '/wp-content/uploads/2026/04/4-scaled.jpg',
+    translations: {
+      fa: {
+        title: 'وایت اسپریت (حلال ۴۰۲)',
+        categoryTitle: 'هیدروکربن ها',
+        metaTitle: 'وایت اسپریت – اکسیرپویان',
+        description:
+          'وایت اسپریت (White Spirit) از پرمصرف‌ترین حلال‌های نفتی تقطیری با بوی کنترل شده و حلالیت عالی در رنگ‌های ساختمانی، واکس‌ها و پولیش‌ها است.',
+        applications: ['رنگ‌های آلکیدی و روغنی ساختمانی', 'صنایع چربی‌زدایی صنعتی و فلزات', 'تولید واکس، پولیش و جوهر چاپ'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'White Spirit (Mineral Turpentine)',
+        categoryTitle: 'Hydrocarbons',
+        metaTitle: 'White Spirit – ExirPouyan',
+        description:
+          'White Spirit is a widely used petroleum distillate solvent engineered for alkyd decorative paints, industrial degreasing, varnishes, and printing preparations.',
+        applications: ['Alkyd architectural paints', 'Metal surface degreasing', 'Wood preservatives & polishes'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'White Spirit (Mineral Terebentin)',
+        categoryTitle: 'Hidrokarbonlar',
+        metaTitle: 'White Spirit – ExirPouyan',
+        description: 'Dekoratif alkid boyalar, yağ giderme ve verniklerde kullanılan petrol türevi standart solvent.',
+        applications: ['Alkid boyalar', 'Metal yağ alma', 'Cila ve ahşap koruyucular'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Уайт-спирит',
+        categoryTitle: 'Углеводороды',
+        metaTitle: 'Уайт-спирит – ExirPouyan',
+        description: 'Уайт-спирит — популярный нефтяной растворитель для алкидных красок, обезжиривания и лаков.',
+        applications: ['Алкидные краски', 'Обезжиривание металла', 'Полироли'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'وايت سبيريت (مذيب 402)',
+        categoryTitle: 'الهيدروكربونات',
+        metaTitle: 'وايت سبيريت – إكسير بويان',
+        description: 'وايت سبيريت مذيب نفطي ذو كفاءة عالية يُستخدم في دهانات الألكيد والورنيش وتنظيف وتجريد المعادن الصناعية.',
+        applications: ['الدهانات الزيتية والألكيدية', 'إزالة الشحوم وتنظيف المعادن', 'صناعة الشمع والتلميع'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+
+  // 4. Ethylene Glycols
+  {
+    slug: 'mono-ethylene-glycol',
+    categorySlug: 'ethylene-glycol',
+    pdf: '/pdf/Mono_Ethylene_Glycol.pdf',
+    image: '/wp-content/uploads/2026/11/Mono-Ethylene-Glycol-MEG.jpeg',
+    translations: {
+      fa: {
+        title: 'مونو اتیلن گلیکول (MEG)',
+        categoryTitle: 'اتیلن گلیکول',
+        metaTitle: 'مونو اتیلن گلیکول (MEG) – اکسیرپویان',
+        description:
+          'مونو اتیلن گلیکول مایعی شفاف، بی‌بو و جاذب رطوبت است که ماده اولیه اساسی در تولید ضدیخ‌های خودرویی، الیاف پلی‌استر، رزین‌های PET و سیالات خنک‌کننده صنعتی است.',
+        applications: ['فرمولاسیون ضدیخ و سیالات انتقال حرارت', 'تولید الیاف پلی‌استر و بطری‌های PET', 'نم‌زدایی از گاز طبیعی در خطوط انتقال'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Mono Ethylene Glycol (MEG)',
+        categoryTitle: 'Ethylene Glycols',
+        metaTitle: 'Mono Ethylene Glycol (MEG) – ExirPouyan',
+        description:
+          'Mono Ethylene Glycol is a versatile clear liquid essential for automotive antifreeze coolants, polyester fiber synthesis, PET resin packaging, and natural gas dehydration.',
+        applications: ['Automotive antifreeze & coolants', 'Polyester fibers and PET resins', 'Natural gas pipeline dehydration'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Mono Etilen Glikol (MEG)',
+        categoryTitle: 'Etilen Glikol',
+        metaTitle: 'Mono Etilen Glikol (MEG) – ExirPouyan',
+        description: 'Antifriz, soğutma sıvıları, polyester elyaf ve PET reçinelerinin ana hammaddesi olan berrak glikol.',
+        applications: ['Antifriz formülasyonları', 'Polyester ve PET üretimi', 'Doğalgaz dehidrasyonu'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Моноэтиленгликоль (МЭГ)',
+        categoryTitle: 'Этиленгликоли',
+        metaTitle: 'Моноэтиленгликоль (МЭГ) – ExirPouyan',
+        description: 'МЭГ — базовое сырье для производства антифризов, теплоносителей, полиэфирных волокон и ПЭТ-тары.',
+        applications: ['Антифризы и теплоносители', 'Полиэфирные волокна и ПЭТ', 'Осушка природного газа'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'مونو إيثيلين غليكول (MEG)',
+        categoryTitle: 'إيثيلين غليكول',
+        metaTitle: 'مونو إيثيلين غليكول (MEG) – إكسير بويان',
+        description: 'مونو إيثيلين غليكول سائل شفاف يُعد المادة الأساسية في صناعة سوائل منع التجمد وألياف البوليستر وراتنجات PET وتجفيف الغاز الطبيعي.',
+        applications: ['سوائل تبريد ومضادات التجمد', 'ألياف البوليستر وعبوات PET', 'تجفيف الغاز الطبيعي'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+  {
+    slug: 'diethylene-glycol',
+    categorySlug: 'ethylene-glycol',
+    pdf: '/pdf/catalog.pdf',
+    image: '/wp-content/uploads/2026/11/Diethylene-Glycol-DEG.jpeg',
+    translations: {
+      fa: {
+        title: 'دی اتیلن گلیکول (DEG)',
+        categoryTitle: 'اتیلن گلیکول',
+        metaTitle: 'دی اتیلن گلیکول (DEG) – اکسیرپویان',
+        description:
+          'دی اتیلن گلیکول با نقطه جوش بسیار بالا و فراریت کم در تولید رزین‌های پلی‌استر غیراشباع (UPR)، پلی‌یورتان‌ها، گلیسیرین مصنوعی و رطوبت‌گیری گاز طبیعی به کار می‌رود.',
+        applications: ['رزین‌های پلی‌استر غیراشباع (فایبرگلاس)', 'صنایع گاز و پتروشیمی', 'نرم‌کننده‌ها و پلاستیسایزرها'],
+        packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      en: {
+        title: 'Diethylene Glycol (DEG)',
+        categoryTitle: 'Ethylene Glycols',
+        metaTitle: 'Diethylene Glycol (DEG) – ExirPouyan',
+        description:
+          'Diethylene Glycol is a heavy hygroscopic glycol utilized in unsaturated polyester resins (UPR), plasticizers, morpolines, and high-efficiency gas drying units.',
+        applications: ['Unsaturated polyester resins (UPR)', 'Gas dehydration & extraction', 'Polyurethanes and plasticizers'],
+        packaging: ['Bulk / Tanker', 'IBC Tote', 'Steel Drum'],
+      },
+      tr: {
+        title: 'Dietilen Glikol (DEG)',
+        categoryTitle: 'Etilen Glikol',
+        metaTitle: 'Dietilen Glikol (DEG) – ExirPouyan',
+        description: 'Doymamış polyester reçineleri ve gaz kurutma tesislerinde kullanılan yüksek kaynama noktalı glikol.',
+        applications: ['Doymamış polyester reçineleri', 'Gaz dehidrasyonu', 'Plastikleştiriciler'],
+        packaging: ['Dökme / Tanker', 'IBC', 'Varil'],
+      },
+      ru: {
+        title: 'Диэтиленгликоль (ДЭГ)',
+        categoryTitle: 'Этиленгликоли',
+        metaTitle: 'Диэтиленгликоль (ДЭГ) – ExirPouyan',
+        description: 'ДЭГ — высококипящий гликоль для производства ненасыщенных полиэфирных смол и осушки природного газа.',
+        applications: ['Ненасыщенные полиэфирные смолы', 'Осушка газа', 'Полиуретаны'],
+        packaging: ['Наливом / Автоцистерна', 'IBC', 'Бочки'],
+      },
+      ar: {
+        title: 'دي إيثيلين غليكول (DEG)',
+        categoryTitle: 'إيثيلين غليكول',
+        metaTitle: 'دي إيثيلين غليكول (DEG) – إكسير بويان',
+        description: 'دي إيثيلين غليكول سائل ذو درجة غليان مرتفعة يُستخدم في إنتاج راتنجات البوليستر غير المشبعة وتجفيف الغاز والبلاستيسيزر.',
+        applications: ['راتنجات البوليستر غير المشبعة', 'تجفيف الغاز الطبيعي', 'صناعة البولي يوريثان'],
+        packaging: ['صهريج فله', 'حاويات IBC', 'براميل'],
+      },
+    },
+  },
+];
+
+export const NAVIGATION_MENUS: Record<Language, NavMenuItem[]> = {
+  fa: [
+    { title: 'خانه', href: '/' },
+    {
+      title: 'معرفی شرکت',
+      href: '/introduction/about-us',
+      items: [
+        { title: 'درباره ما', href: '/introduction/about-us' },
+        { title: 'رزومه شرکت', href: '/introduction/company-resume' },
+        { title: 'چشم انداز', href: '/introduction/company-vision' },
+        { title: 'صادرات', href: '/introduction/export' },
+        { title: 'بهداشت، ایمنی و محیط زیست (HSE)', href: '/introduction/hse' },
+        { title: 'پیام مدیرعامل', href: '/introduction/message-of-ceo' },
+        { title: 'تحقیق و توسعه (R&D)', href: '/introduction/research-and-development' },
+      ],
+    },
+    {
+      title: 'محصولات',
+      href: '/products',
+      items: [
+        { title: 'حلال های استری سبک', href: '/products/light-ester-solvents' },
+        { title: 'حلال های استری سنگین', href: '/products/heavy-ester-solvents' },
+        { title: 'هیدروکربن ها', href: '/products/hydrocarbons' },
+        { title: 'اتیلن گلیکول', href: '/products/ethylene-glycol' },
+      ],
+    },
+    {
+      title: 'گواهینامه‌ها و افتخارات',
+      href: '/certificates-and-honors/statues',
+      items: [
+        { title: 'عضویت‌ها', href: '/certificates-and-honors/memberships' },
+        { title: 'تندیس‌ها و تقدیرنامه‌ها', href: '/certificates-and-honors/statues' },
+        { title: 'گالری تصاویر', href: '/certificates-and-honors/gallery' },
+        { title: 'دانش بنیان', href: '/knowledge-based' },
+      ],
+    },
+    { title: 'رویدادها و نمایشگاه‌ها', href: '/events-and-exhibitions' },
+    {
+      title: 'تماس با ما',
+      href: '/contact-us',
+      items: [
+        { title: 'دفتر مرکزی ۱ (اراک)', href: '/contact-us/headoffice1-arak' },
+        { title: 'دفتر مرکزی ۲ (تهران)', href: '/contact-us/headoffice2-tehran' },
+        { title: 'کارخانه', href: '/contact-us/factory' },
+        { title: 'سفارش آنلاین', href: '/contact-us/online-ordering' },
+      ],
+    },
+  ],
+  en: [
+    { title: 'Home', href: '/en' },
+    {
+      title: 'Introduction',
+      href: '/en/introduction/about-us',
+      items: [
+        { title: 'About Us', href: '/en/introduction/about-us' },
+        { title: 'Company Resume', href: '/en/introduction/company-resume' },
+        { title: 'Company Vision', href: '/en/introduction/company-vision' },
+        { title: 'Export', href: '/en/introduction/export' },
+        { title: 'HSE', href: '/en/introduction/hse' },
+        { title: 'Message of CEO', href: '/en/introduction/message-of-ceo' },
+        { title: 'Research & Development', href: '/en/introduction/research-and-development' },
+      ],
+    },
+    {
+      title: 'Products',
+      href: '/en/products',
+      items: [
+        { title: 'Light Ester Solvents', href: '/en/products/light-ester-solvents' },
+        { title: 'Heavy Ester Solvents', href: '/en/products/heavy-ester-solvents' },
+        { title: 'Hydrocarbons', href: '/en/products/hydrocarbons' },
+        { title: 'Ethylene Glycols', href: '/en/products/ethylene-glycol' },
+      ],
+    },
+    {
+      title: 'Certificates & Honors',
+      href: '/en/certificates-and-honors/statues',
+      items: [
+        { title: 'Memberships', href: '/en/certificates-and-honors/memberships' },
+        { title: 'Statues & Awards', href: '/en/certificates-and-honors/statues' },
+        { title: 'Photo Gallery', href: '/en/certificates-and-honors/gallery' },
+        { title: 'Knowledge-Based Company', href: '/en/knowledge-based' },
+      ],
+    },
+    { title: 'Events & Exhibitions', href: '/en/events-and-exhibitions' },
+    {
+      title: 'Contact Us',
+      href: '/en/contact-us',
+      items: [
+        { title: 'Head Office 1 (Arak)', href: '/en/contact-us/headoffice1-arak' },
+        { title: 'Head Office 2 (Tehran)', href: '/en/contact-us/headoffice2-tehran' },
+        { title: 'Factory', href: '/en/contact-us/factory' },
+        { title: 'Online Ordering', href: '/en/contact-us/online-ordering' },
+      ],
+    },
+  ],
+  tr: [
+    { title: 'Anasayfa', href: '/tr' },
+    {
+      title: 'Şirket Tanıtımı',
+      href: '/tr/introduction/about-us',
+      items: [
+        { title: 'Hakkımızda', href: '/tr/introduction/about-us' },
+        { title: 'Şirket Özgeçmişi', href: '/tr/introduction/company-resume' },
+        { title: 'Vizyonumuz', href: '/tr/introduction/company-vision' },
+        { title: 'İhracat', href: '/tr/introduction/export' },
+        { title: 'İSG ve Çevre (HSE)', href: '/tr/introduction/hse' },
+        { title: 'CEO Mesajı', href: '/tr/introduction/message-of-ceo' },
+        { title: 'Ar-Ge', href: '/tr/introduction/research-and-development' },
+      ],
+    },
+    {
+      title: 'Ürünler',
+      href: '/tr/products',
+      items: [
+        { title: 'Hafif Ester Çözücüler', href: '/tr/products/light-ester-solvents' },
+        { title: 'Ağır Ester Çözücüler', href: '/tr/products/heavy-ester-solvents' },
+        { title: 'Hidrokarbonlar', href: '/tr/products/hydrocarbons' },
+        { title: 'Etilen Glikol', href: '/tr/products/ethylene-glycol' },
+      ],
+    },
+    {
+      title: 'Sertifikalar ve Ödüller',
+      href: '/tr/certificates-and-honors/statues',
+      items: [
+        { title: 'Üyelikler', href: '/tr/certificates-and-honors/memberships' },
+        { title: 'Ödüller ve Takdirnameler', href: '/tr/certificates-and-honors/statues' },
+        { title: 'Fotoğraf Galerisi', href: '/tr/certificates-and-honors/gallery' },
+        { title: 'Bilgi Tabanlı Şirket', href: '/tr/knowledge-based' },
+      ],
+    },
+    { title: 'Etkinlikler ve Fuarlar', href: '/tr/events-and-exhibitions' },
+    {
+      title: 'Bize Ulaşın',
+      href: '/tr/contact-us',
+      items: [
+        { title: 'Merkez Ofis 1 (Arak)', href: '/tr/contact-us/headoffice1-arak' },
+        { title: 'Merkez Ofis 2 (Tahran)', href: '/tr/contact-us/headoffice2-tehran' },
+        { title: 'Fabrika', href: '/tr/contact-us/factory' },
+        { title: 'Online Sipariş', href: '/tr/contact-us/online-ordering' },
+      ],
+    },
+  ],
+  ru: [
+    { title: 'Главная', href: '/ru' },
+    {
+      title: 'О компании',
+      href: '/ru/introduction/about-us',
+      items: [
+        { title: 'О нас', href: '/ru/introduction/about-us' },
+        { title: 'Резюме компании', href: '/ru/introduction/company-resume' },
+        { title: 'Видение компании', href: '/ru/introduction/company-vision' },
+        { title: 'Экспорт', href: '/ru/introduction/export' },
+        { title: 'Охрана труда и экология (HSE)', href: '/ru/introduction/hse' },
+        { title: 'Послание генерального директора', href: '/ru/introduction/message-of-ceo' },
+        { title: 'НИОКР (R&D)', href: '/ru/introduction/research-and-development' },
+      ],
+    },
+    {
+      title: 'Продукция',
+      href: '/ru/products',
+      items: [
+        { title: 'Легкие эфирные растворители', href: '/ru/products/light-ester-solvents' },
+        { title: 'Тяжелые эфирные растворители', href: '/ru/products/heavy-ester-solvents' },
+        { title: 'Углеводороды', href: '/ru/products/hydrocarbons' },
+        { title: 'Этиленгликоли', href: '/ru/products/ethylene-glycol' },
+      ],
+    },
+    {
+      title: 'Сертификаты и награды',
+      href: '/ru/certificates-and-honors/statues',
+      items: [
+        { title: 'Членство в ассоциациях', href: '/ru/certificates-and-honors/memberships' },
+        { title: 'Награды и дипломы', href: '/ru/certificates-and-honors/statues' },
+        { title: 'Фотогалерея', href: '/ru/certificates-and-honors/gallery' },
+        { title: 'Наукоемкая компания', href: '/ru/knowledge-based' },
+      ],
+    },
+    { title: 'События и выставки', href: '/ru/events-and-exhibitions' },
+    {
+      title: 'Контакты',
+      href: '/ru/contact-us',
+      items: [
+        { title: 'Головной офис 1 (Арак)', href: '/ru/contact-us/headoffice1-arak' },
+        { title: 'Головной офис 2 (Тегеран)', href: '/ru/contact-us/headoffice2-tehran' },
+        { title: 'Завод', href: '/ru/contact-us/factory' },
+        { title: 'Онлайн-заказ', href: '/ru/contact-us/online-ordering' },
+      ],
+    },
+  ],
+  ar: [
+    { title: 'الرئيسية', href: '/ar' },
+    {
+      title: 'التعريف بالشركة',
+      href: '/ar/introduction/about-us',
+      items: [
+        { title: 'عن إكسير بويان', href: '/ar/introduction/about-us' },
+        { title: 'السيرة الذاتية للشركة', href: '/ar/introduction/company-resume' },
+        { title: 'رؤية الشركة', href: '/ar/introduction/company-vision' },
+        { title: 'التصدير', href: '/ar/introduction/export' },
+        { title: 'الصحة والسلامة والبيئة (HSE)', href: '/ar/introduction/hse' },
+        { title: 'رسالة الرئيس التنفيذي', href: '/ar/introduction/message-of-ceo' },
+        { title: 'البحث والتطوير (R&D)', href: '/ar/introduction/research-and-development' },
+      ],
+    },
+    {
+      title: 'المنتجات',
+      href: '/ar/products',
+      items: [
+        { title: 'مذيبات إسترية خفيفة', href: '/ar/products/light-ester-solvents' },
+        { title: 'مذيبات إسترية ثقيلة', href: '/ar/products/heavy-ester-solvents' },
+        { title: 'الهيدروكربونات', href: '/ar/products/hydrocarbons' },
+        { title: 'إيثيلين غليكول', href: '/ar/products/ethylene-glycol' },
+      ],
+    },
+    {
+      title: 'الشهادات والجوائز',
+      href: '/ar/certificates-and-honors/statues',
+      items: [
+        { title: 'العضويات', href: '/ar/certificates-and-honors/memberships' },
+        { title: 'التماثيل والتقديرات', href: '/ar/certificates-and-honors/statues' },
+        { title: 'معرض الصور', href: '/ar/certificates-and-honors/gallery' },
+        { title: 'شركة قائمة على المعرفة', href: '/ar/knowledge-based' },
+      ],
+    },
+    { title: 'الفعاليات والمعارض', href: '/ar/events-and-exhibitions' },
+    {
+      title: 'اتصل بنا',
+      href: '/ar/contact-us',
+      items: [
+        { title: 'المكتب الرئيسي 1 (أراك)', href: '/ar/contact-us/headoffice1-arak' },
+        { title: 'المكتب الرئيسي 2 (طهران)', href: '/ar/contact-us/headoffice2-tehran' },
+        { title: 'المصنع', href: '/ar/contact-us/factory' },
+        { title: 'الطلب عبر الإنترنت', href: '/ar/contact-us/online-ordering' },
+      ],
+    },
+  ],
+};
+
+export const COMMON_TEXTS = {
+  fa: {
+    siteTitle: 'شرکت صنایع شیمیایی اکسیر پویان',
+    siteSubtitle: 'تولیدکننده انواع حلال‌های استری، هیدروکربن‌ها و گلیکول‌ها',
+    arakPhone: '33809 (086) بیست خط',
+    tehranPhone: '58754 (021)',
+    email: 'info@exirpouyan.com',
+    headOffice: 'تهران - خیابان شهید بهشتی - پلاک 202',
+    factoryAddress: 'کیلومتر 17 جاده فراهان، شهرک صنعتی شماره 2، خیابان ارغوان 3 - کد پستی: 3833151743',
+    downloadCatalog: 'دریافت کاتالوگ محصولات',
+    downloadDatasheet: 'دریافت برگه اطلاعات فنی و ایمنی (MSDS)',
+    orderOnline: 'ثبت سفارش آنلاین',
+    quickLinks: 'دسترسی سریع',
+    contactUs: 'تماس با ما',
+    aboutExir: 'درباره اکسیر پویان',
+    aboutDesc:
+      'شرکت اکسیر پویان با داشتن حداقل دو دهه تجربه در زمینه تولید انواع مواد شیمیایی آلی، در سال 1383 در شهرک صنعتی شماره 2 اراک، با هدف خودکفایی صنعتی، تأمین نیاز داخلی و توسعه صادرات به بازارهای بین‌المللی آغاز به کار نمود.',
+    allRightsReserved: 'تمامی حقوق متعلق به شرکت اکسیر پویان می‌باشد.',
+    readMore: 'ادامه مطلب',
+    viewAllProducts: 'مشاهده تمام محصولات',
+    productsTitle: 'محصولات اصلی اکسیر پویان',
+    applicationsTitle: 'مجالات کاربرد محصولات ما',
+    standardsTitle: 'مرجع انجام انواع آزمون بر اساس استانداردهای ملی و بین‌المللی',
+    honorsTitle: 'تندیس‌ها، افتخارات و گواهینامه‌ها',
+    exhibitionsTitle: 'رویدادها و نمایشگاه‌ها',
+    nameField: 'نام و نام خانوادگی',
+    companyField: 'نام شرکت / سازمان',
+    emailField: 'پست الکترونیکی',
+    phoneField: 'شماره تماس',
+    productField: 'محصول درخواستی',
+    packageField: 'نوع بسته‌بندی',
+    quantityField: 'مقدار تقریبی مورد نیاز',
+    messageField: 'توضیحات و نیازمندی‌ها',
+    submitOrder: 'ارسال سفارش آنلاین',
+    orderSuccess: 'سفارش شما با موفقیت ثبت شد. کارشناسان ما به زودی با شما تماس خواهند گرفت.',
+  },
+  en: {
+    siteTitle: 'Exir Pouyan Chemical Manufacturing Company',
+    siteSubtitle: 'Manufacturer of Ester Solvents, Hydrocarbons & Glycols',
+    arakPhone: '+98 (86) 33809 (20 Lines)',
+    tehranPhone: '+98 (21) 58754',
+    email: 'info@exirpouyan.com',
+    headOffice: 'No. 202, Shahid Beheshti Ave., Tehran, Iran',
+    factoryAddress: 'Km 17 Farahan Road, Industrial Zone No. 2, Arghavan 3rd St., Arak, Iran',
+    downloadCatalog: 'Download Products Catalog',
+    downloadDatasheet: 'Download Technical & Safety Datasheet (MSDS)',
+    orderOnline: 'Online Order',
+    quickLinks: 'Quick Links',
+    contactUs: 'Contact Us',
+    aboutExir: 'About Exir Pouyan',
+    aboutDesc:
+      'With over two decades of technical expertise in organic chemicals manufacturing, Exir Pouyan was founded in 2004 in Industrial Zone No. 2 of Arak to achieve industrial self-sufficiency, supply regional industries, and expand exports.',
+    allRightsReserved: 'All rights reserved by Exir Pouyan Chemical Co.',
+    readMore: 'Read More',
+    viewAllProducts: 'View All Products',
+    productsTitle: 'Exir Pouyan Key Products',
+    applicationsTitle: 'Applications of Our Products',
+    standardsTitle: 'Reference Laboratory for National and International Standards Testing',
+    honorsTitle: 'Certificates, Honors and Statues',
+    exhibitionsTitle: 'Events and Exhibitions',
+    nameField: 'Full Name',
+    companyField: 'Company / Organization',
+    emailField: 'Email Address',
+    phoneField: 'Phone Number',
+    productField: 'Requested Product',
+    packageField: 'Packaging Type',
+    quantityField: 'Estimated Quantity',
+    messageField: 'Inquiry Details / Message',
+    submitOrder: 'Submit Online Order',
+    orderSuccess: 'Your inquiry has been submitted successfully. Our commercial team will contact you shortly.',
+  },
+  tr: {
+    siteTitle: 'Exir Pouyan Kimya İmalat Şirketi',
+    siteSubtitle: 'Ester Çözücüler, Hidrokarbonlar ve Glikol Üreticisi',
+    arakPhone: '+98 (86) 33809',
+    tehranPhone: '+98 (21) 58754',
+    email: 'info@exirpouyan.com',
+    headOffice: 'No: 202, Şehit Beheşti Cad., Tahran, İran',
+    factoryAddress: 'Farahan Yolu 17. Km, 2 No’lu Sanayi Bölgesi, Arghavan 3. Sokak, Arak, İran',
+    downloadCatalog: 'Ürün Kataloğunu İndir',
+    downloadDatasheet: 'Güvenlik Bilgi Formunu (MSDS) İndir',
+    orderOnline: 'Online Sipariş Ver',
+    quickLinks: 'Hızlı Erişim',
+    contactUs: 'Bize Ulaşın',
+    aboutExir: 'Exir Pouyan Hakkında',
+    aboutDesc:
+      'Organik kimyasallar üretiminde en az yirmi yıllık deneyime sahip olan Exir Pouyan, 2004 yılında Arak 2 Nolu Organize Sanayi Bölgesinde faaliyetine başlamıştır.',
+    allRightsReserved: 'Tüm hakları Exir Pouyan Şirketine aittir.',
+    readMore: 'Devamını Oku',
+    viewAllProducts: 'Tüm Ürünleri Gör',
+    productsTitle: 'Exir Pouyan Ana Ürünleri',
+    applicationsTitle: 'Ürünlerimizin Uygulama Alanları',
+    standardsTitle: 'Ulusal ve Uluslararası Standartlara Göre Test Laboratuvarı',
+    honorsTitle: 'Ödüller ve Sertifikalar',
+    exhibitionsTitle: 'Etkinlikler ve Fuarlar',
+    nameField: 'Ad ve Soyad',
+    companyField: 'Şirket Adı',
+    emailField: 'E-posta',
+    phoneField: 'Telefon',
+    productField: 'Talep Edilen Ürün',
+    packageField: 'Ambalaj Türü',
+    quantityField: 'Tahmini Miktar',
+    messageField: 'Mesaj / Açıklama',
+    submitOrder: 'Siparişi Gönder',
+    orderSuccess: 'Talebiniz başarıyla iletildi. Uzmanlarımız en kısa sürede sizinle iletişime geçecektir.',
+  },
+  ru: {
+    siteTitle: 'Химическая производственная компания Exir Pouyan',
+    siteSubtitle: 'Производитель эфирных растворителей, углеводородов и гликолей',
+    arakPhone: '+98 (86) 33809',
+    tehranPhone: '+98 (21) 58754',
+    email: 'info@exirpouyan.com',
+    headOffice: 'Тегеран, ул. Шахид Бехешти, д. 202',
+    factoryAddress: '17 км трассы Фарахан, Промзона №2, ул. Аргаван 3, Арак, Иран',
+    downloadCatalog: 'Скачать каталог продукции',
+    downloadDatasheet: 'Скачать паспорт безопасности (MSDS)',
+    orderOnline: 'Онлайн-заказ',
+    quickLinks: 'Быстрые ссылки',
+    contactUs: 'Связаться с нами',
+    aboutExir: 'О компании Exir Pouyan',
+    aboutDesc:
+      'Компания Exir Pouyan, обладая более чем двадцатилетним опытом производства органических химических веществ, была основана в 2004 году в промышленной зоне № 2 города Арак.',
+    allRightsReserved: 'Все права защищены компанией Exir Pouyan.',
+    readMore: 'Подробнее',
+    viewAllProducts: 'Все продукты',
+    productsTitle: 'Основная продукция Exir Pouyan',
+    applicationsTitle: 'Сферы применения нашей продукции',
+    standardsTitle: 'Опорная лаборатория для испытаний по национальным и международным стандартам',
+    honorsTitle: 'Награды и сертификаты',
+    exhibitionsTitle: 'Выставки и события',
+    nameField: 'ФИО',
+    companyField: 'Компания',
+    emailField: 'Электронная почта',
+    phoneField: 'Телефон',
+    productField: 'Интересующий продукт',
+    packageField: 'Вид фасовки',
+    quantityField: 'Ориентировочный объем',
+    messageField: 'Сообщение / Запрос',
+    submitOrder: 'Отправить заказ',
+    orderSuccess: 'Ваша заявка успешно отправлена. Наши специалисты свяжутся с вами в ближайшее время.',
+  },
+  ar: {
+    siteTitle: 'شركة إكسير بويان للصناعات الكيميائية',
+    siteSubtitle: 'مصنع المذيبات الإسترية والهيدروكربونات والجليكولات',
+    arakPhone: '33809 (086) 20 خط',
+    tehranPhone: '58754 (021)',
+    email: 'info@exirpouyan.com',
+    headOffice: 'طهران - شارع الشهيد بهشتي - المبنى 202',
+    factoryAddress: 'الكيلومتر 17 طريق فراهان، المدينة الصناعية رقم 2، شارع أرغوان 3 - الرمز البريدي: 3833151743',
+    downloadCatalog: 'تحميل كتالوج المنتجات',
+    downloadDatasheet: 'تحميل صحيفة بيانات السلامة (MSDS)',
+    orderOnline: 'الطلب عبر الإنترنت',
+    quickLinks: 'روابط سريعة',
+    contactUs: 'اتصل بنا',
+    aboutExir: 'عن إكسير بويان',
+    aboutDesc:
+      'بخبرة لا تقل عن عقدين في إنتاج المواد الكيميائية العضوية، بدأت شركة إكسير بويان نشاطها عام 2004 في المدينة الصناعية رقم 2 بمدينة أراك، بهدف تحقيق الاكتفاء الصناعي وتلبية الاحتياجات ودخول أسواق التصدير الإقليمية والدولية.',
+    allRightsReserved: 'جميع الحقوق محفوظة لشركة إكسير بويان.',
+    readMore: 'اقرأ المزيد',
+    viewAllProducts: 'عرض جميع المنتجات',
+    productsTitle: 'منتجات إكسير بويان الرئيسية',
+    applicationsTitle: 'مجالات تطبيق منتجاتنا',
+    standardsTitle: 'مختبر مرجعي لإجراء الاختبارات وفقاً للمعايير الوطنية والدولية',
+    honorsTitle: 'الشهادات والتماثيل والتقديرات',
+    exhibitionsTitle: 'الفعاليات والمعارض',
+    nameField: 'الاسم الكامل',
+    companyField: 'اسم الشركة / المؤسسة',
+    emailField: 'البريد الإلكتروني',
+    phoneField: 'رقم الهاتف',
+    productField: 'المنتج المطلوب',
+    packageField: 'نوع التعبئة',
+    quantityField: 'الكمية التقريبية المطلوبة',
+    messageField: 'تفاصيل الطلب / الرسالة',
+    submitOrder: 'إرسال الطلب',
+    orderSuccess: 'تم استلام طلبكم بنجاح. سيتواصل معكم فريقنا التجاري في أقرب وقت.',
+  },
+};
