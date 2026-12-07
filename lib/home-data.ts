@@ -170,6 +170,292 @@ export const HOME_CONTENT: Record<Language, HomeTranslations> = {
       'جهت استعلام قیمت، دریافت نمونه محصول یا ثبت سفارش عمده با کارشناسان فروش اکسیر پویان در ارتباط باشید.',
   },
 
+  'fa-af': {
+    dir: 'rtl',
+    metaTitle: 'شرکت صنایع کیمیاوی اکسیر پویان | تولیدکننده حلال‌های استری و هایدروکربن',
+    metaDescription:
+      'شرکت اکسیر پویان تولیدکننده و صادرکننده انواع حلال‌های استری سبک و سنگین، هایدروکربن‌ها، اکتان بوستر و اتیلن گلیکول‌ها برای بازارهای افغانستان (هرات، کابل، بلخ) با ظرفیت سالیانه بیش از ۲۰۰,۰۰۰ تن.',
+    homeLabel: 'صفحه اصلی',
+    productsLabel: 'تولیدات',
+    statCapacityLabel: 'تن تولید و تصفیه سالیانه',
+    statYearsLabel: 'سال تجربه تخصصی در صنعت کیمیاوی',
+    statKnowledgeLabel: 'شرکت دانش‌بنیان با جواز رسمی علمی',
+    statLabLabel: 'لابراتوار همکار معیارهای ملی و بین‌المللی',
+    portfolioEyebrow: 'مجموعه تولیدات',
+    portfolioSubtitle:
+      'شرکت اکسیر پویان با استفاده از ماشین‌آلات پیشرفته تقطیر و لابراتوار کنترول کیفیت دقیق، انواع حلال‌ها و مشتقات هایدروکربنی را با خلوص تضمینی به بازارهای افغانستان عرضه می‌دارد.',
+    productsCountSuffix: 'نوع اموال',
+    categories: [
+      {
+        slug: 'light-ester-solvents',
+        title: 'حلال‌های استری سبک',
+        desc: 'اتیل استات، بوتیل استات، متیل استات و ایزوبوتیل استات با قدرت حلالیت بالا برای فابریکه‌های رنگ، چسب، چاپ و بسته‌بندی.',
+        image: '/wp-content/uploads/2026/04/4-scaled.jpg',
+        count: '4',
+      },
+      {
+        slug: 'heavy-ester-solvents',
+        title: 'حلال‌های استری سنگین',
+        desc: 'بوتیل گلیکول استات، PMA، دی استات و ۲-اتیل هگزیل استات با درجه جوش بلند برای رنگ‌های داش‌خانه‌ای و پوشش‌های صنعتی.',
+        image: '/wp-content/uploads/2026/08/حلال-های-استری-سنگین.jpg',
+        count: '4',
+      },
+      {
+        slug: 'hydrocarbons',
+        title: 'هایدروکربن‌ها و تیل',
+        desc: 'تقطیر سالیانه بیش از ۲۰۰,۰۰۰ تن هایدروکربن‌های سبک و سنگین، اکتان بوستر پطرول و وایت اسپریت برای تجار و شرکت‌های مواد سوختی افغانستان.',
+        image: '/wp-content/uploads/2026/04/1-1-scaled.jpg',
+        count: '4',
+      },
+      {
+        slug: 'ethylene-glycol',
+        title: 'اتیلن گلیکول',
+        desc: 'مونو اتیلن گلیکول (MEG) و دی اتیلن گلیکول (DEG) ویژه تولید انتی‌فریز، الیاف پلی‌استر، بوتل‌های PET و تصفیه گاز طبیعی.',
+        image: '/wp-content/uploads/2026/11/نهایی-سایت-4-1024x683.jpg',
+        count: '2',
+      },
+    ],
+    aboutHeadline: 'بزرگترین مجتمع تولید انواع حلال‌های استری و هایدروکربن در منطقه',
+    aboutSecondParagraph:
+      'شرکت اکسیر پویان به عنوان عضو رسمی اتاق تجارت مشترک ایران و افغانستان، با سرمایه‌گذاری در واحدهای تقطیر پیشرفته و ناوگان ترانسپورتی مجهز، اموال تجارتی و حلال‌های صنعتی را بصورت منظم از طریق بنادر اسلام‌قلعه، تورغندی و میلک به هرات، کابل، قندهار و مزار شریف صادر می‌نماید.',
+    aboutBadgeYear: '۱۳۸۳ / 2004',
+    aboutBadgeSubtitle: 'تأسیس در شهرک صنعتی نمبر ۲ اراک',
+    applicationsEyebrow: 'موارد استفاده صنعتی',
+    applicationsSubtitle:
+      'تولیدات کیمیاوی اکسیر پویان نقش اساسی در فابریکه‌های تولیدی افغانستان و بازارهای صادراتی منطقه ایفا می‌نماید.',
+    applications: [
+      {
+        id: 1,
+        title: 'فابریکه‌های رنگ و رزین',
+        desc: 'به عنوان حلال فعال برای توزیع یکنواخت رنگ، پایداری ترکیب و افزایش شفافیت و جلای رنگ.',
+      },
+      {
+        id: 2,
+        title: 'صنایع غذایی و طعم‌دهنده‌ها',
+        desc: 'به عنوان حلال استخراج، اسانس‌گیری و تثبیت‌کننده با درجه خلوص بالا.',
+      },
+      {
+        id: 3,
+        title: 'تولیدات مواد شوینده و صابون',
+        desc: 'به عنوان ماده خام، پاک‌کننده چربی، امولسیفایر و پایدارکننده محلول‌های شستشو.',
+      },
+      {
+        id: 4,
+        title: 'صنایع دواسازی',
+        desc: 'به عنوان حلال استخراج و تخلیص مواد مؤثره دوایی و ساخت داروهای ترکیبی.',
+      },
+      {
+        id: 5,
+        title: 'کاشی و سرامیک',
+        desc: 'در جوهرهای چاپ دیجیتال کاشی، لعاب‌های براق و روان‌سازهای صنعتی.',
+      },
+      {
+        id: 6,
+        title: 'رابر و پلاستیک',
+        desc: 'به عنوان حلال، نرم‌کننده و بهبوددهنده استحکام و انعطاف‌پذیری محصولات پلاستیکی.',
+      },
+    ],
+    honorsEyebrow: 'افتخارات و اسناد',
+    viewAllStatues: 'مشاهده تمامی تندیس‌ها، تقدیرنامه‌ها و گواهینامه‌ها',
+    statues: [
+      { img: '/wp-content/uploads/2022/03/tandis01-m.png', title: 'واحد نمونه صنعتی و معدنی' },
+      { img: '/wp-content/uploads/2022/03/tandis05-m.png', title: 'صادرکننده نمونه ملی' },
+      { img: '/wp-content/uploads/2022/03/tandis08-m.png', title: 'تندیس طلایی حمایت از حقوق مشتریان' },
+      { img: '/wp-content/uploads/2025/09/صادرکننده-1402-scaled-460x460.jpg', title: 'تجلیل از صادرکننده نمونه سال ۱۴۰۲' },
+      { img: '/wp-content/uploads/2024/02/تجلیل-از-صادرکنندگان-نمونه-سال-1403-460x460.jpg', title: 'تقدیرنامه صادرکننده برتر سال ۱۴۰۳' },
+    ],
+    exhibitionsEyebrow: 'رویدادها و نمایشگاه‌ها',
+    exhibitions: [
+      {
+        img: '/wp-content/uploads/2024/02/نمایشگاه-نفت-1404-scaled-550x400.jpg',
+        title: 'حضور در بیست و هشتمین نمایشگاه بین‌المللی تیل، گاز و پتروکیمیا',
+        date: 'ثور ۱۴۰۳',
+      },
+      {
+        img: '/wp-content/uploads/2024/02/نمایشگاه-چاپ-و-بسته-بندی-1403-scaled-550x400.jpg',
+        title: 'سی‌امین نمایشگاه بین‌المللی چاپ، بسته‌بندی و ماشین‌آلات صنعتی',
+        date: 'جدی ۱۴۰۲',
+      },
+      {
+        img: '/wp-content/uploads/2026/09/نمایشگاه-رنگ-و-رزین-1403-scaled-550x400.jpg',
+        title: 'بیست و سومین نمایشگاه بین‌المللی رنگ، رزین و پوشش‌های صنعتی',
+        date: 'قوس ۱۴۰۲',
+      },
+      {
+        img: '/wp-content/uploads/2026/11/بازدید-استاندار-از-اکسیر-پویان.jpg',
+        title: 'بازدید والی ولایت مرکزی و هیئت همراه از مجتمع تولیدی اکسیر پویان',
+        date: 'عقرب ۱۴۰۳',
+      },
+    ],
+    ctaTitle: 'آماده همکاری در تأمین و ارسال اموال کیمیاوی به افغانستان',
+    ctaSubtitle:
+      'جهت دریافت نرخ روز، نمونه محصول، برگه‌های آنالیز و هماهنگی تحویلی در بنادر اسلام‌قلعه و تورغندی با بخش صادرات اکسیر پویان در تماس شوید.',
+  },
+
+  tg: {
+    dir: 'ltr',
+    metaTitle: 'Эксир Пӯён – Истеҳсолкунандаи маводи кимиёвӣ',
+    metaDescription:
+      'Ширкати саноати кимиёвии Эксир Пӯён солона зиёда аз 200 000 тонна ҳалкунандаҳои эфирӣ, карбогидридҳо, баландбардорандаи октан ва этиленгликолҳоро истеҳсол ва содир менамояд.',
+    homeLabel: 'Асосӣ',
+    productsLabel: 'Маҳсулот',
+    statCapacityLabel: 'Тонна иқтидори солонаи дистиллятсия',
+    statYearsLabel: 'Сол таҷрибаи касбӣ дар саноати кимиё',
+    statKnowledgeLabel: 'Ширкати илмбунёди расман тасдиқшуда',
+    statLabLabel: 'Озмоишгоҳи сертификатсияшудаи стандарт',
+    portfolioEyebrow: 'Маҷмӯи маҳсулот',
+    portfolioSubtitle:
+      'Бо истифода аз сутунҳои муосири дистиллятсия ва назорати дақиқи лабораторӣ мо ҳалкунандаҳо ва карбогидридҳои холисро ба бозорҳои дохилӣ ва Тоҷикистон пешниҳод мекунем.',
+    productsCountSuffix: 'Маҳсулот',
+    categories: [
+      {
+        slug: 'light-ester-solvents',
+        title: 'Ҳалкунандаҳои эфирии сабук',
+        desc: 'Этилацетат, бутилацетат, метилацетат ва изобутилацетат барои саноати ранг, ширеш, чоп ва бастабандӣ.',
+        image: '/wp-content/uploads/2026/04/4-scaled.jpg',
+        count: '4',
+      },
+      {
+        slug: 'heavy-ester-solvents',
+        title: 'Ҳалкунандаҳои эфирии вазнин',
+        desc: 'Бутилгликолацетат, PMA, диацетат ва 2-этилгексилацетат барои рангҳои кӯрагӣ ва пӯшишҳои саноатӣ.',
+        image: '/wp-content/uploads/2026/08/حلال-های-استری-سنگین.jpg',
+        count: '4',
+      },
+      {
+        slug: 'hydrocarbons',
+        title: 'Карбогидридҳо',
+        desc: 'Зиёда аз 200 000 тонна дистиллятсияи солонаи карбогидридҳои сабук ва вазнин, афзояндаи октан ва уайт-спирит.',
+        image: '/wp-content/uploads/2026/04/1-1-scaled.jpg',
+        count: '4',
+      },
+      {
+        slug: 'ethylene-glycol',
+        title: 'Этиленгликолҳо',
+        desc: 'Моноэтиленгликол (MEG) ва диэтиленгликол (DEG) барои антифризҳо, нахҳои полиэфирӣ ва зарфҳои PET.',
+        image: '/wp-content/uploads/2026/11/نهایی-سایت-4-1024x683.jpg',
+        count: '2',
+      },
+    ],
+    aboutHeadline: 'Маҷмааи пешсафи истеҳсоли ҳалкунандаҳои эфирӣ ва карбогидридҳо',
+    aboutSecondParagraph:
+      'Мутобиқи стратегияи коркарди амиқи ашёи хоми нафтӣ, ширкати Эксир Пӯён бо озмоишгоҳи муҷаҳҳаз ва муҳандисони соҳибтаҷриба ба яке аз содиркунандагони пешсафи карбогидридҳо ва ҳалкунандаҳо тавассути нақлиёти автомобилӣ ва роҳи оҳан табдил ёфтааст.',
+    aboutBadgeYear: '2004 / 1383',
+    aboutBadgeSubtitle: 'Таъсис дар минтақаи саноатии №2 шаҳри Арок',
+    applicationsEyebrow: 'Соҳаҳои саноатӣ',
+    applicationsSubtitle:
+      'Маҳсулоти кимиёвии баландсифати мо ҳамчун ашёи хоми асосӣ дар соҳаҳои гуногуни истеҳсолӣ истифода мешаванд.',
+    applications: [
+      { id: 1, title: 'Саноати ранг ва қатрон', desc: 'Ҳалкунандаҳои фаъол барои тақсимоти яксони ранг ва баланд бардоштани ҷило.' },
+      { id: 2, title: 'Саноати хӯрокворӣ', desc: 'Ҳалкунандаҳои экстраксионии дараҷаи олӣ барои хушбӯйкунандаҳо.' },
+      { id: 3, title: 'Маводи шустушӯӣ', desc: 'Ҷузъҳои асосӣ дар равғантозакунакҳои саноатӣ ва эмулгаторҳо.' },
+      { id: 4, title: 'Саноати дорусозӣ', desc: 'Ҳалкунандаҳо барои тозакунӣ ва истихроҷи моддаҳои фаъоли доруворӣ.' },
+      { id: 5, title: 'Сафол ва кошин', desc: 'Сиёҳиҳои рақамӣ барои чопи кошин ва шишабандии сафол.' },
+      { id: 6, title: 'Резина ва пластмасса', desc: 'Пластификаторҳо ва беҳтаркунандагони чандирии полимерҳо.' },
+    ],
+    honorsEyebrow: 'Ҷоизаҳои миллӣ',
+    viewAllStatues: 'Дидани ҳамаи мукофотҳо ва сертификатҳо',
+    statues: [
+      { img: '/wp-content/uploads/2022/03/tandis01-m.png', title: 'Корхонаи намунавии саноатӣ' },
+      { img: '/wp-content/uploads/2022/03/tandis05-m.png', title: 'Содиркунандаи беҳтарини миллӣ' },
+      { img: '/wp-content/uploads/2022/03/tandis08-m.png', title: 'Ҷоизаи тиллоии ҳуқуқи истеъмолкунандагон' },
+      { img: '/wp-content/uploads/2025/09/صادرکننده-1402-scaled-460x460.jpg', title: 'Содиркунандаи намунавии соли 2023-2024' },
+      { img: '/wp-content/uploads/2024/02/تجلیل-از-صادرکنندگان-نمونه-سال-1403-460x460.jpg', title: 'Ифтихорномаи содиркунандаи сол' },
+    ],
+    exhibitionsEyebrow: 'Чорабиниҳо ва намоишгоҳҳо',
+    exhibitions: [
+      { img: '/wp-content/uploads/2024/02/نمایشگاه-نفت-1404-scaled-550x400.jpg', title: '28-умин Намоишгоҳи байналмилалии нафт, газ ва нафту кимиё', date: 'Май 2024' },
+      { img: '/wp-content/uploads/2024/02/نمایشگاه-چاپ-و-بسته-بندی-1403-scaled-550x400.jpg', title: '30-юмин Намоишгоҳи байналмилалии чоп ва бастабандӣ', date: 'Декабр 2023' },
+      { img: '/wp-content/uploads/2026/09/نمایشگاه-رنگ-و-رزین-1403-scaled-550x400.jpg', title: '23-юмин Намоишгоҳи ранг, қатрон ва пӯшишҳои саноатӣ', date: 'Ноябр 2023' },
+      { img: '/wp-content/uploads/2026/11/بازدید-استاندار-از-اکسیر-پویان.jpg', title: 'Боздиди расмии раиси вилояти Марказӣ аз заводи Эксир Пӯён', date: 'Ноябр 2024' },
+    ],
+    ctaTitle: 'Барои таъмини ҳалкунандаҳои кимиёвӣ ва карбогидридҳо омодаем',
+    ctaSubtitle:
+      'Барои гирифтани шиносномаҳои техникӣ (MSDS), нархнома ва шартномаҳои содиротӣ ба Осиёи Марказӣ бо шӯъбаи тиҷоратии мо тамос гиред.',
+  },
+
+  uz: {
+    dir: 'ltr',
+    metaTitle: 'Exir Pouyan – Kimyoviy mahsulotlar ishlab chiqaruvchisi',
+    metaDescription:
+      'Exir Pouyan kimyo kompaniyasi yiliga 200 000 tonnadan ortiq efir erituvchilar, uglevodorodlar, oktan oshiruvchilar va etilen glikollar ishlab chiqaradi va Oʻzbekiston hamda mintaqa bozorlariga eksport qiladi.',
+    homeLabel: 'Bosh sahifa',
+    productsLabel: 'Mahsulotlar',
+    statCapacityLabel: 'Tonna yillik distillash va ishlab chiqarish quvvati',
+    statYearsLabel: 'Yillik kimyo sanoati tajribasi',
+    statKnowledgeLabel: 'Akkreditatsiyadan oʻtgan ilmiy-innovatsion kompaniya',
+    statLabLabel: 'Xalqaro standartlarga mos sinov laboratoriyasi',
+    portfolioEyebrow: 'Mahsulotlar katalogi',
+    portfolioSubtitle:
+      'Zamonaviy distillash minoralari va qatʼiy laboratoriya nazorati yordamida ichki va eksport bozorlari uchun yuqori tozalikdagi erituvchilar va uglevodorodlarni ishlab chiqaramiz.',
+    productsCountSuffix: 'Mahsulot',
+    categories: [
+      {
+        slug: 'light-ester-solvents',
+        title: 'Yengil efir erituvchilar',
+        desc: 'Boʻyoq, smola, yelim va moslashuvchan qadoqlash sanoati uchun etil, butil, metil va izobutil asetatlar.',
+        image: '/wp-content/uploads/2026/04/4-scaled.jpg',
+        count: '4',
+      },
+      {
+        slug: 'heavy-ester-solvents',
+        title: 'Ogʻir efir erituvchilar',
+        desc: 'Pech boʻyoqlari va sanoat emallari uchun butil glikol asetat, PMA, diasetat va 2-etilgeksil asetat.',
+        image: '/wp-content/uploads/2026/08/حلال-های-استری-سنگین.jpg',
+        count: '4',
+      },
+      {
+        slug: 'hydrocarbons',
+        title: 'Uglevodorodlar',
+        desc: 'Yiliga 200 000 tonnadan ortiq yengil va ogʻir uglevodorodlar, oktan oshiruvchilar va uayt-spirit distillashi.',
+        image: '/wp-content/uploads/2026/04/1-1-scaled.jpg',
+        count: '4',
+      },
+      {
+        slug: 'ethylene-glycol',
+        title: 'Etilen glikollar',
+        desc: 'Antifriz suyuqliklari, poliester tolalar va PET smolalar uchun monoetilen glikol (MEG) va dietilen glikol (DEG).',
+        image: '/wp-content/uploads/2026/11/نهایی-سایت-4-1024x683.jpg',
+        count: '2',
+      },
+    ],
+    aboutHeadline: 'Mintaqadagi yetakchi efir erituvchilar va uglevodorodlar majmuasi',
+    aboutSecondParagraph:
+      'Uglevodorod xomashyosini chuqur qayta ishlash strategiyasiga muvofiq, Exir Pouyan zamonaviy laboratoriyasi va malakali muhandislari bilan Oʻzbekiston va qoʻshni mamlakatlarga avtomobil hamda temir yoʻl orqali muntazam eksportni yoʻlga qoʻygan.',
+    aboutBadgeYear: '2004 / 1383',
+    aboutBadgeSubtitle: 'Arak 2-sonli sanoat zonasida tashkil etilgan',
+    applicationsEyebrow: 'Sanoat tarmoqlari',
+    applicationsSubtitle:
+      'Yuqori tozalikdagi kimyoviy erituvchilarimiz turli ishlab chiqarish sohalarida asosiy xomashyo sifatida qoʻllaniladi.',
+    applications: [
+      { id: 1, title: 'Boʻyoq va smola sanoati', desc: 'Smolalarni bir tekis taqsimlash va qoplama yaltiroqligini oshirish uchun faol erituvchilar.' },
+      { id: 2, title: 'Oziq-ovqat va essensiyalar', desc: 'Yuqori tozalikdagi ekstraksiya erituvchisi va stabilizatorlar.' },
+      { id: 3, title: 'Yuvish vositalari', desc: 'Sanoat yogʻsizlantirgichlari va emulgatorlar tarkibiy qismi.' },
+      { id: 4, title: 'Farmatsevtika sanoati', desc: 'Faol farmatsevtik moddalarni ajratib olish va tozalash erituvchilari.' },
+      { id: 5, title: 'Keramika va kafel', desc: 'Raqamli keramika bosma siyohlari va sir tarkibiy qismlari.' },
+      { id: 6, title: 'Rezina va plastmassa', desc: 'Polimerlar elastikligini oshiruvchi plastifikator va erituvchilar.' },
+    ],
+    honorsEyebrow: 'Milliy mukofotlar',
+    viewAllStatues: 'Barcha mukofot va sertifikatlarni koʻrish',
+    statues: [
+      { img: '/wp-content/uploads/2022/03/tandis01-m.png', title: 'Namunaviy sanoat korxonasi' },
+      { img: '/wp-content/uploads/2022/03/tandis05-m.png', title: 'Eng yaxshi milliy eksportchi' },
+      { img: '/wp-content/uploads/2022/03/tandis08-m.png', title: 'Isteʼmolchilar huquqlari oltin mukofoti' },
+      { img: '/wp-content/uploads/2025/09/صادرکننده-1402-scaled-460x460.jpg', title: '2023–2024-yillar eng yaxshi eksportchisi' },
+      { img: '/wp-content/uploads/2024/02/تجلیل-از-صادرکنندگان-نمونه-سال-1403-460x460.jpg', title: 'Yilning namunaviy eksportchisi diplomi' },
+    ],
+    exhibitionsEyebrow: 'Tadbirlar va koʻrgazmalar',
+    exhibitions: [
+      { img: '/wp-content/uploads/2024/02/نمایشگاه-نفت-1404-scaled-550x400.jpg', title: '28-Xalqaro neft, gaz va neft-kimyo koʻrgazmasi', date: 'May 2024' },
+      { img: '/wp-content/uploads/2024/02/نمایشگاه-چاپ-و-بسته-بندی-1403-scaled-550x400.jpg', title: '30-Xalqaro bosma va qadoqlash koʻrgazmasi', date: 'Dekabr 2023' },
+      { img: '/wp-content/uploads/2026/09/نمایشگاه-رنگ-و-رزین-1403-scaled-550x400.jpg', title: '23-Boʻyoq, smola va sanoat qoplamalari koʻrgazmasi', date: 'Noyabr 2023' },
+      { img: '/wp-content/uploads/2026/11/بازدید-استاندار-از-اکسیر-پویان.jpg', title: 'Markaziy viloyat hokimining Exir Pouyan zavodiga tashrifi', date: 'Noyabr 2024' },
+    ],
+    ctaTitle: 'Kimyoviy erituvchilar va uglevodorodlarni yetkazib berishga tayyormiz',
+    ctaSubtitle:
+      'Texnik pasportlar (MSDS), narx takliflari va Oʻzbekiston hamda Markaziy Osiyo boʻyicha ulgurji shartnomalar uchun savdo boʻlimimiz bilan bogʻlaning.',
+  },
+
   en: {
     dir: 'ltr',
     metaTitle: 'Exir Pouyan – Chemical Material Manufacturer',

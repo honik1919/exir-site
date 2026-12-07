@@ -4,6 +4,22 @@ import { COMMON_TEXTS, PRODUCTS_DATA } from './content.ts';
 import { HOME_CONTENT } from './home-data.ts';
 import { CORPORATE_CONTENT } from './corporate-data.ts';
 
+export type SiteDomain = 'exirpouyan.com' | 'exirpouyan.ir';
+
+export function getSiteDomain(domainOverride?: string): SiteDomain {
+  const raw = (domainOverride ?? process.env.NEXT_PUBLIC_SITE_DOMAIN ?? 'exirpouyan.com')
+    .trim()
+    .toLowerCase();
+  if (raw === 'exirpouyan.ir' || raw.endsWith('.ir')) {
+    return 'exirpouyan.ir';
+  }
+  return 'exirpouyan.com';
+}
+
+export function getSiteOrigin(domainOverride?: string): string {
+  return `https://${getSiteDomain(domainOverride)}`;
+}
+
 export function resolveCategorySlug(category: string): string {
   if (category === 'ethylene-glycols') return 'ethylene-glycol';
   return category;
@@ -28,33 +44,64 @@ export function resolveContactPageType(
   return 'contact-arak';
 }
 
-export function buildHreflangAlternates(faPath: string, lang: Language = 'fa') {
-  const normalized = faPath.startsWith('/') ? faPath : `/${faPath}`;
-  const withTrailing = normalized === '/' ? '/' : normalized.endsWith('/') ? normalized : `${normalized}/`;
+export function buildHreflangAlternates(
+  subpath: string,
+  lang: Language | 'gateway' = 'fa',
+  domainOverride?: string
+) {
+  const normalized = subpath.startsWith('/') ? subpath : `/${subpath}`;
+  const withTrailing =
+    normalized === '/' ? '/' : normalized.endsWith('/') ? normalized : `${normalized}/`;
 
-  const faUrl = `https://exirpouyan.com${withTrailing}`;
-  const enUrl = `https://exirpouyan.com/en${withTrailing}`;
-  const trUrl = `https://exirpouyan.com/tr${withTrailing}`;
-  const ruUrl = `https://exirpouyan.com/ru${withTrailing}`;
-  const arUrl = `https://exirpouyan.com/ar${withTrailing}`;
+  const comOrigin = 'https://exirpouyan.com';
+  const irOrigin = 'https://exirpouyan.ir';
+  const activeOrigin = getSiteOrigin(domainOverride);
 
-  const canonicalMap: Record<Language, string> = {
-    fa: faUrl,
-    en: enUrl,
-    tr: trUrl,
-    ru: ruUrl,
-    ar: arUrl,
-  };
+  const faUrl = `${comOrigin}/fa${withTrailing}`;
+  const faIrUrl = `${irOrigin}/fa${withTrailing}`;
+  const faAfUrl = `${comOrigin}/fa-af${withTrailing}`;
+  const tgUrl = `${comOrigin}/tg${withTrailing}`;
+  const uzUrl = `${comOrigin}/uz${withTrailing}`;
+  const enUrl = `${comOrigin}/en${withTrailing}`;
+  const trUrl = `${comOrigin}/tr${withTrailing}`;
+  const ruUrl = `${comOrigin}/ru${withTrailing}`;
+  const arUrl = `${comOrigin}/ar${withTrailing}`;
+  const xDefaultUrl = withTrailing === '/' ? `${comOrigin}/` : enUrl;
+
+  const canonical =
+    lang === 'gateway' ? `${activeOrigin}/` : `${activeOrigin}/${lang}${withTrailing}`;
 
   return {
-    canonical: canonicalMap[lang] || faUrl,
+    canonical,
     languages: {
+      'fa-IR': faIrUrl,
       fa: faUrl,
+      'fa-AF': faAfUrl,
+      tg: tgUrl,
+      uz: uzUrl,
       en: enUrl,
       tr: trUrl,
       ru: ruUrl,
       ar: arUrl,
-      'x-default': faUrl,
+      'x-default': xDefaultUrl,
+    },
+  };
+}
+
+export function getGatewayMetadata(): Metadata {
+  const origin = getSiteOrigin();
+  return {
+    title: 'Exir Pouyan Chemical Manufacturing Co. | شرکت صنایع شیمیایی اکسیر پویان',
+    description:
+      'Exir Pouyan Chemical Manufacturing Company — international producer and exporter of ester solvents, light & heavy hydrocarbons, fuel additives, and ethylene glycols.',
+    alternates: buildHreflangAlternates('/', 'gateway'),
+    openGraph: {
+      title: 'Exir Pouyan Chemical Manufacturing Co.',
+      description:
+        'Producer and regional exporter of ester solvents, hydrocarbons, and ethylene glycols (>200,000 tons/year capacity).',
+      url: `${origin}/`,
+      siteName: 'Exir Pouyan Chemical Co.',
+      type: 'website',
     },
   };
 }
@@ -85,7 +132,10 @@ export function getCategoryMetadata(categorySlug: string, lang: Language): Metad
   const categoryInfo = home.categories.find((c) => c.slug === resolvedCategory);
   const sampleProduct = PRODUCTS_DATA.find((p) => p.categorySlug === resolvedCategory);
 
-  const title = categoryInfo?.title || sampleProduct?.translations[lang]?.categoryTitle || texts.productsTitle;
+  const title =
+    categoryInfo?.title ||
+    sampleProduct?.translations[lang]?.categoryTitle ||
+    texts.productsTitle;
   const description = categoryInfo?.desc || home.portfolioSubtitle;
 
   return {
@@ -98,7 +148,7 @@ export function getCategoryMetadata(categorySlug: string, lang: Language): Metad
 export function getCorporateMetadata(
   pageType: string,
   lang: Language,
-  faPath: string,
+  subpath: string,
   customTitle?: string
 ): Metadata {
   const texts = COMMON_TEXTS[lang] || COMMON_TEXTS.fa;
@@ -107,6 +157,9 @@ export function getCorporateMetadata(
   const fallbackTitles: Record<string, Record<Language, string>> = {
     events: {
       fa: 'رویدادها و نمایشگاه‌ها',
+      'fa-af': 'رویدادها و نمایشگاه‌های تجارتی',
+      tg: 'Чорабиниҳо ва намоишгоҳҳо',
+      uz: 'Tadbirlar va koʻrgazmalar',
       en: 'Events & Exhibitions',
       tr: 'Etkinlikler ve Fuarlar',
       ru: 'События и выставки',
@@ -114,6 +167,9 @@ export function getCorporateMetadata(
     },
     statues: {
       fa: 'تندیس‌ها و تقدیرنامه‌ها',
+      'fa-af': 'تندیس‌ها و تقدیرنامه‌ها',
+      tg: 'Ҷоизаҳо ва сипосномаҳо',
+      uz: 'Mukofotlar va faxriy yorliqlar',
       en: 'Statues & Awards',
       tr: 'Ödüller ve Takdirnameler',
       ru: 'Награды и дипломы',
@@ -121,6 +177,9 @@ export function getCorporateMetadata(
     },
     gallery: {
       fa: 'گالری تصاویر',
+      'fa-af': 'گالری تصاویر',
+      tg: 'Аксҳо',
+      uz: 'Fotogalereya',
       en: 'Photo Gallery',
       tr: 'Fotoğraf Galerisi',
       ru: 'Фотогалерея',
@@ -128,6 +187,9 @@ export function getCorporateMetadata(
     },
     memberships: {
       fa: 'عضویت‌ها و تشکل‌ها',
+      'fa-af': 'عضویت‌ها و اتاق‌های تجارت',
+      tg: 'Узвият дар ассотсиатсияҳо',
+      uz: 'Aʼzolik va uyushmalar',
       en: 'Memberships & Affiliations',
       tr: 'Üyelikler ve Kuruluşlar',
       ru: 'Членство в ассоциациях',
@@ -135,6 +197,9 @@ export function getCorporateMetadata(
     },
     'contact-arak': {
       fa: 'دفتر مرکزی ۱ (اراک) - تماس با ما',
+      'fa-af': 'دفتر مرکزی ۱ (اراک) - تماس با ما',
+      tg: 'Дафтари марказӣ 1 (Арак) - Тамос бо мо',
+      uz: 'Bosh ofis 1 (Arak) - Aloqa',
       en: 'Head Office 1 (Arak) - Contact Us',
       tr: 'Merkez Ofis 1 (Arak) - Bize Ulaşın',
       ru: 'Головной офис 1 (Арак) - Контакты',
@@ -142,6 +207,9 @@ export function getCorporateMetadata(
     },
     'contact-tehran': {
       fa: 'دفتر مرکزی ۲ (تهران) - تماس با ما',
+      'fa-af': 'دفتر مرکزی ۲ (تهران) - تماس با ما',
+      tg: 'Дафтари марказӣ 2 (Теҳрон) - Тамос бо мо',
+      uz: 'Bosh ofis 2 (Tehron) - Aloqa',
       en: 'Head Office 2 (Tehran) - Contact Us',
       tr: 'Merkez Ofis 2 (Tahran) - Bize Ulaşın',
       ru: 'Головной офис 2 (Тегеран) - Контакты',
@@ -149,6 +217,9 @@ export function getCorporateMetadata(
     },
     'contact-factory': {
       fa: 'کارخانه اکسیر پویان - تماس با ما',
+      'fa-af': 'فابریکه اکسیر پویان - تماس با ما',
+      tg: 'Корхонаи Эксир Пӯён - Тамос бо мо',
+      uz: 'Exir Pouyan zavodi - Aloqa',
       en: 'Factory Complex - Contact Us',
       tr: 'Fabrika ve Üretim Tesisi - Bize Ulaşın',
       ru: 'Завод и производственный комплекс - Контакты',
@@ -156,6 +227,9 @@ export function getCorporateMetadata(
     },
     'online-ordering': {
       fa: 'ثبت سفارش آنلاین',
+      'fa-af': 'ثبت فرمایش آنلاین',
+      tg: 'Фармоиши онлайн',
+      uz: 'Onlayn buyurtma',
       en: 'Online Ordering',
       tr: 'Online Sipariş',
       ru: 'Онлайн-заказ',
@@ -166,14 +240,17 @@ export function getCorporateMetadata(
   const title =
     customTitle ||
     entry?.title ||
-    (fallbackTitles[pageType]?.[lang] ? `${fallbackTitles[pageType][lang]} | ${texts.siteTitle}` : texts.siteTitle);
+    (fallbackTitles[pageType]?.[lang]
+      ? `${fallbackTitles[pageType][lang]} | ${texts.siteTitle}`
+      : texts.siteTitle);
 
   const description =
-    entry?.paragraphs.find((p) => p.length > 50)?.slice(0, 160) || texts.aboutDesc.slice(0, 160);
+    entry?.paragraphs.find((p) => p.length > 50)?.slice(0, 160) ||
+    texts.aboutDesc.slice(0, 160);
 
   return {
     title,
     description,
-    alternates: buildHreflangAlternates(faPath, lang),
+    alternates: buildHreflangAlternates(subpath, lang),
   };
 }

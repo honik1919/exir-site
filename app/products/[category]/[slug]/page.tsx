@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import React from 'react';
 import ProductDetailContent from '@/components/ProductDetailContent';
 import { PRODUCTS_DATA } from '@/lib/content';
-import { resolveCategorySlug, resolveProductSlug } from '@/lib/seo';
+import { buildHreflangAlternates, resolveCategorySlug, resolveProductSlug } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 
 export function generateStaticParams() {
@@ -37,17 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: t.metaTitle,
     description: t.description.slice(0, 160),
-    alternates: {
-      canonical: `https://exirpouyan.com/products/${resolvedCat}/${resolvedSlug}/`,
-      languages: {
-        fa: `https://exirpouyan.com/products/${resolvedCat}/${resolvedSlug}/`,
-        en: `https://exirpouyan.com/en/products/${resolvedCat}/${resolvedSlug}/`,
-        tr: `https://exirpouyan.com/tr/products/${resolvedCat}/${resolvedSlug}/`,
-        ru: `https://exirpouyan.com/ru/products/${resolvedCat}/${resolvedSlug}/`,
-        ar: `https://exirpouyan.com/ar/products/${resolvedCat}/${resolvedSlug}/`,
-        'x-default': `https://exirpouyan.com/products/${resolvedCat}/${resolvedSlug}/`,
-      },
-    },
+    alternates: buildHreflangAlternates(`/products/${resolvedCat}/${resolvedSlug}`, 'fa'),
   };
 }
 

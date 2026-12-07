@@ -45,6 +45,42 @@ const FOOTER_LABELS: Record<
     tehranPhone: 'تلفن تهران:',
     email: 'ایمیل:',
   },
+  'fa-af': {
+    aboutUs: 'درباره ما',
+    ceoMessage: 'پیام رئیس عمومی',
+    export: 'صادرات',
+    vision: 'چشم‌انداز شرکت',
+    knowledgeBased: 'شرکت دانش‌بنیان',
+    headOffice: 'دفتر مرکزی:',
+    factory: 'فابریکه:',
+    arakPhone: 'تلفون اراک:',
+    tehranPhone: 'تلفون تهران:',
+    email: 'ایمیل:',
+  },
+  tg: {
+    aboutUs: 'Дар бораи мо',
+    ceoMessage: 'Паёми директори генералӣ',
+    export: 'Содирот',
+    vision: 'Дидгоҳи ширкат',
+    knowledgeBased: 'Ширкати илмбунёд',
+    headOffice: 'Дафтари марказӣ:',
+    factory: 'Корхона:',
+    arakPhone: 'Тел. дар Арак:',
+    tehranPhone: 'Тел. дар Теҳрон:',
+    email: 'Почтаи электронӣ:',
+  },
+  uz: {
+    aboutUs: 'Kompaniya haqida',
+    ceoMessage: 'Bosh direktor murojaati',
+    export: 'Eksport',
+    vision: 'Kompaniya istiqboli',
+    knowledgeBased: 'Bilimga asoslangan',
+    headOffice: 'Bosh ofis:',
+    factory: 'Zavod:',
+    arakPhone: 'Arak tel:',
+    tehranPhone: 'Tehron tel:',
+    email: 'E-pochta:',
+  },
   en: {
     aboutUs: 'About Us',
     ceoMessage: 'Message of CEO',
@@ -99,7 +135,7 @@ export default function Footer({ lang }: FooterProps) {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const texts = COMMON_TEXTS[lang] || COMMON_TEXTS.fa;
   const f = FOOTER_LABELS[lang] || FOOTER_LABELS.fa;
-  const prefix = lang === 'fa' ? '' : `/${lang}`;
+  const prefix = `/${lang}`;
 
   useEffect(() => {
     const handleScroll = () => {

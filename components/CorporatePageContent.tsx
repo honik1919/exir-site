@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Language, COMMON_TEXTS } from '@/lib/content';
 import { CORPORATE_CONTENT } from '@/lib/corporate-data';
 import { HOME_CONTENT } from '@/lib/home-data';
+import { safeAssetSrc } from '@/lib/utils';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import DirectionSync from '@/components/DirectionSync';
@@ -114,6 +115,123 @@ const LABELS: Record<
       {
         title: 'اتاق بازرگانی مشترک ایران و افغانستان',
         desc: 'عضو رسمی اتاق مشترک و صادرکننده تخصصی حلال‌های صنعتی و فرآورده‌های پالایشگاهی.',
+      },
+    ],
+  },
+  'fa-af': {
+    home: 'صفحه اصلی',
+    intro: 'معرفی شرکت',
+    certs: 'تصدیق‌نامه‌ها و افتخارات',
+    contact: 'تماس با ما',
+    events: 'رویدادها و نمایشگاه‌های تجارتی',
+    statues: 'تندیس‌ها و تقدیرنامه‌ها',
+    gallery: 'گالری تصاویر',
+    memberships: 'عضویت‌ها و اتاق‌های تجارت',
+    arakOffice: 'دفتر مرکزی ۱ (اراک)',
+    tehranOffice: 'دفتر مرکزی ۲ (تهران)',
+    factoryTitle: 'فابریکه و مجتمع تولیدی',
+    statuesIntro:
+      'بخشی از تندیس‌ها، لوح‌های تقدیر و تصدیق‌نامه‌های رسمی که به شرکت صنایع کیمیاوی اکسیر پویان از سوی نهادهای ملی و بین‌المللی اعطا گردیده است:',
+    galleryIntro:
+      'تصاویر میدانی از مجتمع فابریکه‌ها، خطوط تولید، راکتورها، لابراتوار کنترول کیفیت و ناوگان انتقال اکسیر پویان:',
+    orderSubtitle:
+      'برای ثبت فرمایش آنلاین مواد کیمیاوی و حلال‌های صنعتی جهت صادرات به هرات، کابل و سایر ولایات، لطفاً فورم ذیل را خانه پری نمایید.',
+    addressLabel: 'آدرس:',
+    postalLabel: 'کود پستی:',
+    phoneLabel: 'تلفون:',
+    officialEmails: 'ایمیل‌های رسمی بخش‌ها',
+    ceoTitle: 'پیام رئیس عمومی شرکت اکسیر پویان',
+    ceoSubtitle: 'مدیریت عامل و هیئت مدیره',
+    membershipsList: [
+      {
+        title: 'اتحادیه صادرکنندگان فرآورده‌های نفت، گاز و پتروشیمی (OPEX)',
+        desc: 'عضو فعال و دارای رتبه برتر صادراتی در اتحادیه صادرکنندگان محصولات کیمیاوی و پتروشیمی.',
+      },
+      {
+        title: 'اتاق تجارت مشترک ایران و افغانستان',
+        desc: 'عضو رسمی اتاق مشترک و اکمال‌کننده مستقیم حلال‌های صنعتی و تیل‌افزودنی‌ها برای بازار هرات و کابل.',
+      },
+      {
+        title: 'اتاق تجارت مشترک ایران و عراق',
+        desc: 'عضو رسمی و صادرکننده مستمر انواع حلال‌های عضوی و مشتقات هیدروکاربنی.',
+      },
+    ],
+  },
+  tg: {
+    home: 'Саҳифаи асосӣ',
+    intro: 'Муаррифии ширкат',
+    certs: 'Сертификатҳо ва ифтихорот',
+    contact: 'Тамос бо мо',
+    events: 'Чорабиниҳо ва намоишгоҳҳо',
+    statues: 'Ҷоизаҳо ва сипосномаҳо',
+    gallery: 'Аксҳо',
+    memberships: 'Узвият дар ассотсиатсияҳо',
+    arakOffice: 'Дафтари марказӣ 1 (Арак)',
+    tehranOffice: 'Дафтари марказӣ 2 (Теҳрон)',
+    factoryTitle: 'Корхона ва маҷмааи истеҳсолӣ',
+    statuesIntro:
+      'Ҷоизаҳои миллӣ, сипосномаҳо ва сертификатҳои расмии ба ширкати саноати кимиёвии Эксир Пӯён додашуда:',
+    galleryIntro:
+      'Намоишгоҳи аксҳои маҷмааи корхонаҳо, хатҳои истеҳсолӣ, озмоишгоҳи назорати сифат ва нақлиёти боркаш:',
+    orderSubtitle:
+      'Лутфан барои дархости маҳсулоти кимиёвӣ, шиносномаи сифат ва нархномаи содиротӣ ба Тоҷикистон ва Осиёи Марказӣ варақаи зерро пур кунед.',
+    addressLabel: 'Суроға:',
+    postalLabel: 'Индекси почта:',
+    phoneLabel: 'Телефон:',
+    officialEmails: 'Почтаи электронии расмии шӯъбаҳо',
+    ceoTitle: 'Паёми директори генералӣ – Эксир Пӯён',
+    ceoSubtitle: 'Директори генералӣ ва Шӯрои мудирон',
+    membershipsList: [
+      {
+        title: 'Иттиҳодияи содиркунандагони нафт, газ ва нафту кимиё (OPEX)',
+        desc: 'Узви фаъол ва содиркунандаи беҳтарин дар иттиҳодияи миллии содиркунандагони маҳсулоти нафту кимиё.',
+      },
+      {
+        title: 'Палатаи савдо ва саноати муштарак',
+        desc: 'Узви расмӣ ва таъминкунандаи мунтазами ҳалкунандаҳои органикӣ ва маҳсулоти коркарди нафт.',
+      },
+      {
+        title: 'Ассотсиатсияи содиркунандагони маҳсулоти кимиёвӣ',
+        desc: 'Узви расмӣ ва шарики боэътимод дар содирот ба кишварҳои Осиёи Марказӣ ва ИДМ.',
+      },
+    ],
+  },
+  uz: {
+    home: 'Bosh sahifa',
+    intro: 'Kompaniya haqida',
+    certs: 'Sertifikatlar va mukofotlar',
+    contact: 'Aloqa',
+    events: 'Tadbirlar va koʻrgazmalar',
+    statues: 'Mukofotlar va faxriy yorliqlar',
+    gallery: 'Fotogalereya',
+    memberships: 'Aʼzolik va uyushmalar',
+    arakOffice: 'Bosh ofis 1 (Arak)',
+    tehranOffice: 'Bosh ofis 2 (Tehron)',
+    factoryTitle: 'Zavod va ishlab chiqarish majmuasi',
+    statuesIntro:
+      'Exir Pouyan kimyo ishlab chiqarish kompaniyasiga milliy va xalqaro tashkilotlar tomonidan berilgan mukofotlar va rasmiy sertifikatlar:',
+    galleryIntro:
+      'Ishlab chiqarish majmuamiz, rektifikatsiya minoralari, sifat nazorati laboratoriyasi va logistika parkidan suratlar:',
+    orderSubtitle:
+      'Oʻzbekiston va Markaziy Osiyoga eksport uchun kimyoviy erituvchilar narxi va texnik pasportini olish uchun quyidagi shaklni toʻldiring.',
+    addressLabel: 'Manzil:',
+    postalLabel: 'Pochta indeksi:',
+    phoneLabel: 'Telefon:',
+    officialEmails: 'Boʻlimlarning rasmiy elektron pochtalari',
+    ceoTitle: 'Bosh direktor murojaati – Exir Pouyan',
+    ceoSubtitle: 'Bosh direktor va Direktorlar kengashi',
+    membershipsList: [
+      {
+        title: 'Neft, gaz va neft-kimyo eksportchilari uyushmasi (OPEX)',
+        desc: 'Neft-kimyo mahsulotlari eksportchilari milliy uyushmasining faol aʼzosi va yetakchi eksportchisi.',
+      },
+      {
+        title: 'Qoʻshma Savdo-sanoat palatasi',
+        desc: 'Rasmiy aʼzo va Markaziy Osiyo bozoriga organik erituvchilar hamda uglevodorodlar yetkazib beruvchisi.',
+      },
+      {
+        title: 'Sanoat kimyoviy mahsulotlari eksportchilari assotsiatsiyasi',
+        desc: 'Mintaqaviy bozorlarga barqaror yuk tashish va eksport hamkori.',
       },
     ],
   },
@@ -279,42 +397,115 @@ export default function CorporatePageContent({ pageType, lang }: CorporatePagePr
   const texts = COMMON_TEXTS[lang] || COMMON_TEXTS.fa;
   const labels = LABELS[lang] || LABELS.fa;
   const home = HOME_CONTENT[lang] || HOME_CONTENT.fa;
-  const prefix = lang === 'fa' ? '' : `/${lang}`;
+  const prefix = `/${lang}`;
   const isRtl = home.dir === 'rtl';
   const Chevron = isRtl ? ChevronLeft : ChevronRight;
+  const isPersian = lang === 'fa' || lang === 'fa-af';
 
   const corporateEntry = CORPORATE_CONTENT[pageType]?.[lang] || CORPORATE_CONTENT[pageType]?.fa;
 
   const galleryItems: GalleryItem[] = [
     {
       src: '/wp-content/uploads/2026/06/درباره-ما-نهایی-scaled.jpg',
-      title: lang === 'fa' ? 'نمای کلی کارخانه اکسیر پویان' : 'Exir Pouyan Industrial Complex',
-      subtitle: lang === 'fa' ? 'شهرک صنعتی شماره ۲ اراک' : 'Industrial Zone No. 2, Arak',
+      title: isPersian
+        ? 'نمای کلی کارخانه اکسیر پویان'
+        : lang === 'tg'
+        ? 'Намои умумии корхонаи Эксир Пӯён'
+        : lang === 'uz'
+        ? 'Exir Pouyan sanoat majmuasining umumiy koʻrinishi'
+        : 'Exir Pouyan Industrial Complex',
+      subtitle: isPersian
+        ? 'شهرک صنعتی شماره ۲ اراک'
+        : lang === 'tg'
+        ? 'Минтақаи саноатии №2 Арак'
+        : lang === 'uz'
+        ? 'Arak 2-sonli sanoat zonasi'
+        : 'Industrial Zone No. 2, Arak',
     },
     {
       src: '/wp-content/uploads/2026/10/جایگزین-آزمایشگاه-آ-scaled.jpg',
-      title: lang === 'fa' ? 'آزمایشگاه تخصصی کنترل کیفیت و R&D' : 'Advanced Quality Control & R&D Laboratory',
-      subtitle: lang === 'fa' ? 'همکار اداره کل استاندارد' : 'National Standard Accredited',
+      title: isPersian
+        ? 'آزمایشگاه تخصصی کنترل کیفیت و R&D'
+        : lang === 'tg'
+        ? 'Озмоишгоҳи назорати сифат ва R&D'
+        : lang === 'uz'
+        ? 'Sifat nazorati va R&D laboratoriyasi'
+        : 'Advanced Quality Control & R&D Laboratory',
+      subtitle: isPersian
+        ? 'همکار اداره کل استاندارد'
+        : lang === 'tg'
+        ? 'Аккредитатсияи стандарти миллӣ'
+        : lang === 'uz'
+        ? 'Milliy standart akkreditatsiyasiga ega'
+        : 'National Standard Accredited',
     },
     {
       src: '/wp-content/uploads/2026/11/نهایی-سایت2-scaled.jpg',
-      title: lang === 'fa' ? 'برج‌های تقطیر پیوسته و مخازن ذخیره‌سازی' : 'Continuous Distillation Towers & Storage Tanks',
-      subtitle: lang === 'fa' ? 'ظرفیت سالیانه بیش از ۲۰۰,۰۰۰ تن' : 'Capacity > 200,000 Tons/Year',
+      title: isPersian
+        ? 'برج‌های تقطیر پیوسته و مخازن ذخیره‌سازی'
+        : lang === 'tg'
+        ? 'Бурҷҳои дистиллятсияи муттасил ва зарфҳои нигоҳдорӣ'
+        : lang === 'uz'
+        ? 'Uzluksiz distillash minoralari va saqlash tanklari'
+        : 'Continuous Distillation Towers & Storage Tanks',
+      subtitle: isPersian
+        ? 'ظرفیت سالیانه بیش از ۲۰۰,۰۰۰ تن'
+        : lang === 'tg'
+        ? 'Иқтидори солона беш аз 200,000 тонна'
+        : lang === 'uz'
+        ? 'Yillik quvvati 200 000 tonnadan ortiq'
+        : 'Capacity > 200,000 Tons/Year',
     },
     {
       src: '/wp-content/uploads/2026/10/آزمایشگاه-زیر-بالن-scaled.jpg',
-      title: lang === 'fa' ? 'تجهیزات تست و آنالیز دستگاهی GC' : 'Gas Chromatography & Spectrophotometry Units',
-      subtitle: lang === 'fa' ? 'سنجش خلوص شیمیایی حلال‌ها' : 'Solvent Purity Analysis',
+      title: isPersian
+        ? 'تجهیزات تست و آنالیز دستگاهی GC'
+        : lang === 'tg'
+        ? 'Таҷҳизоти таҳлили хроматографияи газӣ (GC)'
+        : lang === 'uz'
+        ? 'Gaz xromatografiyasi (GC) tahlil uskunalari'
+        : 'Gas Chromatography & Spectrophotometry Units',
+      subtitle: isPersian
+        ? 'سنجش خلوص شیمیایی حلال‌ها'
+        : lang === 'tg'
+        ? 'Таҳлили тозагии кимиёвии ҳалкунандаҳо'
+        : lang === 'uz'
+        ? 'Erituvchilarning kimyoviy tozaligini tahlil qilish'
+        : 'Solvent Purity Analysis',
     },
     {
       src: '/wp-content/uploads/2022/02/exirpouyan-factory-03.jpg',
-      title: lang === 'fa' ? 'محوطه بارگیری و انتقال ناوگان تانکری' : 'Logistics, Fleet Loading & Bulk Distribution',
-      subtitle: lang === 'fa' ? 'صادرات به کشورهای همسایه و منطقه' : 'Regional & International Exports',
+      title: isPersian
+        ? 'محوطه بارگیری و انتقال ناوگان تانکری'
+        : lang === 'tg'
+        ? 'Майдони боркунӣ ва интиқоли автосистернаҳо'
+        : lang === 'uz'
+        ? 'Yuklash maydoni va sisterna transporti logistikasi'
+        : 'Logistics, Fleet Loading & Bulk Distribution',
+      subtitle: isPersian
+        ? 'صادرات به کشورهای همسایه و منطقه'
+        : lang === 'tg'
+        ? 'Содирот ба кишварҳои минтақа'
+        : lang === 'uz'
+        ? 'Mintaqaviy va xalqaro eksport'
+        : 'Regional & International Exports',
     },
     {
       src: '/wp-content/uploads/2026/11/نهایی-سایت-4-1024x683.jpg',
-      title: lang === 'fa' ? 'خطوط تولید و راکتورهای استری‌فیکاسیون' : 'Esterification Reactors & Processing Lines',
-      subtitle: lang === 'fa' ? 'تولید بوتیل استات و اتیل استات' : 'Butyl Acetate & Ethyl Acetate Synthesis',
+      title: isPersian
+        ? 'خطوط تولید و راکتورهای استری‌فیکاسیون'
+        : lang === 'tg'
+        ? 'Хатҳои истеҳсолӣ ва реакторҳои этерификатсия'
+        : lang === 'uz'
+        ? 'Eterifikatsiya reaktorlari va ishlab chiqarish liniyalari'
+        : 'Esterification Reactors & Processing Lines',
+      subtitle: isPersian
+        ? 'تولید بوتیل استات و اتیل استات'
+        : lang === 'tg'
+        ? 'Истеҳсоли бутил асетат ва этил асетат'
+        : lang === 'uz'
+        ? 'Butil atsetat va etil atsetat sintezi'
+        : 'Butyl Acetate & Ethyl Acetate Synthesis',
     },
   ];
 
@@ -326,12 +517,15 @@ export default function CorporatePageContent({ pageType, lang }: CorporatePagePr
     })),
     {
       src: '/wp-content/uploads/2024/02/واحد-های-منتخب-صنعتی-و-معدنی-1403-scaled-550x400.jpg',
-      title:
-        lang === 'fa'
-          ? 'واحد منتخب صنعتی و معدنی سال ۱۴۰۳'
-          : lang === 'ar'
-          ? 'الوحدة الصناعية والمعدنية المختارة 1403'
-          : 'Selected Industrial & Mining Unit 2024',
+      title: isPersian
+        ? 'واحد منتخب صنعتی و معدنی سال ۱۴۰۳'
+        : lang === 'tg'
+        ? 'Корхонаи беҳтарини саноатӣ ва маъдании соли 2024'
+        : lang === 'uz'
+        ? '2024-yilning tanlangan sanoat va konchilik korxonasi'
+        : lang === 'ar'
+        ? 'الوحدة الصناعية والمعدنية المختارة 1403'
+        : 'Selected Industrial & Mining Unit 2024',
       subtitle: texts.siteTitle,
     },
   ];
@@ -474,7 +668,7 @@ export default function CorporatePageContent({ pageType, lang }: CorporatePagePr
 
             <div className="lg:col-span-5">
               <img
-                src={SECTION_IMAGES[pageType] || '/wp-content/uploads/2026/06/درباره-ما-نهایی-scaled.jpg'}
+                src={safeAssetSrc(SECTION_IMAGES[pageType] || '/wp-content/uploads/2026/06/درباره-ما-نهایی-scaled.jpg')}
                 alt={pageTitle}
                 className="rounded border border-white/10 shadow-2xl w-full object-cover"
               />
@@ -553,7 +747,7 @@ export default function CorporatePageContent({ pageType, lang }: CorporatePagePr
                 className="bg-[#1c1c1c] rounded overflow-hidden border border-white/5 hover:border-[#fab207]/40 transition-all"
               >
                 <img
-                  src={ex.img}
+                  src={safeAssetSrc(ex.img)}
                   alt={ex.title}
                   className="w-full aspect-16/9 object-cover"
                 />
@@ -580,8 +774,12 @@ export default function CorporatePageContent({ pageType, lang }: CorporatePagePr
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-[#fab207] shrink-0 mt-1" />
                     <span>
-                      {lang === 'fa'
+                      {isPersian
                         ? 'اراک - میدان دارایی - خیابان شهید هاشمی‌نژاد - روبروی ساختمان استانداری - روبروی کوچه تبرک - جنب معاونت فرهنگی و امور جوانان - ساختمان رزیدنس - پلاک ۲۸'
+                        : lang === 'tg'
+                        ? 'Эрон, Арак, майдони Дороӣ, кӯчаи Шаҳид Ҳошиминажод, бинои Резиденс, хонаи 28'
+                        : lang === 'uz'
+                        ? 'Eron, Arak, Darayi maydoni, Shahid Hoshiminejad koʻchasi, Residence binosi, 28-uy'
                         : lang === 'ar'
                         ? 'أراك - ساحة دارايي - شارع الشهيد هاشمي نجاد - مقابل مبنى المحافظة - مبنى رزيدنس - رقم 28'
                         : 'Daryayi Square, Shahid Hasheminejad St., opposite the Governorate, Residence Building, No. 28, Arak, Iran'}

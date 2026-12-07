@@ -177,6 +177,48 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "شركة إكسير بويان",
         "تُنتج 14 منتجًا في هذه المجموعة وتطرحها في السوق."
       ]
+    },
+    "fa-af": {
+      "title": "درباره ما – اکسیرپویان",
+      "heading": "درباره ما",
+      "paragraphs": [
+        "اکسیر پویان",
+        "شرکت صنایع کیمیاوی اکسیر پویان با بیش از دو دهه تجربه در تولید مواد کیمیاوی عضوی، فعالیت خود را در سال ۱۳۸۳ در شهرک صنعتی نمبر ۲ اراک در مساحتی بیش از سه هکتار آغاز نمود تا ضمن تأمین نیازهای صنعتی، اموال کیمیاوی و حلال‌های باکیفیت را به بازارهای افغانستان و منطقه صادر نماید.",
+        "اهداف و مأموریت",
+        "همسو با سیاست جلوگیری از فروش مواد خام و توسعه ظرفیت‌های تصفیه‌خانه‌ای، اکسیر پویان تولید و صادرات هایدروکربن‌های سبک و سنگین، نفتا و حلال‌های استری نظیر اتیل استات، بوتیل استات، متیل استات و بوتیل گلیکول استات را با لابراتوار معیاری و تیم تخصصی خود گسترش داده است.",
+        "محصولات و تولیدات اصلی اکسیر پویان",
+        "اتیلن گلایکول‌ها (MEG / DEG) به عنوان ماده اساسی انتی‌فریز و مایعات خنک‌کننده صنعتی.",
+        "هایدروکربن‌های سبک و سنگین با ظرفیت تصفیه سالیانه بیش از ۲۰۰,۰۰۰ تن جهت صادرات.",
+        "حلال‌های استری سبک و سنگین ویژه کارخانه‌های رنگ، چسب، چاپ و بسته‌بندی در هرات، کابل و مزار شریف."
+      ]
+    },
+    "tg": {
+      "title": "Дар бораи мо – Эксир Пӯён",
+      "heading": "Дар бораи мо",
+      "paragraphs": [
+        "Эксир Пӯён",
+        "Ширкати Эксир Пӯён бо зиёда аз бист сол таҷриба дар истеҳсоли маводи кимиёвии органикӣ соли 2004 дар минтақаи саноатии №2 шаҳри Арок дар масоҳати беш аз се гектар фаъолияти худро оғоз намуда, ба истеҳсоли ҳалкунандаҳои алифатикӣ, ароматикӣ, гликолҳо ва эфирҳои сабуку вазнин шурӯъ кард.",
+        "Мақсад ва рисолат",
+        "Тибқи сиёсати рушди коркарди амиқи нафту кимиё, ширкати Эксир Пӯён бо такя ба озмоишгоҳи муосири стандартӣ ва мутахассисони соҳибтаҷриба ба истеҳсол ва содироти карбогидридҳои сабуку вазнин ва ҳалкунандаҳои саноатӣ ба кишварҳои минтақа машғул аст.",
+        "Маҳсулоти асосии Эксир Пӯён",
+        "Этиленгликолҳо — моддаи кимиёвии асосӣ барои истеҳсоли антифриз, нахҳои полиэфирӣ ва зарфҳои PET.",
+        "Карбогидридҳо — истеҳсол ва содироти солонаи зиёда аз 200 000 тонна карбогидридҳои сабук, вазнин ва баландбардорандаи октан.",
+        "Ҳалкунандаҳои эфирии сабук ва вазнин — этилацетат, бутилацетат, метилацетат, BGA ва PMA барои саноати ранг, ширеш ва чоп."
+      ]
+    },
+    "uz": {
+      "title": "Biz haqimizda – Exir Pouyan",
+      "heading": "Biz haqimizda",
+      "paragraphs": [
+        "Exir Pouyan",
+        "Organik kimyoviy moddalar ishlab chiqarishda yigirma yildan ortiq tajribaga ega Exir Pouyan kompaniyasi 2004-yilda Arak 2-sonli sanoat zonasida uch gektardan ortiq maydonda ish boshlagan. Kompaniya alifatik va aromatik erituvchilar, glikollar hamda etil asetat, butil asetat, metil asetat kabi yengil va ogʻir efirlarni ishlab chiqaradi.",
+        "Maqsad va missiya",
+        "Neft xomashyosini chuqur qayta ishlash va eksport salohiyatini oshirish strategiyasiga muvofiq, Exir Pouyan zamonaviy sinov laboratoriyasi va malakali mutaxassislari bilan yengil va ogʻir uglevodorodlar hamda nafta ishlab chiqarish va eksport qilishda yetakchi oʻrinni egallagan.",
+        "Exir Pouyan asosiy mahsulotlari",
+        "Etilen glikollar — antifriz, sovutish suyuqliklari va poliester tolalar ishlab chiqarishda asosiy kimyoviy xomashyo.",
+        "Uglevodorodlar — yiliga 200 000 tonnadan ortiq yengil va ogʻir uglevodorodlar hamda yoqilgʻi oktan oshiruvchilari eksporti.",
+        "Yengil va ogʻir efir erituvchilar — boʻyoq, smola, yelim va qadoqlash sanoati uchun yuqori tozalikdagi qutbli erituvchilar."
+      ]
     }
   },
   "company-resume": {
@@ -230,6 +272,36 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "أرست شركة إكسير بويان، بمساعدة زملائها المتخصصين، شرف تسجيل براءات الاختراع في إنتاج المنتجات وعمليات الإنتاج. ولذلك صُنِّفت في السنوات الأخيرة، بعد المراجعات التي أجرتها معاونية العلم والتكنولوجيا في رئاسة الجمهورية، ضمن الشركات القائمة على المعرفة، وفي السنوات الأخيرة حصلت باستمرار على لقب المصدِّر المتميز بفضل النمو الملحوظ في صادرات منتجاتها.",
         "واعتبرت دائمًا جودة المنتجات ورضا العملاء والتنمية المستدامة والالتزام بالمتطلبات البيئية من أهم مبادئ نشاطها، وتسير على طريق تطوير الأسواق المحلية والدولية."
       ]
+    },
+    "fa-af": {
+      "title": "سوانح و پیشینه شرکت – اکسیرپویان",
+      "heading": "سوانح و پیشینه شرکت",
+      "paragraphs": [
+        "شرکت صنایع کیمیاوی اکسیر پویان با بیش از دو دهه تجربه در صنعت مواد کیمیاوی، فعالیت خود را در سال ۱۳۸۳ در شهرک صنعتی نمبر ۲ اراک در مساحتی بیش از سه هکتار با هدف ایجاد اشتغال و تأمین نیازهای صنعتی بازارهای داخلی و منطقه‌ای آغاز کرد.",
+        "این شرکت با بهره‌گیری از دانش تخنیکی و تجهیزات مدرن در بخش تولید حلال‌های آلیفاتیک، آروماتیک، گلیکول‌ها و استرهای سبک و سنگین فعالیت می‌نماید.",
+        "اکسیر پویان با ثبت اختراع در فرآیندهای تولیدی و اخذ جواز رسمی شرکت دانش‌بنیان، در سال‌های اخیر به عنوان صادرکننده نمونه ملی شناخته شده و همکاری تجارتی مستمری با تجار افغانستان دارد.",
+        "کیفیت تضمینی، رضایت مشتریان، انکشاف پایدار و رعایت معیارهای محیط زیستی از اصول اساسی فعالیت ما می‌باشد."
+      ]
+    },
+    "tg": {
+      "title": "Маълумотномаи ширкат – Эксир Пӯён",
+      "heading": "Маълумотномаи ширкат",
+      "paragraphs": [
+        "Ширкати Эксир Пӯён бо зиёда аз бист сол таҷриба дар саноати кимиё фаъолияти худро соли 2004 дар минтақаи саноатии №2 шаҳри Арок дар майдони беш аз се гектар оғоз намудааст.",
+        "Бо истифода аз технологияҳои муосир ва донишҳои техникӣ ширкат ҳалкунандаҳои органикӣ, гликолҳо ва эфирҳои сабуку вазнинро истеҳсол мекунад.",
+        "Эксир Пӯён бо сабти ихтироот дар равандҳои истеҳсолӣ мақоми ширкати илмбунёдро соҳиб гардида, дар солҳои охир борҳо унвони содиркунандаи намунавиро ба даст овардааст.",
+        "Сифати баланди маҳсулот, қаноатмандии мизоҷон ва риояи меъёрҳои экологӣ пояҳои асосии фаъолияти мо мебошанд."
+      ]
+    },
+    "uz": {
+      "title": "Kompaniya rezyumesi – Exir Pouyan",
+      "heading": "Kompaniya rezyumesi",
+      "paragraphs": [
+        "Kimyo sanoatida yigirma yildan ortiq tajribaga ega Exir Pouyan kompaniyasi 2004-yilda Arak 2-sonli sanoat zonasida uch gektardan ortiq hududda faoliyatini boshlagan.",
+        "Zamonaviy uskunalar va texnik bilimlar asosida kompaniya alifatik va aromatik erituvchilar, glikollar hamda etil, butil, metil asetat va BGA kabi efirlarni ishlab chiqaradi.",
+        "Exir Pouyan ishlab chiqarish jarayonlarida patentlarni roʻyxatdan oʻtkazib, rasmiy ilmiy-innovatsion kompaniya maqomiga ega boʻldi va koʻp yillardan buyon namunaviy eksportchi unvonini qoʻlga kiritib kelmoqda.",
+        "Mahsulot sifati, mijozlar mamnuniyati, barqaror rivojlanish va ekologik meʼyorlarga rioya qilish faoliyatimizning bosh tamoyillaridir."
+      ]
     }
   },
   "company-vision": {
@@ -277,6 +349,33 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "تتمثل رؤية شركة إكسير بويان في أن تصبح واحدة من العلامات التجارية الرائدة والموثوقة في مجال تصدير الهيدروكربونات والمذيبات الكيميائية على المستوى الإقليمي، وأن يكون لها حضور فاعل في الأسواق العالمية. ونسعى إلى كسب مكانة مستقرة وموثوقة في سلسلة التوريد العالمية من خلال التطوير المستمر للبنية التحتية اللوجستية والارتقاء بمعايير الجودة وتوسيع شبكة التعاون الدولي.",
         "ترسم إكسير بويان مستقبلًا تصبح فيه، بالاستفادة من المعرفة المتخصصة والابتكار في العمليات التجارية واستخدام أساليب النقل الحديثة وإدارة التصدير، نموذجًا ناجحًا في التجارة الدولية للمنتجات الكيميائية والهيدروكربونية.",
         "نؤمن بأن التنمية المستدامة والالتزام بالمبادئ المهنية والمسؤولية تجاه العملاء والشركاء التجاريين وخلق قيمة مضافة اقتصادية للبلاد تمهّد الطريق لتحقيق هذه الرؤية. وهدفنا النهائي بناء علاقات طويلة الأمد ومستدامة قائمة على الثقة مع العملاء في الأسواق الإقليمية والعالمية."
+      ]
+    },
+    "fa-af": {
+      "title": "دورنما و اهداف شرکت – اکسیرپویان",
+      "heading": "دورنما و اهداف شرکت",
+      "paragraphs": [
+        "دورنمای شرکت اکسیر پویان تبدیل شدن به یکی از معتبرترین برندهای تأمین‌کننده هایدروکربن‌ها و حلال‌های کیمیاوی در سطح منطقه، افغانستان، آسیای مرکزی و بازارهای جهانی است.",
+        "ما با گسترش زیرساخت‌های ترانسپورتی زمینی و ریلی، ارتقای معیارهای کیفی و تقویت روابط با شرکای تجارتی در هرات و کابل، جایگاهی پایدار و مطمئن در زنجیره تأمین منطقه ایجاد می‌نماییم.",
+        "هدف نهایی ما ایجاد همکاری‌های طولانی‌مدت، شفاف و مبتنی بر اعتماد با مشتریان و فابریکه‌های تولیدی در سطح منطقه و جهان است."
+      ]
+    },
+    "tg": {
+      "title": "Дурнамои ширкат – Эксир Пӯён",
+      "heading": "Дурнамои ширкат",
+      "paragraphs": [
+        "Дурнамои ширкати Эксир Пӯён табдил ёфтан ба яке аз брендҳои пешсаф ва боэътимод дар содироти карбогидридҳо ва ҳалкунандаҳои кимиёвӣ дар сатҳи минтақа ва бозорҳои ҷаҳонӣ мебошад.",
+        "Бо рушди инфрасохтори логистикӣ, баланд бардоштани стандартҳои сифат ва васеъ кардани шабакаи ҳамкориҳои байналмилалӣ мо мавқеи устуворро дар занҷираи таъминоти Осиёи Марказӣ таъмин мекунем.",
+        "Мақсади ниҳоии мо бунёди муносибатҳои дарозмуддат, шаффоф ва ба эътимод асосёфта бо мизоҷон дар Тоҷикистон ва кишварҳои минтақа аст."
+      ]
+    },
+    "uz": {
+      "title": "Kompaniya istiqboli – Exir Pouyan",
+      "heading": "Kompaniya istiqboli",
+      "paragraphs": [
+        "Exir Pouyan kompaniyasining strategik maqsadi — mintaqa va jahon bozorlarida uglevodorodlar hamda kimyoviy erituvchilar eksporti boʻyicha yetakchi va ishonchli brendlardan biriga aylanishdir.",
+        "Logistika infratuzilmasini doimiy rivojlantirish, sifat standartlarini oshirish va xalqaro hamkorlik tarmogʻini kengaytirish orqali global taʼminot zanjirida barqaror oʻrin egallashga intilamiz.",
+        "Yakuniy maqsadimiz Oʻzbekiston, Markaziy Osiyo va xalqaro bozorlardagi mijozlar bilan uzoq muddatli, oʻzaro ishonchga asoslangan hamkorlikni yoʻlga qoʻyishdir."
       ]
     }
   },
@@ -341,6 +440,36 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "في إطار تطوير البنية التحتية للتصدير وزيادة الكفاءة في سلسلة التوريد، أُضيف التصدير عبر السكك الحديدية إلى خدمات الشركة عام 1404 (2025)، وأُرسلت أولى شحنات التصدير عبر السكك الحديدية بنجاح إلى الدول المستهدفة. وتُعد هذه الخطوة خطوة فعالة نحو تقليل تكاليف الخدمات اللوجستية وزيادة سرعة التسليم وتنويع أساليب النقل الدولي.",
         "وبنظرة استشرافية ونهج قائم على التعاون المستدام، تواصل شركة إكسير بويان تعزيز مكانتها كواحدة من الشركات النشطة والموثوقة في تصدير المنتجات الكيميائية والهيدروكربونية."
       ]
+    },
+    "fa-af": {
+      "title": "صادرات به افغانستان و منطقه – اکسیرپویان",
+      "heading": "صادرات به افغانستان و منطقه",
+      "paragraphs": [
+        "شرکت اکسیر پویان یکی از پیشگامان صادرات هایدروکربن‌های سبک و سنگین، اتیل استات، بوتیل استات، متیل استات و سایر حلال‌های کیمیاوی به افغانستان، ازبکستان، تاجیکستان، عراق، پاکستان، ترکیه و امارات می‌باشد.",
+        "در بخش تجارت با افغانستان، اموال شرکت بصورت منظم از طریق گمرکات اسلام‌قلعه، تورغندی، میلک و خطوط ریلی خواف–هرات به تجار و کارخانه‌های کابل، هرات، قندهار و مزار شریف ارسال می‌گردد.",
+        "تمامی محموله‌های صادراتی دارای برگه آنالیز لابراتواری (COA) و برگه اطلاعات ایمنی (MSDS) بوده و با بسته‌بندی استاندارد تانکر، IBC و بشکه تحویل داده می‌شوند.",
+        "با راه‌اندازی صادرات ریلی در سال ۱۴۰۴، سرعت انتقال اموال و صرفه‌جویی در مصارف ترانسپورتی برای مشتریان صادراتی دوچندان شده است."
+      ]
+    },
+    "tg": {
+      "title": "Содирот – Эксир Пӯён",
+      "heading": "Содирот",
+      "paragraphs": [
+        "Ширкати Эксир Пӯён яке аз пешсафони содироти карбогидридҳои сабуку вазнин, этилацетат, бутилацетат, метилацетат ва дигар ҳалкунандаҳои кимиёвӣ ба Тоҷикистон, Ӯзбекистон, Афғонистон, Ироқ, Туркия ва кишварҳои минтақа мебошад.",
+        "Иҷрои бомуваффақият дар тиҷорати байналмилалӣ боис гардид, ки ширкат борҳо унвони содиркунандаи намунавиро соҳиб шавад.",
+        "Тамоми маҳсулоти содиротӣ дар зарфҳои стандартӣ бо шиносномаи сифат ва назорати дақиқи лабораторӣ интиқол дода мешаванд.",
+        "Соли 2025 ба хадамоти содиротии ширкат интиқоли роҳи оҳан низ илова гардид, ки суръати таҳвилро ба кишварҳои Осиёи Марказӣ афзоиш дод ва хароҷоти нақлиётиро кам кард."
+      ]
+    },
+    "uz": {
+      "title": "Eksport – Exir Pouyan",
+      "heading": "Eksport",
+      "paragraphs": [
+        "Exir Pouyan kompaniyasi yengil va ogʻir uglevodorodlar, etil asetat, butil asetat, metil asetat va boshqa kimyoviy erituvchilarni Oʻzbekiston, Tojikiston, Afgʻoniston, Iroq, Turkiya, Ozarbayjon va BAA kabi mintaqa mamlakatlariga eksport qiluvchi yetakchi korxonalardan biridir.",
+        "Xalqaro savdodagi barqaror faoliyati natijasida kompaniya koʻp yillar davomida namunaviy eksportchi unvoniga sazovor boʻlgan.",
+        "Barcha eksport yuklari laboratoriya tahlil sertifikati (COA) va xavfsizlik pasporti (MSDS) bilan taʼminlanib, xalqaro tashish meʼyorlariga muvofiq yetkazib beriladi.",
+        "2025-yilda kompaniya xizmatlariga temir yoʻl eksporti ham qoʻshilib, Markaziy Osiyo mamlakatlariga ilk temir yoʻl vagonlari muvaffaqiyatli joʻnatildi va logistika xarajatlari sezilarli darajada kamaytirildi."
+      ]
     }
   },
   "hse": {
@@ -380,6 +509,30 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
       "paragraphs": [
         "قسم السلامة والإطفاء – HSE1",
         "إن الالتزام بمبادئ السلامة والصحة المهنية كركنين أساسيين لخلق بيئة صحية وآمنة يُعد ضرورة. وبخبرة تبلغ 20 عامًا، وضعت شركة إكسير بويان هذين المبدأين في مقدمة أولوياتها منذ البداية، وإلى جانب زيادة جودة الإنتاج وكميته اهتمت بالحفاظ على صحة قوتها العاملة. ولذلك اعتمدت الشركة سياسة HSE تماشيًا مع سياسات مجال صحة العاملين والسلامة والبيئة وإدارة موارد الطاقة، وبذلت قصارى جهدها للسير على هذا الطريق على النحو الأمثل، وجعلت الالتزام بهذه السياسة والمسؤولية عنها واجبًا على جميع العاملين في المجمع. ولهذا فإن منع الحوادث وتقليل الخسائر الناتجة عنها واجب مهم وأساسي يقوم به قسم السلامة والإطفاء في شركة إكسير بويان بكادر خبير ونهج وقائي في مجال السلامة والتحكم في مختلف مستويات وأنواع الحالات الطارئة. ولتحقيق هدف «صفر حوادث» ينفذ قسم السلامة مجموعة من المهام التنظيمية بمشاركة جميع المجموعات التشغيلية والإدارية."
+      ]
+    },
+    "fa-af": {
+      "title": "بخش ایمنی، صحت و اطفائیه (HSE) – اکسیرپویان",
+      "heading": "بخش ایمنی، صحت و اطفائیه – HSE",
+      "paragraphs": [
+        "رعایت اصول ایمنی و صحت شغلی دو رکن اساسی در ایجاد محیط کار مصئون و سالم است. شرکت دانش‌بنیان اکسیر پویان با بیش از ۲۰ سال سابقه، حفاظت از جان کارمندان و حفظ محیط زیست را در صدر اولویت‌های خود قرار داده است.",
+        "واحد ایمنی و اطفائیه مجتمع با تیم مجرب و تجهیزات مدرن، برنامه‌های پیشگیرانه و کنترول شرایط اضطراری را برای دستیابی به هدف «حادثه صفر» در تمامی خطوط تولیدی و مخازن تطبیق می‌نماید."
+      ]
+    },
+    "tg": {
+      "title": "Шӯъбаи бехатарӣ ва сӯхторхомӯшкунӣ (HSE) – Эксир Пӯён",
+      "heading": "Бехатарӣ, тандурустӣ ва муҳити зист (HSE)",
+      "paragraphs": [
+        "Риояи принсипҳои бехатарӣ ва гигиенаи меҳнат асоси ташкили муҳити кории солим ва бехатар мебошад. Ширкати Эксир Пӯён бо таҷрибаи 20-сола ҳифзи саломатии кормандон ва муҳити зистро афзалияти аввалиндараҷа медонад.",
+        "Шӯъбаи бехатарӣ ва сӯхторхомӯшкунӣ бо дастаи ботаҷриба барои ноил шудан ба ҳадафи «сифр садама» дар тамоми бахшҳои истеҳсолӣ чорабиниҳои пешгирикунанда мегузаронад."
+      ]
+    },
+    "uz": {
+      "title": "Mehnat muhofazasi va yongʻin xavfsizligi (HSE) – Exir Pouyan",
+      "heading": "Mehnat muhofazasi va ekologiya (HSE)",
+      "paragraphs": [
+        "Xavfsizlik va mehnat gigiyenasi tamoyillariga rioya qilish sogʻlom ish muhitini yaratishning asosiy shartidir. Exir Pouyan 20 yillik faoliyati davomida xodimlar salomatligi va atrof-muhitni muhofaza qilishni ustuvor vazifa sifatida belgilagan.",
+        "Zavodning xavfsizlik va yongʻinga qarshi boʻlimi «nol baxtsiz hodisa» maqsadiga erishish uchun barcha ishlab chiqarish boʻlinmalarida profilaktika va favqulodda vaziyatlarni nazorat qilish ishlarini muntazam amalga oshiradi."
       ]
     }
   },
@@ -440,6 +593,36 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "ونأمل أن نتمكن، بالتوكل على الله سبحانه وتعالى وبمرافقة وتفاني جميع الموظفين المجتهدين، من أداء دور فاعل في مجال الإنتاج في وطننا العزيز.",
         "محمود رضا نيک خلق"
       ]
+    },
+    "fa-af": {
+      "title": "پیام رئیس و مدیرعامل – اکسیرپویان",
+      "heading": "پیام رئیس شرکت",
+      "paragraphs": [
+        "به نام خداوند هستی",
+        "در دنیای صنعتی امروز، شرکت‌هایی در میدان رقابت پیروز اند که نوآوری، کیفیت و انعطاف‌پذیری در برابر تحولات بازار را سرلوحه کار خود قرار دهند. حضور موفق شرکت دانش‌بنیان اکسیر پویان به عنوان برند پیشرو در صنایع کیمیاوی نتیجه لطف الهی و کوشش خستگی‌ناپذیر مدیران و کارمندان ما در طول دو دهه فعالیت است.",
+        "اکنون در آستانه سومین دهه فعالیت، اکسیر پویان با ارتقای کیفیت تولیدات و گسترش روابط تجارتی با کشورهای همسایه از جمله افغانستان و آسیای مرکزی، گام‌های استواری در جهت تأمین نیازهای مشتریان عزیز برمی‌دارد.",
+        "محمودرضا نیک خلق"
+      ]
+    },
+    "tg": {
+      "title": "Паёми директори генералӣ – Эксир Пӯён",
+      "heading": "Паёми директори генералӣ",
+      "paragraphs": [
+        "Ба номи Офаридгори ҳастӣ",
+        "Дар ҷаҳони муосири саноатӣ ширкатҳое муваффақ мешаванд, ки навоварӣ, сифат ва мутобиқшавӣ ба тағйироти бозорро асоси фаъолияти худ қарор медиҳанд. Шинохта шудани Эксир Пӯён ҳамчун рамзи пешрафт дар саноати кимиёи бахши хусусӣ натиҷаи заҳмати бистсолаи роҳбарон ва кормандони мост.",
+        "Имрӯз дар остонаи даҳсолаи сеюми фаъолият Эксир Пӯён бо истифода аз технологияҳои нав ва густариши ҳузур дар бозорҳои байналмилалӣ ва Осиёи Марказӣ қадамҳои устувор мегузорад.",
+        "Маҳмудризо Никхалқ"
+      ]
+    },
+    "uz": {
+      "title": "Bosh direktor murojaati – Exir Pouyan",
+      "heading": "Bosh direktor murojaati",
+      "paragraphs": [
+        "Yaratganning nomi bilan",
+        "Bugungi sanoat dunyosida raqobatda muvaffaqiyat qozonadigan kompaniyalar — bu ijodkorlik, innovatsiya va bozor oʻzgarishlariga moslashuvchanlikni ustuvor qoʻyadigan korxonalardir. Exir Pouyan kompaniyasining xususiy kimyo sanoatidagi yetakchi mavqei yigirma yillik fidokorona mehnat samarasidir.",
+        "Faoliyatimizning uchinchi oʻn yilligi ostonasida Exir Pouyan mahsulot sifatini doimiy oshirish va Markaziy Osiyo hamda xalqaro bozorlardagi mijozlar ehtiyojlarini qondirish yoʻlida dadil qadamlar tashlamoqda.",
+        "Mahmudrizo Nikxalq"
+      ]
     }
   },
   "research-and-development": {
@@ -482,6 +665,30 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
       "paragraphs": [
         "بصفتها شركة رائدة قائمة على المعرفة، جعلت شركة إكسير بويان البحث والتطوير (R&D) ليس مجرد قسم، بل المحور الرئيسي لأنشطتها واستراتيجية نموها. ونؤمن إيمانًا عميقًا بأن المعرفة المتخصصة والابتكار المستمر هما أصولنا الرئيسية في خلق قيمة مستدامة للعملاء والصناعة والمجتمع.",
         "يعمل قسم البحث والتطوير لدينا، بفريق من النخب العلمية والخبراء البارزين، على توسيع حدود المعرفة في هذه المجالات باستمرار."
+      ]
+    },
+    "fa-af": {
+      "title": "تحقیق و انکشاف (R&D) – اکسیرپویان",
+      "heading": "تحقیق و انکشاف (R&D)",
+      "paragraphs": [
+        "شرکت اکسیر پویان به عنوان یک شرکت دانش‌بنیان پیشرو، بخش تحقیق و انکشاف (R&D) را محور اصلی رشد و ارتقای کیفیت تولیدات کیمیاوی خود قرار داده است.",
+        "تیم تخصصی لابراتوار تحقیقاتی ما همواره در تلاش است تا فرمولاسیون‌های جدید، خلوص بالاتر و فرآیندهای تولیدی بهینه را برای پاسخگویی به نیازهای صنایع مختلف انکشاف دهد."
+      ]
+    },
+    "tg": {
+      "title": "Таҳқиқот ва рушд (R&D) – Эксир Пӯён",
+      "heading": "Таҳқиқот ва рушд (R&D)",
+      "paragraphs": [
+        "Ҳамчун ширкати пешсафи илмбунёд, Эксир Пӯён бахши таҳқиқот ва рушдро (R&D) меҳвари асосии стратегияи рушди худ қарор додааст.",
+        "Шӯъбаи таҳқиқоти мо бо ҷалби мутахассисони барҷастаи кимиё барои такмили технологияҳои истеҳсолӣ ва эҷоди арзиши устувор барои мизоҷон пайваста фаъолият мекунад."
+      ]
+    },
+    "uz": {
+      "title": "Ilmiy-tadqiqot boʻlimi (R&D) – Exir Pouyan",
+      "heading": "Ilmiy-tadqiqot va rivojlantirish (R&D)",
+      "paragraphs": [
+        "Yetakchi ilmiy-innovatsion kompaniya sifatida Exir Pouyan ilmiy-tadqiqot va tajriba-konstruktorlik ishlarini (R&D) oʻz oʻsish strategiyasining markaziga qoʻygan.",
+        "Malakali kimyogar mutaxassislardan iborat R&D jamoamiz mijozlar va sanoat tarmoqlari uchun barqaror qiymat yaratish maqsadida doimiy ravishda yangi texnologiyalar ustida ishlamoqda."
       ]
     }
   },
@@ -650,6 +857,33 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "شركة إكسير بويان",
         "تُنتج 14 منتجًا في هذه المجموعة وتطرحها في السوق."
       ]
+    },
+    "fa-af": {
+      "title": "شرکت دانش‌بنیان – اکسیرپویان",
+      "heading": "شرکت دانش‌بنیان",
+      "paragraphs": [
+        "شرکت اکسیر پویان در سال ۱۳۹۶ از سوی معاونت علمی و فناوری ریاست جمهوری به حیث شرکت دانش‌بنیان رسمی شناخته شد.",
+        "این دستاورد حاصل اتکا به دانش تخنیکی، ثبت اختراعات صنعتی و سال‌ها تجربه در تولید حلال‌های استری و تصفیه هایدروکربن‌ها است.",
+        "ترکیب دانش، تجربه و نوآوری به ما کمک می‌کند تا اموال کیمیاوی با کیفیت استندرد بین‌المللی را با قیمت رقابتی به مشتریان افغانستان و منطقه عرضه کنیم."
+      ]
+    },
+    "tg": {
+      "title": "Ширкати илмбунёд – Эксир Пӯён",
+      "heading": "Ширкати илмбунёд",
+      "paragraphs": [
+        "Ширкати Эксир Пӯён соли 2017 расман ба феҳристи ширкатҳои илмбунёд (Knowledge-Based) шомил гардид.",
+        "Ин дастовард натиҷаи такя ба донишҳои махсуси кимиёвӣ, ихтирооти бақайдгирифташуда ва таҷрибаи тӯлонии истеҳсолӣ мебошад.",
+        "Мо боварӣ дорем, ки пайванди илм, таҷриба ва навоварӣ рақобатпазирии маҳсулоти моро дар бозорҳои дохилӣ ва байналмилалӣ таъмин мекунад."
+      ]
+    },
+    "uz": {
+      "title": "Ilmiy-innovatsion kompaniya – Exir Pouyan",
+      "heading": "Ilmiy-innovatsion kompaniya",
+      "paragraphs": [
+        "Exir Pouyan 2017-yilda Fan va texnologiyalar boshqarmasi tomonidan rasman ilmiy-innovatsion (Knowledge-Based) kompaniya maqomini olgan.",
+        "Ushbu yutuq kompaniyaning maxsus texnik bilimlar, sanoat patentlari va kimyoviy mahsulotlar ishlab chiqarishdagi koʻp yillik tajribasiga tayanganining natijasidir.",
+        "Bilim, tajriba va innovatsiyalarning uygʻunligi mahsulot sifatini doimiy yaxshilash va xalqaro bozorlarda raqobatbardoshlikni oshirishda hal qiluvchi ahamiyatga ega."
+      ]
     }
   },
   "contact-arak": {
@@ -778,6 +1012,36 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "البريد الإلكتروني للوحدة الإدارية:",
         "info@exirpouyan.com"
       ]
+    },
+    "fa-af": {
+      "title": "دفتر مرکزی ۱ (اراک) – اکسیرپویان",
+      "heading": "دفتر مرکزی ۱ (اراک)",
+      "paragraphs": [
+        "معلومات تماس دفتر مرکزی اراک: میدان دارایی، سرک شهید هاشمی‌نژاد، روبروی ساختمان ولایت، ساختمان رزیدنس، پلاک ۲۸",
+        "کود پستی: 3813765675",
+        "تیلفون: 33809 (086) (۲۰ خط)",
+        "ایمیل تجارت خارجی: F.COMMERCE@exirpouyan.com"
+      ]
+    },
+    "tg": {
+      "title": "Дафтари марказӣ 1 (Арок) – Эксир Пӯён",
+      "heading": "Дафтари марказӣ 1 (Арок)",
+      "paragraphs": [
+        "Суроғаи дафтари марказии Арок: Майдони Дороӣ, кӯчаи Шаҳид Ҳошиминажод, бинои Residence, № 28, Арок, Эрон",
+        "Индекси почта: 3813765675",
+        "Телефон: +98 (86) 33809",
+        "Почтаи тиҷорати хориҷӣ: F.COMMERCE@exirpouyan.com"
+      ]
+    },
+    "uz": {
+      "title": "Bosh ofis 1 (Arak) – Exir Pouyan",
+      "heading": "Bosh ofis 1 (Arak)",
+      "paragraphs": [
+        "Arak bosh ofisi manzili: Daryayi maydoni, Shahid Hasheminejad koʻchasi, Residence binosi, 28-uy, Arak, Eron",
+        "Pochta indeksi: 3813765675",
+        "Telefon: +98 (86) 33809",
+        "Tashqi savdo elektron pochtasi: F.COMMERCE@exirpouyan.com"
+      ]
     }
   },
   "contact-tehran": {
@@ -901,6 +1165,36 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "البريد الإلكتروني للوحدة الإدارية:",
         "info@exirpouyan.com"
       ]
+    },
+    "fa-af": {
+      "title": "دفتر مرکزی ۲ (تهران) – اکسیرپویان",
+      "heading": "دفتر مرکزی ۲ (تهران)",
+      "paragraphs": [
+        "آدرس دفتر مرکزی تهران: تهران، خیابان شهید بهشتی، نمبر ۲۰۲",
+        "کود پستی: 1577836331",
+        "تیلفون: 58754 (021)",
+        "ایمیل تجارت خارجی: F.COMMERCE@exirpouyan.com"
+      ]
+    },
+    "tg": {
+      "title": "Дафтари марказӣ 2 (Теҳрон) – Эксир Пӯён",
+      "heading": "Дафтари марказӣ 2 (Теҳрон)",
+      "paragraphs": [
+        "Суроға: Теҳрон, кӯчаи Шаҳид Беҳиштӣ, бинои 202, Эрон",
+        "Индекси почта: 1577836331",
+        "Телефон: +98 (21) 58754",
+        "Почтаи тиҷорати хориҷӣ: F.COMMERCE@exirpouyan.com"
+      ]
+    },
+    "uz": {
+      "title": "Bosh ofis 2 (Tehron) – Exir Pouyan",
+      "heading": "Bosh ofis 2 (Tehron)",
+      "paragraphs": [
+        "Manzil: Tehron shahri, Shahid Beheshti koʻchasi, 202-uy, Eron",
+        "Pochta indeksi: 1577836331",
+        "Telefon: +98 (21) 58754",
+        "Tashqi savdo elektron pochtasi: F.COMMERCE@exirpouyan.com"
+      ]
     }
   },
   "contact-factory": {
@@ -1018,6 +1312,36 @@ export const CORPORATE_CONTENT: Record<string, Record<Language, CorporateLocaliz
         "F.COMMERCE@exirpouyan.com",
         "البريد الإلكتروني للوحدة الإدارية:",
         "info@exirpouyan.com"
+      ]
+    },
+    "fa-af": {
+      "title": "فابریکه و مجتمع تولیدی – اکسیرپویان",
+      "heading": "فابریکه و مجتمع تولیدی",
+      "paragraphs": [
+        "آدرس فابریکه: کیلومتر ۱۷ سرک فراهان، شهرک صنعتی نمبر ۲ اراک، سرک ارغوان ۳",
+        "کود پستی: 3833151743",
+        "تیلفون: 33573306 (086) (۱۰ خط)",
+        "ایمیل: info@exirpouyan.com"
+      ]
+    },
+    "tg": {
+      "title": "Завод ва маҷмааи истеҳсолӣ – Эксир Пӯён",
+      "heading": "Завод ва маҷмааи истеҳсолӣ",
+      "paragraphs": [
+        "Суроғаи завод: Километри 17 роҳи Фараҳон, минтақаи саноатии №2, кӯчаи Арғавон 3, Арок, Эрон",
+        "Индекси почта: 3833151743",
+        "Телефон: +98 (86) 33573306",
+        "Почтаи электронӣ: info@exirpouyan.com"
+      ]
+    },
+    "uz": {
+      "title": "Zavod va ishlab chiqarish majmuasi – Exir Pouyan",
+      "heading": "Zavod va ishlab chiqarish majmuasi",
+      "paragraphs": [
+        "Zavod manzili: Farahon yoʻli 17-km, 2-sonli sanoat zonasi, Argʻuvon 3-koʻchasi, Arak, Eron",
+        "Pochta indeksi: 3833151743",
+        "Telefon: +98 (86) 33573306",
+        "Elektron pochta: info@exirpouyan.com"
       ]
     }
   }

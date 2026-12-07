@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Language, ProductItem, PRODUCTS_DATA, COMMON_TEXTS } from '@/lib/content';
 import { HOME_CONTENT } from '@/lib/home-data';
+import { safeAssetSrc } from '@/lib/utils';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import DirectionSync from '@/components/DirectionSync';
@@ -36,6 +37,27 @@ const PRODUCT_SECTION_LABELS: Record<
     packaging: 'روش‌های بسته‌بندی و تحویل',
     packagingIntro: 'شرکت صنایع شیمیایی اکسیر پویان این محصول را مطابق نیاز و درخواست مشتری در اشکال زیر تأمین می‌نماید:',
     related: 'سایر محصولات این گروه',
+  },
+  'fa-af': {
+    overview: 'معرفی و مشخصات محصول',
+    applications: 'کاربردهای عمده و صنایع هدف',
+    packaging: 'شیوه‌های بسته‌بندی و تحویل اموال',
+    packagingIntro: 'شرکت صنایع شیمیایی اکسیر پویان این محصول کیمیاوی را مطابق فرمایش تاجران و مشتریان در اشکال ذیل اکمال می‌نماید:',
+    related: 'سایر محصولات این کتگوری',
+  },
+  tg: {
+    overview: 'Муаррифӣ ва хосиятҳои маҳсулот',
+    applications: 'Соҳаҳои асосии истифода ва саноат',
+    packaging: 'Усулҳои бастабандӣ ва интиқол',
+    packagingIntro: 'Ширкати саноати кимиёвии Эксир Пӯён ин маҳсулотро мутобиқи дархости мизоҷон дар шаклҳои зерин таъмин менамояд:',
+    related: 'Дигар маҳсулоти ин гурӯҳ',
+  },
+  uz: {
+    overview: 'Mahsulot tavsifi va xususiyatlari',
+    applications: 'Asosiy qoʻllanilish sohalari',
+    packaging: 'Qadoqlash va yetkazib berish turlari',
+    packagingIntro: 'Exir Pouyan kimyo kompaniyasi ushbu mahsulotni buyurtmachi talabiga koʻra quyidagi qadoqlarda yetkazib beradi:',
+    related: 'Ushbu toifadagi boshqa mahsulotlar',
   },
   en: {
     overview: 'Product Overview',
@@ -72,7 +94,7 @@ export default function ProductDetailContent({ product, lang }: ProductDetailCon
   const home = HOME_CONTENT[lang] || HOME_CONTENT.fa;
   const pLabels = PRODUCT_SECTION_LABELS[lang] || PRODUCT_SECTION_LABELS.fa;
   const t = product.translations[lang] || product.translations.fa;
-  const prefix = lang === 'fa' ? '' : `/${lang}`;
+  const prefix = `/${lang}`;
   const isRtl = home.dir === 'rtl';
   const Chevron = isRtl ? ChevronLeft : ChevronRight;
 
@@ -130,7 +152,7 @@ export default function ProductDetailContent({ product, lang }: ProductDetailCon
             <div className="sticky top-28 bg-[#1c1c1c] rounded p-6 border border-white/10 shadow-xl flex flex-col items-center">
               <div className="w-full aspect-square relative rounded overflow-hidden bg-black/40 flex items-center justify-center p-4">
                 <img
-                  src={product.image}
+                  src={safeAssetSrc(product.image)}
                   alt={t.title}
                   className="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-500"
                 />
@@ -234,7 +256,7 @@ export default function ProductDetailContent({ product, lang }: ProductDetailCon
                   >
                     <div className="aspect-square w-full relative mb-4 rounded overflow-hidden bg-black/40 flex items-center justify-center p-4">
                       <img
-                        src={rel.image}
+                        src={safeAssetSrc(rel.image)}
                         alt={rt.title}
                         className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform"
                       />

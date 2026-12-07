@@ -2,18 +2,49 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion } from 'motion/react';
+import type { Language } from '@/lib/content';
 
 export interface HeroSliderProps {
-  lang?: 'fa' | 'en' | 'tr' | 'ru' | 'ar';
+  lang?: Language;
 }
 
-const SLIDER_TEXTS = {
+const SLIDER_TEXTS: Record<
+  Language,
+  {
+    subtitle: string;
+    title: string;
+    labText: string;
+    prevLabel: string;
+    nextLabel: string;
+  }
+> = {
   fa: {
     subtitle: 'بهره برداری سالیانه بیش از 200000 تن از تقطیر و تولید',
     title: 'هیدروکربن های سنگین و سبک',
     labText: 'مرجع انجام انواع آزمون بر اساس استاندارهای ملی و بین المللی',
     prevLabel: 'اسلاید قبلی',
     nextLabel: 'اسلاید بعدی',
+  },
+  'fa-af': {
+    subtitle: 'ظرفیت بهره‌برداری سالانه بیش از ۲۰۰,۰۰۰ تُن از تقطیر و تولید',
+    title: 'هیدروکاربن‌های سنگین و سبک',
+    labText: 'لابراتوار مرجع جهت انجام انواع آزمایش‌ها بر اساس ستندردهای ملی و بین‌المللی',
+    prevLabel: 'اسلاید قبلی',
+    nextLabel: 'اسلاید بعدی',
+  },
+  tg: {
+    subtitle: 'Истихроҷ ва истеҳсоли солона беш аз 200 000 тонна аз дистиллятсия',
+    title: 'Карбогидридҳои вазнин ва сабук',
+    labText: 'Озмоишгоҳи маълумотии анҷоми санҷишҳо тибқи стандартҳои миллӣ ва байналмилалӣ',
+    prevLabel: 'Слайди қаблӣ',
+    nextLabel: 'Слайди навбатӣ',
+  },
+  uz: {
+    subtitle: 'Yiliga 200 000 tonnadan ortiq distillash va kimyoviy ishlab chiqarish quvvati',
+    title: 'Ogʻir va yengil uglevodorodlar',
+    labText: 'Milliy va xalqaro standartlar asosida sinovlar oʻtkazuvchi akkreditatsiyalangan laboratoriya',
+    prevLabel: 'Oldingi slayd',
+    nextLabel: 'Keyingi slayd',
   },
   en: {
     subtitle: 'Annual operation of more than 200,000 tons of distillation and production',
@@ -109,8 +140,8 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <style jsx>{`
-        .exir-slide-bg-vignette::after {
+      <style jsx global>{`
+        #exir-hero-slider .exir-slide-bg-vignette::after {
           content: '';
           position: absolute;
           inset: 0;
@@ -123,7 +154,7 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           pointer-events: none;
         }
 
-        .exir-layers-box {
+        #exir-hero-slider .exir-layers-box {
           position: absolute;
           top: 50%;
           left: calc(50% - 356px);
@@ -136,7 +167,7 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           z-index: 10;
         }
 
-        .exir-layer-logo {
+        #exir-hero-slider .exir-layer-logo {
           width: 410px;
           max-width: 85vw;
           height: auto;
@@ -146,21 +177,23 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
         }
 
-        .exir-layer-sub {
-          background: rgba(0, 0, 0, 0.55);
+        #exir-hero-slider .exir-layer-sub {
+          background: rgba(0, 0, 0, 0.72);
+          backdrop-filter: blur(2px);
           color: #ffffff;
           font-size: 20px;
           font-weight: 400;
           line-height: 28px;
-          padding: 10px 14px;
+          padding: 10px 16px;
           letter-spacing: -0.025em;
           text-align: center;
           max-width: 100%;
           border-radius: 2px;
         }
 
-        .exir-layer-title {
-          background: rgba(0, 0, 0, 0.6);
+        #exir-hero-slider .exir-layer-title {
+          background: rgba(0, 0, 0, 0.76);
+          backdrop-filter: blur(2px);
           color: #ffffff;
           font-size: 30px;
           font-weight: 400;
@@ -172,7 +205,7 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           border-radius: 2px;
         }
 
-        .exir-layer-lab-wrap {
+        #exir-hero-slider .exir-layer-lab-wrap {
           position: absolute;
           top: 50%;
           left: 50%;
@@ -181,8 +214,9 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           max-width: 90%;
         }
 
-        .exir-layer-lab {
-          background: rgba(0, 0, 0, 0.6);
+        #exir-hero-slider .exir-layer-lab {
+          background: rgba(0, 0, 0, 0.72);
+          backdrop-filter: blur(2px);
           color: #ffffff;
           font-size: 24px;
           line-height: 1.5;
@@ -191,7 +225,7 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           border-radius: 2px;
         }
 
-        .exir-arrow {
+        #exir-hero-slider .exir-arrow {
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
@@ -211,50 +245,50 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           outline: none;
         }
 
-        .exir-arrow:hover {
+        #exir-hero-slider .exir-arrow:hover {
           background: rgba(255, 255, 255, 0.43);
         }
 
-        .exir-arrow svg {
+        #exir-hero-slider .exir-arrow svg {
           width: 22px;
           height: 22px;
           fill: #ffffff;
         }
 
-        .exir-arrow-left {
+        #exir-hero-slider .exir-arrow-left {
           left: 20px;
         }
 
-        .exir-arrow-right {
+        #exir-hero-slider .exir-arrow-right {
           right: 20px;
         }
 
         @media (max-width: 1100px) {
-          .exir-layers-box {
+          #exir-hero-slider .exir-layers-box {
             left: 50%;
             width: 82%;
           }
-          .exir-layer-logo {
+          #exir-hero-slider .exir-layer-logo {
             width: 260px;
           }
-          .exir-layer-sub {
+          #exir-hero-slider .exir-layer-sub {
             font-size: 15px;
             white-space: normal;
             text-align: center;
           }
-          .exir-layer-title {
+          #exir-hero-slider .exir-layer-title {
             font-size: 20px;
             padding: 14px;
             white-space: normal;
             text-align: center;
           }
-          .exir-layer-lab {
+          #exir-hero-slider .exir-layer-lab {
             font-size: 18px;
           }
-          .exir-arrow-left {
+          #exir-hero-slider .exir-arrow-left {
             left: 8px;
           }
-          .exir-arrow-right {
+          #exir-hero-slider .exir-arrow-right {
             right: 8px;
           }
         }

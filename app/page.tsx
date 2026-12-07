@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import React from 'react';
-import HomePageContent from '@/components/HomePageContent';
-import { getHomeMetadata } from '@/lib/seo';
+import GeoGateway from '@/components/GeoGateway';
+import { getGatewayMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = getHomeMetadata('fa');
+export const metadata: Metadata = getGatewayMetadata();
 
-export default function RootHomePage() {
-  return <HomePageContent lang="fa" />;
+export default function RootGatewayPage() {
+  return <GeoGateway />;
 }

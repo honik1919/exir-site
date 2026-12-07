@@ -55,6 +55,16 @@ test('validateOrderPayload enforces required fields, valid email, length caps, a
   assert.equal(valid.data?.message.length, 2000);
   assert.equal(valid.data?.packageType, 'IBC');
   assert.equal(valid.data?.lang, 'en');
+
+  for (const regionalLang of ['fa-af', 'tg', 'uz']) {
+    const res = validateOrderPayload({
+      fullName: 'Regional Buyer',
+      phone: '+93700123456',
+      lang: regionalLang,
+    });
+    assert.equal(res.valid, true);
+    assert.equal(res.data?.lang, regionalLang);
+  }
 });
 
 test('SlidingWindowRateLimiter allows up to 3 requests in 10 minutes and resets afterwards', () => {

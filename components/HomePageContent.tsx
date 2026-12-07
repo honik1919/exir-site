@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Language, COMMON_TEXTS } from '@/lib/content';
 import { HOME_CONTENT } from '@/lib/home-data';
+import { safeAssetSrc } from '@/lib/utils';
 import HeroSlider from '@/components/HeroSlider';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -26,7 +27,7 @@ export default function HomePageContent({ lang }: HomePageContentProps) {
   const texts = COMMON_TEXTS[lang] || COMMON_TEXTS.fa;
   const home = HOME_CONTENT[lang] || HOME_CONTENT.fa;
   const isRtl = home.dir === 'rtl';
-  const prefix = lang === 'fa' ? '' : `/${lang}`;
+  const prefix = `/${lang}`;
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   return (
@@ -100,7 +101,7 @@ export default function HomePageContent({ lang }: HomePageContentProps) {
             >
               <div className="relative aspect-4/3 overflow-hidden bg-black">
                 <img
-                  src={cat.image}
+                  src={safeAssetSrc(cat.image)}
                   alt={cat.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
@@ -150,7 +151,7 @@ export default function HomePageContent({ lang }: HomePageContentProps) {
             <div className="lg:col-span-6 relative">
               <div className="relative rounded overflow-hidden border border-white/10 shadow-2xl">
                 <img
-                  src="/wp-content/uploads/2026/06/درباره-ما-نهایی-scaled.jpg"
+                  src={safeAssetSrc('/wp-content/uploads/2026/06/درباره-ما-نهایی-scaled.jpg')}
                   alt={texts.aboutExir}
                   className="w-full h-auto object-cover"
                 />
@@ -250,7 +251,7 @@ export default function HomePageContent({ lang }: HomePageContentProps) {
               >
                 <div className="w-28 h-28 relative flex items-center justify-center mb-4">
                   <img
-                    src={s.img}
+                    src={safeAssetSrc(s.img)}
                     alt={s.title}
                     className="max-h-full max-w-full object-contain filter group-hover:brightness-110 transition-transform group-hover:scale-105"
                   />
@@ -292,7 +293,7 @@ export default function HomePageContent({ lang }: HomePageContentProps) {
             >
               <div className="aspect-16/10 overflow-hidden bg-black">
                 <img
-                  src={ex.img}
+                  src={safeAssetSrc(ex.img)}
                   alt={ex.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />

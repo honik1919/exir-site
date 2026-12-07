@@ -1,4 +1,4 @@
-export type Language = 'fa' | 'en' | 'tr' | 'ru' | 'ar';
+export type Language = 'fa' | 'fa-af' | 'tg' | 'uz' | 'en' | 'tr' | 'ru' | 'ar';
 
 export interface ProductItem {
   slug: string;
@@ -30,7 +30,10 @@ export interface NavMenuItem {
 }
 
 export const SITE_LANGUAGES: { code: Language; label: string; dir: 'rtl' | 'ltr'; flag: string }[] = [
-  { code: 'fa', label: 'فارسی', dir: 'rtl', flag: '/images/flags/fa.png' },
+  { code: 'fa', label: 'فارسی (ایران)', dir: 'rtl', flag: '/images/flags/fa.png' },
+  { code: 'fa-af', label: 'فارسی دری', dir: 'rtl', flag: '/images/flags/fa-af.svg' },
+  { code: 'tg', label: 'Тоҷикӣ', dir: 'ltr', flag: '/images/flags/tg.svg' },
+  { code: 'uz', label: 'Oʻzbekcha', dir: 'ltr', flag: '/images/flags/uz.svg' },
   { code: 'en', label: 'English', dir: 'ltr', flag: '/images/flags/en.png' },
   { code: 'tr', label: 'Türkçe', dir: 'ltr', flag: '/images/flags/tr.png' },
   { code: 'ru', label: 'Русский', dir: 'ltr', flag: '/images/flags/ru.png' },
@@ -53,6 +56,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
           'نرمال بوتیل استات نوعی استر با بویی شبیه به بوی میوه می‌باشد که به عنوان حلال با قدرت حلالیت بالا در صنایع رنگ و رزین، به‌ویژه در رنگ‌های اتومبیلی و رنگ‌های صنعتی مورد مصرف در صنایع پتروشیمی و پالایشگاهی کاربرد دارد. همچنین در تولید چسب‌ها، تینرها، پلیمرها، نیتروسلولز، جلاها، روکش‌ها، چرم مصنوعی و شوینده‌ها به کار می‌رود. شرکت اکسیر پویان مفتخر است نرمال بوتیل استات اورتان گرید را برای پوشش‌های پلی‌یورتان تولید و عرضه نماید.',
         applications: ['صنایع رنگ و رزین اتومبیلی', 'صنایع چسب و تینرسازی', 'پلیمرها و نیتروسلولز', 'چرم مصنوعی و پوشش‌های صنعتی'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      'fa-af': {
+        title: 'نرمال بوتیل استات (درجه اورتان)',
+        categoryTitle: 'حلال‌های استری سبک',
+        metaTitle: 'نرمال بوتیل استات (درجه اورتان) – اکسیرپویان',
+        description:
+          'نرمال بوتیل استات یک استر صنعتی با بوی میوه‌ای و قدرت حلالیت بسیار بالا در فابریکه‌های تولید رنگ، رزین، چسب و تینر در بازارهای هرات و کابل است. این تولید کیمیاوی در رنگ‌های موتر، پوشش‌های فلزی، چرم مصنوعی و رزین‌های پلی‌یورتان کاربرد فراوان دارد. شرکت اکسیر پویان اموال درجه اول اورتان را با تحویلی منظم به مرزهای اسلام‌قلعه و تورغندی عرضه می‌دارد.',
+        applications: ['تولیدات رنگ و رزین موتر و ساختمانی', 'کارخانه‌های چسب و تینرسازی', 'صنعت چرم مصنوعی و لاک‌های نیتروسلولز', 'پوشش‌های محافظتی صنعتی'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Бутилацетати нормалӣ (навъи уретанӣ)',
+        categoryTitle: 'Ҳалкунандаҳои эфирии сабук',
+        metaTitle: 'Бутилацетати нормалӣ (навъи уретанӣ) – Эксир Пӯён',
+        description:
+          'Бутилацетати нормалӣ эфири органикӣ бо бӯи мевагӣ буда, ҳамчун ҳалкунандаи пуриқтидор дар саноати ранг ва қатрон, рангҳои мошинсозӣ, ширешҳо, тунуккунандаҳо ва пӯшишҳои полиуретанӣ истифода мешавад. Ширкати Эксир Пӯён бутилацетати дараҷаи уретаниро бо сифати содиротӣ ба бозорҳои Тоҷикистон ва минтақа пешниҳод менамояд.',
+        applications: ['Рангҳои мошинӣ ва саноатӣ', 'Истеҳсоли ширеш ва растворителҳо', 'Локҳои нитроселлюлозӣ ва полимерҳо', 'Чарми сунъӣ ва пӯшишҳои муҳофизатӣ'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Normal Butil Asetat (Uretan darajasi)',
+        categoryTitle: 'Yengil efir erituvchilar',
+        metaTitle: 'Normal Butil Asetat (Uretan darajasi) – Exir Pouyan',
+        description:
+          'Normal butil asetat mevali hidga ega yuqori erituvchanlik xususiyatiga ega efir boʻlib, boʻyoq va smola sanoatida, ayniqsa avtomobil va sanoat qoplamalarida keng qoʻllaniladi. Shuningdek, yelimlar, erituvchilar, nitrosellyuloza laklari va sunʼiy charm ishlab chiqarishda ishlatiladi. Exir Pouyan poliuretan tizimlari uchun maxsus uretan darajadagi mahsulotni yetkazib beradi.',
+        applications: ['Avtomobil va sanoat boʻyoqlari', 'Yelim va tiner ishlab chiqarish', 'Polimerlar va nitrosellyuloza', 'Sunʼiy charm qoplamalari'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
       },
       en: {
         title: 'Normal Butyl Acetate (Urethane Grade)',
@@ -107,6 +137,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
         applications: ['لاک‌های نیتروسلولزی', 'جوهرهای چاپ فلکسوگرافی', 'پوشش‌های چوب و فلز'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
       },
+      'fa-af': {
+        title: 'ایزوبوتیل استات',
+        categoryTitle: 'حلال‌های استری سبک',
+        metaTitle: 'ایزوبوتیل استات – اکسیرپویان',
+        description:
+          'ایزوبوتیل استات یک حلال کیمیاوی شفاف با سرعت تبخیر متوسط و بوی ملایم است که در کارخانه‌های رنگ چوب، لاک‌های نیتروسلولزی، رنگ‌های چاپ و چسب‌های صنعتی کاربرد گسترده دارد.',
+        applications: ['لاک‌های نیتروسلولزی چوب', 'رنگ‌ها و جوهرهای چاپ بسته‌بندی', 'پوشش‌های فلزی و صنعتی'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Изобутилацетат',
+        categoryTitle: 'Ҳалкунандаҳои эфирии сабук',
+        metaTitle: 'Изобутилацетат – Эксир Пӯён',
+        description:
+          'Изобутилацетат ҳалкунандаи шаффоф бо суръати миёнаи бухоршавӣ ва бӯи мулоими мевагӣ буда, дар истеҳсоли локҳои нитроселлюлозӣ, рангҳои чопӣ ва ширешҳо истифода мешавад.',
+        applications: ['Локҳои нитроселлюлозии чӯб', 'Рангҳои чопи флексографӣ', 'Пӯшишҳои саноатии металл ва чӯб'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Izobutil Asetat',
+        categoryTitle: 'Yengil efir erituvchilar',
+        metaTitle: 'Izobutil Asetat – Exir Pouyan',
+        description:
+          'Izobutil asetat oʻrtacha bugʻlanish tezligiga va yoqimli hidga ega shaffof erituvchi boʻlib, nitrosellyuloza laklari, bosma siyohlar, yogʻoch va metall qoplamalarida keng qoʻllaniladi.',
+        applications: ['Nitrosellyuloza yogʻoch laklari', 'Bosma va qadoqlash siyohlari', 'Sanoat boʻyoq va qoplamalari'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
+      },
       en: {
         title: 'Isobutyl Acetate',
         categoryTitle: 'Light Ester Solvents',
@@ -157,6 +214,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
         applications: ['چاپ و بسته‌بندی انعطاف‌پذیر', 'صنایع داروسازی و استخراج مواد مؤثره', 'صنایع چسب و رزین'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
       },
+      'fa-af': {
+        title: 'اتیل استات',
+        categoryTitle: 'حلال‌های استری سبک',
+        metaTitle: 'اتیل استات – اکسیرپویان',
+        description:
+          'اتیل استات یکی از مهم‌ترین حلال‌های صنعتی با تبخیر سریع است که در فابریکه‌های چاپ و بسته‌بندی، تولید چسب، دواسازی و استخراج مواد مؤثره کاربرد استراتژیک دارد. این اموال با خلوص تضمینی به بازارهای کابل و هرات ارسال می‌گردد.',
+        applications: ['چاپ و بسته‌بندی پلاستیکی و انعطاف‌پذیر', 'صنایع دواسازی و تخلیص کیمیاوی', 'تولیدات چسب و رزین'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Этилацетат',
+        categoryTitle: 'Ҳалкунандаҳои эфирии сабук',
+        metaTitle: 'Этилацетат – Эксир Пӯён',
+        description:
+          'Этилацетат яке аз маъмултарин ҳалкунандаҳои органикӣ бо суръати баланди бухоршавӣ мебошад, ки дар саноати бастабандӣ, рангҳои чоп, истеҳсоли ширеш ва дорусозӣ истифодаи васеъ дорад.',
+        applications: ['Чоп ва бастабандии чандир', 'Саноати дорусозӣ ва экстраксия', 'Истеҳсоли ширеш ва қатрон'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Etil Asetat',
+        categoryTitle: 'Yengil efir erituvchilar',
+        metaTitle: 'Etil Asetat – Exir Pouyan',
+        description:
+          'Etil asetat tez bugʻlanuvchi faol organik erituvchi boʻlib, moslashuvchan qadoqlash, bosma siyohlar, farmatsevtika tozalash jarayonlari va yelim ishlab chiqarishda keng qoʻllaniladi.',
+        applications: ['Qadoqlash va flekso bosma', 'Farmatsevtika va ekstraksiya', 'Yelim va smola sanoati'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
+      },
       en: {
         title: 'Ethyl Acetate',
         categoryTitle: 'Light Ester Solvents',
@@ -206,6 +290,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
           'متیل استات حلالی فوق‌العاده فرار و با قدرت قطبی بالا است که به عنوان جایگزین اقتصادی استون در تولید فوم پلی‌یورتان، چسب‌های فوری و صنایع رنگ کاربرد دارد.',
         applications: ['فوم‌های پلی‌یورتان و اسفنج', 'چسب‌های سریع و اسپری', 'رنگ‌ها و پوشش‌های سریع‌خشک'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      'fa-af': {
+        title: 'متیل استات',
+        categoryTitle: 'حلال‌های استری سبک',
+        metaTitle: 'متیل استات – اکسیرپویان',
+        description:
+          'متیل استات یک حلال بسیار فرار و قوی است که به عنوان بدیل اقتصادی استون در تولید فوم و اسفنج، چسب‌های فوری و رنگ‌های سریع‌خشک استفاده می‌شود.',
+        applications: ['تولیدات فوم و اسفنج دوشک‌سازی', 'چسب‌های فوری و صنعتی', 'رنگ‌های سریع‌خشک'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Метилацетат',
+        categoryTitle: 'Ҳалкунандаҳои эфирии сабук',
+        metaTitle: 'Метилацетат – Эксир Пӯён',
+        description:
+          'Метилацетат ҳалкунандаи ниҳоят зудбухор ва қутбӣ буда, ҳамчун ивазкунандаи иқтисодии атсетон дар истеҳсоли кафки полиуретан, ширешҳои фаврӣ ва рангҳои зудхушк истифода мешавад.',
+        applications: ['Кафкҳои полиуретанӣ ва исфанҷ', 'Ширешҳои фаврӣ ва аэрозолӣ', 'Рангҳои зудхушкшаванда'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Metil Asetat',
+        categoryTitle: 'Yengil efir erituvchilar',
+        metaTitle: 'Metil Asetat – Exir Pouyan',
+        description:
+          'Metil asetat oʻta tez bugʻlanuvchi qutbli erituvchi boʻlib, poliuretan koʻpik (porolon), tezkor yelimlar va tez quriydigan boʻyoqlarda atsetonning iqtisodiy oʻrinbosari sifatida ishlatiladi.',
+        applications: ['Poliuretan koʻpik (porolon)', 'Kontakt va tezkor yelimlar', 'Tez quriydigan lak va boʻyoqlar'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
       },
       en: {
         title: 'Methyl Acetate',
@@ -259,6 +370,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
         applications: ['رنگ‌های کوره‌ای خودرویی و صنعتی', 'پوشش‌های رول کلاف (Coil Coating)', 'جوهرهای چاپ سرامیک و فلز'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
       },
+      'fa-af': {
+        title: 'بوتیل گلیکول استات (BGA)',
+        categoryTitle: 'حلال‌های استری سنگین',
+        metaTitle: 'بوتیل گلیکول استات – اکسیرپویان',
+        description:
+          'بوتیل گلیکول استات حلال سنگین با درجه جوش بلند و تبخیر آرام است که برای هموارسازی سطح، افزایش جلا و شفافیت در رنگ‌های داش‌خانه‌ای (کوره‌ای) و جوهرهای صنعتی استفاده می‌گردد.',
+        applications: ['رنگ‌های کوره‌ای موتر و پروفیل', 'پوشش‌های فلزی و ورق‌های رنگی', 'جوهرهای چاپ سرامیک و فلز'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Бутилгликолацетат (BGA)',
+        categoryTitle: 'Ҳалкунандаҳои эфирии вазнин',
+        metaTitle: 'Бутилгликолацетат (BGA) – Эксир Пӯён',
+        description:
+          'Бутилгликолацетат ҳалкунандаи дорои ҳарорати баланди ҷӯшиш ва бухоршавии оҳиста мебошад, ки барои беҳтар кардани ҳамворӣ ва ҷилои рангҳои кӯрагӣ ва сиёҳиҳои махсус истифода мешавад.',
+        applications: ['Рангҳои кӯрагии мошинӣ ва саноатӣ', 'Пӯшишҳои рулонӣ (Coil Coating)', 'Рангҳои чопи сафол ва металл'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Butil Glikol Asetat (BGA)',
+        categoryTitle: 'Ogʻir efir erituvchilar',
+        metaTitle: 'Butil Glikol Asetat (BGA) – Exir Pouyan',
+        description:
+          'Butil glikol asetat yuqori qaynash nuqtasiga va sekin bugʻlanishga ega ogʻir efir erituvchisi boʻlib, pech boʻyoqlari, rulonli qoplamalar va keramik siyohlarda silliqlik va yaltiroqlikni oshiradi.',
+        applications: ['Pechda quritiladigan sanoat boʻyoqlari', 'Rulonli metall qoplamalar (Coil Coating)', 'Keramika va metall bosma siyohlari'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
+      },
       en: {
         title: 'Butyl Glycol Acetate (BGA)',
         categoryTitle: 'Heavy Ester Solvents',
@@ -308,6 +446,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
           'متوکسی پروپیل استات (PMA) از حلال‌های کلیدی در سیستم‌های پلی‌یورتان و اکریلیک با عملکرد بالا، صنایع الکترونیک، مقاوم در برابر رطوبت و غیر واکنشی با ایزوسیانات است.',
         applications: ['پوشش‌های پلی‌یورتان ۲ جزئی', 'صنایع الکترونیک و مقاومت‌سنجی', 'پوشش‌های با دوام دریایی و ساختمانی'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      'fa-af': {
+        title: 'متوکسی پروپیل استات (PMA)',
+        categoryTitle: 'حلال‌های استری سنگین',
+        metaTitle: 'متوکسی پروپیل استات – اکسیرپویان',
+        description:
+          'متوکسی پروپیل استات (PMA) حلال کلیدی در سیستم‌های رنگ دو جزئی پلی‌یورتان، اکریلیک‌های مقاوم و پوشش‌های ضد رطوبت است که بدون واکنش با ایزوسیانات کیفیت عالی پوشش را تضمین می‌کند.',
+        applications: ['پوشش‌های پلی‌یورتان دو جزئی', 'صنایع الکترونیک و چاپ تخصصی', 'رنگ‌های مقاوم ساختمانی و صنعتی'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Метоксипропилацетат (PMA)',
+        categoryTitle: 'Ҳалкунандаҳои эфирии вазнин',
+        metaTitle: 'Метоксипропилацетат (PMA) – Эксир Пӯён',
+        description:
+          'Метоксипропилацетат (PMA) ҳалкунандаи асосӣ барои низомҳои полиуретании дукомпонента, сирҳои акрилии баландсифат, саноати электроника ва пӯшишҳои тобовар ба рутубат мебошад.',
+        applications: ['Пӯшишҳои полиуретании 2K', 'Саноати электроника', 'Пӯшишҳои муҳофизатии сохтмонӣ ва саноатӣ'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Metoksi Propil Asetat (PMA)',
+        categoryTitle: 'Ogʻir efir erituvchilar',
+        metaTitle: 'Metoksi Propil Asetat (PMA) – Exir Pouyan',
+        description:
+          'Metoksi propil asetat (PMA) ikki komponentli poliuretan tizimlari, yuqori mustahkamlikdagi akril emallar va elektronika sanoatida namlikka chidamli asosiy erituvchi sifatida qoʻllaniladi.',
+        applications: ['2K Poliuretan qoplamalar', 'Elektronika va fotorezistlar', 'Qurilish va dengiz himoya boʻyoqlari'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
       },
       en: {
         title: 'Methoxy Propyl Acetate (PMA)',
@@ -359,6 +524,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
         applications: ['سیستم‌های ریخته‌گری دقیق و چسب‌های ماسه', 'رزین‌های فنولیک و اپوکسی', 'حلال تمیزکننده بدون بو'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
       },
+      'fa-af': {
+        title: 'دی استات (اتیلن گلیکول دی استات)',
+        categoryTitle: 'حلال‌های استری سنگین',
+        metaTitle: 'دی استات – اکسیرپویان',
+        description:
+          'دی استات حلال استری سنگین با بوی بسیار کم و نقطه اشتعال بالا است که در کارخانه‌های ذوب آهن و ریخته‌گری، رزین‌های فنولیک و پاک‌کننده‌های صنعتی مصرف می‌گردد.',
+        applications: ['چسب‌های ریخته‌گری فلزات', 'رزین‌های فنولیک و اپوکسی', 'پاک‌کننده‌های صنعتی بدون بو'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Диацетат (EGDA)',
+        categoryTitle: 'Ҳалкунандаҳои эфирии вазнин',
+        metaTitle: 'Диацетат (EGDA) – Эксир Пӯён',
+        description:
+          'Этиленгликолдиацетат (EGDA) ҳалкунандаи вазнин бо бӯи ниҳоят кам ва ҳарорати баланди алангагирӣ буда, дар рехтагарӣ, қатронҳои фенолӣ ва тозакунандаҳои саноатӣ истифода мешавад.',
+        applications: ['Рехтагарии металл ва пайвандакҳо', 'Қатронҳои фенолӣ ва эпоксидӣ', 'Тозакунандаҳои саноатии бехатар'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Diasetat (EGDA)',
+        categoryTitle: 'Ogʻir efir erituvchilar',
+        metaTitle: 'Diasetat (EGDA) – Exir Pouyan',
+        description:
+          'Etilen glikol diasetat (EGDA) juda kam hidli va yuqori chaqnash haroratiga ega ogʻir efir boʻlib, metall quyish sexlarida, fenol va epoksi smolalarda hamda ekologik toza yuvish vositalarida qoʻllaniladi.',
+        applications: ['Quyish sanoati bogʻlovchilari', 'Fenol va epoksi smolalar', 'Hidsiz sanoat tozalagichlar'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
+      },
       en: {
         title: 'Diacetate (EGDA)',
         categoryTitle: 'Heavy Ester Solvents',
@@ -408,6 +600,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
           '۲-اتیل هگزیل استات حلالی سنگین و آب‌گریز با حلالیت بسیار کم در آب است که انعطاف‌پذیری و چسبندگی عالی به فیلم رنگ در برابر آب و عوامل جوی می‌بخشد.',
         applications: ['پوشش‌های مقاوم در برابر رطوبت', 'تعدیل‌کننده‌های رزین و پلاستی سایزرها', 'صنایع کشاورزی و سموم'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      'fa-af': {
+        title: '۲-اتیل هگزیل استات',
+        categoryTitle: 'حلال‌های استری سنگین',
+        metaTitle: '۲-اتیل هگزیل استات – اکسیرپویان',
+        description:
+          '۲-اتیل هگزیل استات حلال سنگین و آب‌گریز است که باعث مقاومت عالی رنگ در برابر رطوبت و شرایط آب و هوایی می‌گردد و در صنایع رنگ‌سازی و ادویه زراعتی مصرف می‌شود.',
+        applications: ['پوشش‌های مقاوم در برابر رطوبت و بارندگی', 'پلاستیسایزر و نرم‌کننده‌های رزین', 'صنایع زراعتی و آفت‌کش‌ها'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: '2-Этилгексилацетат',
+        categoryTitle: 'Ҳалкунандаҳои эфирии вазнин',
+        metaTitle: '2-Этилгексилацетат – Эксир Пӯён',
+        description:
+          '2-Этилгексилацетат ҳалкунандаи вазнин ва обгурез буда, ба пардаи ранг устувории баланд дар муқобили намӣ ва шароити обу ҳаво мебахшад.',
+        applications: ['Пӯшишҳои ба рутубат тобовар', 'Пластификаторҳо ва тағйирдиҳандаҳои қатрон', 'Маводи кимиёвии кишоварзӣ'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: '2-Etilgeksil Asetat',
+        categoryTitle: 'Ogʻir efir erituvchilar',
+        metaTitle: '2-Etilgeksil Asetat – Exir Pouyan',
+        description:
+          '2-Etilgeksil asetat suvda erimaydigan gidrofob ogʻir efir boʻlib, qoplama plyonkasiga namlikka chidamlilik, elastiklik va mukammal yopishish xususiyatini beradi.',
+        applications: ['Namlikka chidamli boʻyoqlar', 'Smola plastifikatorlari', 'Qishloq xoʻjaligi preparatlari'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
       },
       en: {
         title: '2-Ethylhexyl Acetate',
@@ -461,6 +680,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
         applications: ['صنایع سوخت و انرژی', 'پالایشگاه‌ها و صنایع پتروشیمی', 'صادرات فرآورده‌های نفتی'],
         packaging: ['فله (تانکر / کشتی)'],
       },
+      'fa-af': {
+        title: 'هایدروکربن‌های سنگین',
+        categoryTitle: 'هایدروکربن‌ها',
+        metaTitle: 'هایدروکربن‌های سنگین – اکسیرپویان',
+        description:
+          'شرکت اکسیر پویان سالانه بیش از ۲۰۰,۰۰۰ تن هایدروکربن سنگین تصفیه و تقطیر شده را مطابق معیارهای بین‌المللی برای تجارت و تأمین سوخت ولایت‌های هرات، کابل، قندهار و مزار شریف صادر می‌نماید.',
+        applications: ['صنایع تیل و انرژی', 'فابریکه‌ها و کوره‌های صنعتی', 'تأمین اموال صادراتی مواد سوختی'],
+        packaging: ['تانکر فله صادراتی / واگون خط آهن'],
+      },
+      tg: {
+        title: 'Карбогидридҳои вазнин',
+        categoryTitle: 'Карбогидридҳо',
+        metaTitle: 'Карбогидридҳои вазнин – Эксир Пӯён',
+        description:
+          'Ширкати Эксир Пӯён солона зиёда аз 200 000 тонна карбогидридҳои вазнини коркардшударо мутобиқи стандартҳои байналмилалӣ барои саноати сӯзишворӣ ва содирот истеҳсол мекунад.',
+        applications: ['Саноати сӯзишворӣ ва энергетика', 'Корхонаҳои коркарди нафт', 'Содироти маҳсулоти нафтию кимиёвӣ'],
+        packaging: ['Нақлиёти систерна / Роҳи оҳан (Bulk)'],
+      },
+      uz: {
+        title: 'Ogʻir uglevodorodlar',
+        categoryTitle: 'Uglevodorodlar',
+        metaTitle: 'Ogʻir uglevodorodlar – Exir Pouyan',
+        description:
+          'Exir Pouyan kompaniyasi yiliga 200 000 tonnadan ortiq xalqaro standartlarga javob beradigan distillangan ogʻir uglevodorodlarni yoqilgʻi va eksport bozorlariga ishlab chiqaradi.',
+        applications: ['Yoqilgʻi va energetika sanoati', 'Neftni qayta ishlash majmualari', 'Eksport logistikasi va temir yoʻl tashuvlari'],
+        packaging: ['Sisterna / Temir yoʻl vagoni (Bulk)'],
+      },
       en: {
         title: 'Heavy Hydrocarbons',
         categoryTitle: 'Hydrocarbons',
@@ -510,6 +756,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
           'هیدروکربن سبک تولیدی اکسیرپویان به روش تقطیر و شیرین‌سازی پیشرفته جهت بهینه‌سازی سوخت، صنایع تولید تینر و خوراک پتروشیمی عرضه می‌گردد.',
         applications: ['بهینه‌سازی و اختلاط سوخت', 'فرمولاسیون تینرهای فوری و روغنی', 'صنایع شیمیایی بالادستی'],
         packaging: ['فله (تانکر / کشتی)'],
+      },
+      'fa-af': {
+        title: 'هایدروکربن‌های سبک',
+        categoryTitle: 'هایدروکربن‌ها',
+        metaTitle: 'هایدروکربن‌های سبک – اکسیرپویان',
+        description:
+          'هایدروکربن سبک تولیدی اکسیر پویان با تکنالوژی تقطیر و تصفیه پیشرفته برای مخلوط‌سازی تیل، تولید تینر و خوراک کارخانه‌های کیمیاوی به بازارهای افغانستان صادر می‌شود.',
+        applications: ['بهبود کیفیت و مخلوط‌سازی تیل', 'تولیدات تینرهای روغنی و فوری', 'خوراک صنایع کیمیاوی'],
+        packaging: ['تانکر فله صادراتی / واگون خط آهن'],
+      },
+      tg: {
+        title: 'Карбогидридҳои сабук',
+        categoryTitle: 'Карбогидридҳо',
+        metaTitle: 'Карбогидридҳои сабук – Эксир Пӯён',
+        description:
+          'Карбогидридҳои сабуки истеҳсоли Эксир Пӯён бо усули пешрафтаи дистиллятсия барои беҳтарсозии сӯзишворӣ, истеҳсоли растворителҳо ва ашёи хоми нафту кимиё пешниҳод мегарданд.',
+        applications: ['Омехтакунии сӯзишворӣ', 'Истеҳсоли растворителҳо ва тинер', 'Саноати нафту кимиё'],
+        packaging: ['Нақлиёти систерна / Роҳи оҳан (Bulk)'],
+      },
+      uz: {
+        title: 'Yengil uglevodorodlar',
+        categoryTitle: 'Uglevodorodlar',
+        metaTitle: 'Yengil uglevodorodlar – Exir Pouyan',
+        description:
+          'Zamonaviy distillash va tozalash qurilmalarida ishlab chiqarilgan yengil uglevodorodlar yoqilgʻi aralashmalari, tiner ishlab chiqarish va neft-kimyo xomashyosi uchun moʻljallangan.',
+        applications: ['Yoqilgʻi aralashtirish va optimallashtirish', 'Sanoat tinerlari ishlab chiqarish', 'Neft-kimyo xomashyosi'],
+        packaging: ['Sisterna / Temir yoʻl vagoni (Bulk)'],
       },
       en: {
         title: 'Light Hydrocarbons',
@@ -561,6 +834,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
         applications: ['بهبود عدد اکتان بنزین (RON / MON)', 'صنایع اختلاط سوخت و پالایشگاهی', 'کاهش آلودگی زیست‌محیطی خودروها'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
       },
+      'fa-af': {
+        title: 'بلندبرنده اکتان پطرول (اکتان بوستر)',
+        categoryTitle: 'هایدروکربن‌ها',
+        metaTitle: 'اکتان بوستر – اکسیرپویان',
+        description:
+          'افزاینده اکتان اکسیر پویان با فرمولاسیون دانش‌بنیان و کیفیت عالی، درجه اکتان پطرول را بالا برده، از لرزش و ناک ماشین جلوگیری می‌کند و مصرف تیل را بهینه می‌سازد.',
+        applications: ['بلند بردن اکتان پطرول (RON / MON)', 'مراکز تصفیه و مخلوط‌سازی تیل', 'محافظت از موتور و کاهش دود'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Афзояндаи октан (Octane Booster)',
+        categoryTitle: 'Карбогидридҳо',
+        metaTitle: 'Афзояндаи октан (Octane Booster) – Эксир Пӯён',
+        description:
+          'Иловаи баландбардорандаи адади октани Эксир Пӯён бо сифати баланд сӯзиши пурраи бензинро таъмин намуда, садои муҳаррик ва партовҳои зарароварро коҳиш медиҳад.',
+        applications: ['Баланд бардоштани адади октани бензин', 'Омехтакунии сӯзишворӣ дар анборҳои нафт', 'Коҳиши ихроҷи газҳои зараровар'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Oktan oshiruvchi (Octane Booster)',
+        categoryTitle: 'Uglevodorodlar',
+        metaTitle: 'Oktan oshiruvchi (Octane Booster) – Exir Pouyan',
+        description:
+          'Exir Pouyan tomonidan ishlab chiqarilgan yuqori tozalikdagi oktan oshiruvchi qoʻshimcha benzinning oktan sonini (RON/MON) oshiradi, dvigatel detonatsiyasini bartaraf etadi va chiqindi gazlarni kamaytiradi.',
+        applications: ['Benzin oktan darajasini oshirish', 'Neft bazalari va yoqilgʻi aralashtirish', 'Dvigatelni himoya qilish'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
+      },
       en: {
         title: 'Octane Booster',
         categoryTitle: 'Hydrocarbons',
@@ -610,6 +910,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
           'وایت اسپریت (White Spirit) از پرمصرف‌ترین حلال‌های نفتی تقطیری با بوی کنترل شده و حلالیت عالی در رنگ‌های ساختمانی، واکس‌ها و پولیش‌ها است.',
         applications: ['رنگ‌های آلکیدی و روغنی ساختمانی', 'صنایع چربی‌زدایی صنعتی و فلزات', 'تولید واکس، پولیش و جوهر چاپ'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
+      },
+      'fa-af': {
+        title: 'وایت اسپریت (حلال ۴۰۲ / تیل سفید رنگ‌سازی)',
+        categoryTitle: 'هایدروکربن‌ها',
+        metaTitle: 'وایت اسپریت – اکسیرپویان',
+        description:
+          'وایت اسپریت یک حلال نفتی تقطیری پرمصرف با بوی کنترل شده و قدرت حل‌کنندگی عالی در رنگ‌های روغنی ساختمانی، واکس‌ها و پاک‌کننده‌های صنعتی است.',
+        applications: ['تولیدات رنگ‌های روغنی و آلکیدی ساختمانی', 'چربی‌زدایی فلزات و ماشین‌آلات', 'صنایع واکس، پالش و رنگ‌های چاپ'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Уайт-спирит (Ҳалкунандаи 402)',
+        categoryTitle: 'Карбогидридҳо',
+        metaTitle: 'Уайт-спирит – Эксир Пӯён',
+        description:
+          'Уайт-спирит яке аз маъмултарин ҳалкунандаҳои нафтӣ бо бӯи муътадил ва қобилияти баланди ҳалкунӣ дар рангҳои сохтмонӣ, мумҳо ва тозакунии металлҳо мебошад.',
+        applications: ['Рангҳои алкидӣ ва равғании сохтмонӣ', 'Тозакунии равған аз сатҳи металл', 'Истеҳсоли полиш ва сиёҳиҳои чопӣ'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Uayt-spirit (Erituvchi 402)',
+        categoryTitle: 'Uglevodorodlar',
+        metaTitle: 'Uayt-spirit – Exir Pouyan',
+        description:
+          'Uayt-spirit nazorat qilingan hidli neft erituvchisi boʻlib, qurilish alkid va moyli boʻyoqlarida, metall sirtlarini yogʻsizlantirishda va mum-polirovka vositalarida keng qoʻllaniladi.',
+        applications: ['Alkid va moyli qurilish boʻyoqlari', 'Metall yuzalarini yogʻsizlantirish', 'Polirovka va bosma siyohlar'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
       },
       en: {
         title: 'White Spirit (Mineral Turpentine)',
@@ -663,6 +990,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
         applications: ['فرمولاسیون ضدیخ و سیالات انتقال حرارت', 'تولید الیاف پلی‌استر و بطری‌های PET', 'نم‌زدایی از گاز طبیعی در خطوط انتقال'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
       },
+      'fa-af': {
+        title: 'مونو اتیلن گلیکول (MEG)',
+        categoryTitle: 'اتیلن گلیکول',
+        metaTitle: 'مونو اتیلن گلیکول (MEG) – اکسیرپویان',
+        description:
+          'مونو اتیلن گلیکول مایع شفاف و بی‌بو است که ماده خام اصلی در تولید انتی‌فریز (ضدیخ) موتر، الیاف پلی‌استر، بوتل‌های پلاستیکی PET و مایعات خنک‌کننده صنعتی می‌باشد.',
+        applications: ['تولید انتی‌فریز و مایعات خنک‌کننده', 'تولیدات الیاف پلی‌استر و بوتل‌های PET', 'رطوبت‌گیری گاز طبیعی'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Моноэтиленгликол (MEG)',
+        categoryTitle: 'Этиленгликолҳо',
+        metaTitle: 'Моноэтиленгликол (MEG) – Эксир Пӯён',
+        description:
+          'Моноэтиленгликол (MEG) моеи шаффоф ва бебӯй буда, ашёи хоми асосӣ дар истеҳсоли антифризҳои автомобилӣ, нахҳои полиэфирӣ, зарфҳои PET ва хунуккунандаҳои саноатӣ мебошад.',
+        applications: ['Истеҳсоли антифриз ва интиқолдиҳандаҳои гармӣ', 'Нахҳои полиэфирӣ ва шишаҳои PET', 'Хушккунии гази табиӣ'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Monoetilen Glikol (MEG)',
+        categoryTitle: 'Etilen glikollar',
+        metaTitle: 'Monoetilen Glikol (MEG) – Exir Pouyan',
+        description:
+          'Monoetilen glikol (MEG) shaffof va hidsiz suyuqlik boʻlib, avtomobil antifrizlari, poliester tolalar, PET qadoqlash smolalari va tabiiy gazni quritishda asosiy xomashyo hisoblanadi.',
+        applications: ['Antifriz va sovutish suyuqliklari', 'Poliester tolalar va PET idishlar', 'Tabiiy gazni quritish'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
+      },
       en: {
         title: 'Mono Ethylene Glycol (MEG)',
         categoryTitle: 'Ethylene Glycols',
@@ -713,6 +1067,33 @@ export const PRODUCTS_DATA: ProductItem[] = [
         applications: ['رزین‌های پلی‌استر غیراشباع (فایبرگلاس)', 'صنایع گاز و پتروشیمی', 'نرم‌کننده‌ها و پلاستیسایزرها'],
         packaging: ['فله (تانکر)', 'مخزن IBC', 'بشکه فلزی (Drum)'],
       },
+      'fa-af': {
+        title: 'دی اتیلن گلیکول (DEG)',
+        categoryTitle: 'اتیلن گلیکول',
+        metaTitle: 'دی اتیلن گلیکول (DEG) – اکسیرپویان',
+        description:
+          'دی اتیلن گلیکول با درجه جوش بلند و تبخیر کم در تولیدات رزین‌های فایبرگلاس (UPR)، پلی‌یورتان و رطوبت‌گیری گاز طبیعی استفاده می‌گردد.',
+        applications: ['رزین‌های پلی‌استر فایبرگلاس', 'تأسیسات گاز و پتروکیمیا', 'نرم‌کننده‌ها و پلاستیسایزرها'],
+        packaging: ['تانکر فله صادراتی', 'مخزن IBC (۱۰۰۰ لیتری)', 'بشکه فلزی (Drum)'],
+      },
+      tg: {
+        title: 'Диэтиленгликол (DEG)',
+        categoryTitle: 'Этиленгликолҳо',
+        metaTitle: 'Диэтиленгликол (DEG) – Эксир Пӯён',
+        description:
+          'Диэтиленгликол бо ҳарорати баланди ҷӯшиш дар истеҳсоли қатронҳои полиэфирии носер (UPR), полиуретанҳо ва хушккунии гази табиӣ истифода мешавад.',
+        applications: ['Қатронҳои шишапластик (UPR)', 'Саноати газ ва нафту кимиё', 'Пластификаторҳо ва полиуретанҳо'],
+        packaging: ['Нақлиёти систерна (Bulk)', 'Контейнери IBC', 'Бочкаи металлӣ (Drum)'],
+      },
+      uz: {
+        title: 'Dietilen Glikol (DEG)',
+        categoryTitle: 'Etilen glikollar',
+        metaTitle: 'Dietilen Glikol (DEG) – Exir Pouyan',
+        description:
+          'Dietilen glikol (DEG) yuqori qaynash haroratiga ega boʻlib, toʻyinmagan poliester smolalar (UPR), poliuretanlar, plastifikatorlar va tabiiy gazni quritish tizimlarida qoʻllaniladi.',
+        applications: ['Toʻyinmagan poliester smolalar (shisha tola)', 'Gazni quritish va neft-kimyo', 'Poliuretanlar va plastifikatorlar'],
+        packaging: ['Sisterna (Bulk)', 'IBC konteyner', 'Metall bochka (Drum)'],
+      },
       en: {
         title: 'Diethylene Glycol (DEG)',
         categoryTitle: 'Ethylene Glycols',
@@ -752,49 +1133,190 @@ export const PRODUCTS_DATA: ProductItem[] = [
 
 export const NAVIGATION_MENUS: Record<Language, NavMenuItem[]> = {
   fa: [
-    { title: 'خانه', href: '/' },
+    { title: 'خانه', href: '/fa' },
     {
       title: 'معرفی شرکت',
-      href: '/introduction/about-us',
+      href: '/fa/introduction/about-us',
       items: [
-        { title: 'درباره ما', href: '/introduction/about-us' },
-        { title: 'رزومه شرکت', href: '/introduction/company-resume' },
-        { title: 'چشم انداز', href: '/introduction/company-vision' },
-        { title: 'صادرات', href: '/introduction/export' },
-        { title: 'بهداشت، ایمنی و محیط زیست (HSE)', href: '/introduction/hse' },
-        { title: 'پیام مدیرعامل', href: '/introduction/message-of-ceo' },
-        { title: 'تحقیق و توسعه (R&D)', href: '/introduction/research-and-development' },
+        { title: 'درباره ما', href: '/fa/introduction/about-us' },
+        { title: 'رزومه شرکت', href: '/fa/introduction/company-resume' },
+        { title: 'چشم انداز', href: '/fa/introduction/company-vision' },
+        { title: 'صادرات', href: '/fa/introduction/export' },
+        { title: 'بهداشت، ایمنی و محیط زیست (HSE)', href: '/fa/introduction/hse' },
+        { title: 'پیام مدیرعامل', href: '/fa/introduction/message-of-ceo' },
+        { title: 'تحقیق و توسعه (R&D)', href: '/fa/introduction/research-and-development' },
       ],
     },
     {
       title: 'محصولات',
-      href: '/products',
+      href: '/fa/products',
       items: [
-        { title: 'حلال های استری سبک', href: '/products/light-ester-solvents' },
-        { title: 'حلال های استری سنگین', href: '/products/heavy-ester-solvents' },
-        { title: 'هیدروکربن ها', href: '/products/hydrocarbons' },
-        { title: 'اتیلن گلیکول', href: '/products/ethylene-glycol' },
+        { title: 'حلال های استری سبک', href: '/fa/products/light-ester-solvents' },
+        { title: 'حلال های استری سنگین', href: '/fa/products/heavy-ester-solvents' },
+        { title: 'هیدروکربن ها', href: '/fa/products/hydrocarbons' },
+        { title: 'اتیلن گلیکول', href: '/fa/products/ethylene-glycol' },
       ],
     },
     {
       title: 'گواهینامه‌ها و افتخارات',
-      href: '/certificates-and-honors/statues',
+      href: '/fa/certificates-and-honors/statues',
       items: [
-        { title: 'عضویت‌ها', href: '/certificates-and-honors/memberships' },
-        { title: 'تندیس‌ها و تقدیرنامه‌ها', href: '/certificates-and-honors/statues' },
-        { title: 'گالری تصاویر', href: '/certificates-and-honors/gallery' },
-        { title: 'دانش بنیان', href: '/knowledge-based' },
+        { title: 'عضویت‌ها', href: '/fa/certificates-and-honors/memberships' },
+        { title: 'تندیس‌ها و تقدیرنامه‌ها', href: '/fa/certificates-and-honors/statues' },
+        { title: 'گالری تصاویر', href: '/fa/certificates-and-honors/gallery' },
+        { title: 'دانش بنیان', href: '/fa/knowledge-based' },
       ],
     },
-    { title: 'رویدادها و نمایشگاه‌ها', href: '/events-and-exhibitions' },
+    { title: 'رویدادها و نمایشگاه‌ها', href: '/fa/events-and-exhibitions' },
     {
       title: 'تماس با ما',
-      href: '/contact-us',
+      href: '/fa/contact-us',
       items: [
-        { title: 'دفتر مرکزی ۱ (اراک)', href: '/contact-us/headoffice1-arak' },
-        { title: 'دفتر مرکزی ۲ (تهران)', href: '/contact-us/headoffice2-tehran' },
-        { title: 'کارخانه', href: '/contact-us/factory' },
-        { title: 'سفارش آنلاین', href: '/contact-us/online-ordering' },
+        { title: 'دفتر مرکزی ۱ (اراک)', href: '/fa/contact-us/headoffice1-arak' },
+        { title: 'دفتر مرکزی ۲ (تهران)', href: '/fa/contact-us/headoffice2-tehran' },
+        { title: 'کارخانه', href: '/fa/contact-us/factory' },
+        { title: 'سفارش آنلاین', href: '/fa/contact-us/online-ordering' },
+      ],
+    },
+  ],
+  'fa-af': [
+    { title: 'صفحه اصلی', href: '/fa-af' },
+    {
+      title: 'معرفی شرکت',
+      href: '/fa-af/introduction/about-us',
+      items: [
+        { title: 'درباره ما', href: '/fa-af/introduction/about-us' },
+        { title: 'سوانح و پیشینه شرکت', href: '/fa-af/introduction/company-resume' },
+        { title: 'دورنما و اهداف', href: '/fa-af/introduction/company-vision' },
+        { title: 'صادرات به افغانستان و منطقه', href: '/fa-af/introduction/export' },
+        { title: 'ایمنی و حفاظت کار (HSE)', href: '/fa-af/introduction/hse' },
+        { title: 'پیام رئیس شرکت', href: '/fa-af/introduction/message-of-ceo' },
+        { title: 'تحقیق و انکشاف (R&D)', href: '/fa-af/introduction/research-and-development' },
+      ],
+    },
+    {
+      title: 'تولیدات و اموال',
+      href: '/fa-af/products',
+      items: [
+        { title: 'حلال‌های استری سبک', href: '/fa-af/products/light-ester-solvents' },
+        { title: 'حلال‌های استری سنگین', href: '/fa-af/products/heavy-ester-solvents' },
+        { title: 'هایدروکربن‌ها و تیل', href: '/fa-af/products/hydrocarbons' },
+        { title: 'اتیلن گلیکول', href: '/fa-af/products/ethylene-glycol' },
+      ],
+    },
+    {
+      title: 'اسناد و افتخارات',
+      href: '/fa-af/certificates-and-honors/statues',
+      items: [
+        { title: 'عضویت‌های تجارتی', href: '/fa-af/certificates-and-honors/memberships' },
+        { title: 'تندیس‌ها و تقدیرنامه‌ها', href: '/fa-af/certificates-and-honors/statues' },
+        { title: 'گالری تصاویر', href: '/fa-af/certificates-and-honors/gallery' },
+        { title: 'شرکت دانش‌بنیان', href: '/fa-af/knowledge-based' },
+      ],
+    },
+    { title: 'نمایشگاه‌ها و رویدادها', href: '/fa-af/events-and-exhibitions' },
+    {
+      title: 'تماس با ما',
+      href: '/fa-af/contact-us',
+      items: [
+        { title: 'دفتر مرکزی ۱ (اراک)', href: '/fa-af/contact-us/headoffice1-arak' },
+        { title: 'دفتر مرکزی ۲ (تهران)', href: '/fa-af/contact-us/headoffice2-tehran' },
+        { title: 'فابریکه و مجتمع تولیدی', href: '/fa-af/contact-us/factory' },
+        { title: 'سفارش آنلاین اموال', href: '/fa-af/contact-us/online-ordering' },
+      ],
+    },
+  ],
+  tg: [
+    { title: 'Асосӣ', href: '/tg' },
+    {
+      title: 'Муаррифии ширкат',
+      href: '/tg/introduction/about-us',
+      items: [
+        { title: 'Дар бораи мо', href: '/tg/introduction/about-us' },
+        { title: 'Маълумотномаи ширкат', href: '/tg/introduction/company-resume' },
+        { title: 'Дурнамои ширкат', href: '/tg/introduction/company-vision' },
+        { title: 'Содирот', href: '/tg/introduction/export' },
+        { title: 'Бехатарӣ ва муҳити зист (HSE)', href: '/tg/introduction/hse' },
+        { title: 'Паёми директори генералӣ', href: '/tg/introduction/message-of-ceo' },
+        { title: 'Таҳқиқот ва рушд (R&D)', href: '/tg/introduction/research-and-development' },
+      ],
+    },
+    {
+      title: 'Маҳсулот',
+      href: '/tg/products',
+      items: [
+        { title: 'Ҳалкунандаҳои эфирии сабук', href: '/tg/products/light-ester-solvents' },
+        { title: 'Ҳалкунандаҳои эфирии вазнин', href: '/tg/products/heavy-ester-solvents' },
+        { title: 'Карбогидридҳо', href: '/tg/products/hydrocarbons' },
+        { title: 'Этиленгликолҳо', href: '/tg/products/ethylene-glycol' },
+      ],
+    },
+    {
+      title: 'Сертификатҳо ва мукофотҳо',
+      href: '/tg/certificates-and-honors/statues',
+      items: [
+        { title: 'Узвият дар иттиҳодияҳо', href: '/tg/certificates-and-honors/memberships' },
+        { title: 'Мукофотҳо ва ифтихорномаҳо', href: '/tg/certificates-and-honors/statues' },
+        { title: 'Суратгирхона', href: '/tg/certificates-and-honors/gallery' },
+        { title: 'Ширкати илмбунёд', href: '/tg/knowledge-based' },
+      ],
+    },
+    { title: 'Чорабиниҳо ва намоишгоҳҳо', href: '/tg/events-and-exhibitions' },
+    {
+      title: 'Тамос бо мо',
+      href: '/tg/contact-us',
+      items: [
+        { title: 'Дафтари марказӣ 1 (Арок)', href: '/tg/contact-us/headoffice1-arak' },
+        { title: 'Дафтари марказӣ 2 (Теҳрон)', href: '/tg/contact-us/headoffice2-tehran' },
+        { title: 'Завод', href: '/tg/contact-us/factory' },
+        { title: 'Фармоиши онлайнӣ', href: '/tg/contact-us/online-ordering' },
+      ],
+    },
+  ],
+  uz: [
+    { title: 'Bosh sahifa', href: '/uz' },
+    {
+      title: 'Kompaniya haqida',
+      href: '/uz/introduction/about-us',
+      items: [
+        { title: 'Biz haqimizda', href: '/uz/introduction/about-us' },
+        { title: 'Kompaniya rezyumesi', href: '/uz/introduction/company-resume' },
+        { title: 'Kompaniya istiqboli', href: '/uz/introduction/company-vision' },
+        { title: 'Eksport', href: '/uz/introduction/export' },
+        { title: 'Mehnat muhofazasi va ekologiya (HSE)', href: '/uz/introduction/hse' },
+        { title: 'Bosh direktor murojaati', href: '/uz/introduction/message-of-ceo' },
+        { title: 'Ilmiy-tadqiqot boʻlimi (R&D)', href: '/uz/introduction/research-and-development' },
+      ],
+    },
+    {
+      title: 'Mahsulotlar',
+      href: '/uz/products',
+      items: [
+        { title: 'Yengil efir erituvchilar', href: '/uz/products/light-ester-solvents' },
+        { title: 'Ogʻir efir erituvchilar', href: '/uz/products/heavy-ester-solvents' },
+        { title: 'Uglevodorodlar', href: '/uz/products/hydrocarbons' },
+        { title: 'Etilen glikollar', href: '/uz/products/ethylene-glycol' },
+      ],
+    },
+    {
+      title: 'Sertifikatlar va mukofotlar',
+      href: '/uz/certificates-and-honors/statues',
+      items: [
+        { title: 'Aʼzoliklar', href: '/uz/certificates-and-honors/memberships' },
+        { title: 'Mukofot va diplomlar', href: '/uz/certificates-and-honors/statues' },
+        { title: 'Fotogalereya', href: '/uz/certificates-and-honors/gallery' },
+        { title: 'Ilmiy-innovatsion kompaniya', href: '/uz/knowledge-based' },
+      ],
+    },
+    { title: 'Tadbirlar va koʻrgazmalar', href: '/uz/events-and-exhibitions' },
+    {
+      title: 'Aloqa',
+      href: '/uz/contact-us',
+      items: [
+        { title: 'Bosh ofis 1 (Arak)', href: '/uz/contact-us/headoffice1-arak' },
+        { title: 'Bosh ofis 2 (Tehron)', href: '/uz/contact-us/headoffice2-tehran' },
+        { title: 'Zavod', href: '/uz/contact-us/factory' },
+        { title: 'Onlayn buyurtma', href: '/uz/contact-us/online-ordering' },
       ],
     },
   ],
@@ -1023,6 +1545,111 @@ export const COMMON_TEXTS = {
     messageField: 'توضیحات و نیازمندی‌ها',
     submitOrder: 'ارسال سفارش آنلاین',
     orderSuccess: 'سفارش شما با موفقیت ثبت شد. کارشناسان ما به زودی با شما تماس خواهند گرفت.',
+  },
+  'fa-af': {
+    siteTitle: 'شرکت صنایع کیمیاوی اکسیر پویان',
+    siteSubtitle: 'تولیدکننده و صادرکننده حلال‌های استری، هایدروکربن‌ها و گلیکول‌ها برای بازار افغانستان',
+    arakPhone: '33809 (086) 20 خط',
+    tehranPhone: '58754 (021)',
+    email: 'info@exirpouyan.com',
+    headOffice: 'تهران - خیابان شهید بهشتی - نمبر ۲۰۲',
+    factoryAddress: 'کیلومتر ۱۷ سرک فراهان، شهرک صنعتی نمبر ۲ اراک، سرک ارغوان ۳ - کود پستی: 3833151743',
+    downloadCatalog: 'دریافت کاتالوگ تولیدات',
+    downloadDatasheet: 'دریافت برگه مشخصات تخنیکی و ایمنی (MSDS)',
+    orderOnline: 'سفارش آنلاین اموال',
+    quickLinks: 'لینک‌های سریع',
+    contactUs: 'تماس با ما',
+    aboutExir: 'درباره اکسیر پویان',
+    aboutDesc:
+      'شرکت صنایع کیمیاوی اکسیر پویان با بیش از دو دهه تجربه در تولید مواد کیمیاوی عضوی از سال ۱۳۸۳ در اراک فعالیت داشته و یکی از تأمین‌کنندگان اصلی حلال‌های صنعتی و تیل با تحویلی مطمئن به گمرکات هرات، کابل و بلخ می‌باشد.',
+    allRightsReserved: 'تمامی حقوق متعلق به شرکت اکسیر پویان می‌باشد.',
+    readMore: 'معلومات بیشتر',
+    viewAllProducts: 'مشاهده تمام تولیدات',
+    productsTitle: 'تولیدات و اموال اصلی اکسیر پویان',
+    applicationsTitle: 'بخش‌های استفاده تولیدات ما',
+    standardsTitle: 'لابراتوار مرجع آزمایش بر اساس معیارهای ملی و بین‌المللی',
+    honorsTitle: 'تندیس‌ها، تقدیرنامه‌ها و اسناد افتخار',
+    exhibitionsTitle: 'رویدادها و نمایشگاه‌های تجارتی',
+    nameField: 'اسم مکمل',
+    companyField: 'اسم شرکت یا تجارت‌خانه',
+    emailField: 'ایمیل آدرس',
+    phoneField: 'شماره تماس / واتساپ',
+    productField: 'جنس یا محصول درخواستی',
+    packageField: 'نوعیت بسته‌بندی',
+    quantityField: 'مقدار مورد ضرورت (تن)',
+    messageField: 'تفصیلات سفارش، بندر تحویلی (اسلام‌قلعه/تورغندی/کابل) و معلومات بیشتر',
+    submitOrder: 'ارسال سفارش اموال',
+    orderSuccess: 'سفارش شما موفقانه ثبت شد. بخش تجارت خارجی ما بزودی با شما در تماس خواهد شد.',
+  },
+  tg: {
+    siteTitle: 'Ширкати саноати кимиёвии Эксир Пӯён',
+    siteSubtitle: 'Истеҳсолкунандаи ҳалкунандаҳои эфирӣ, карбогидридҳо ва гликолҳо',
+    arakPhone: '+98 (86) 33809 (20 хат)',
+    tehranPhone: '+98 (21) 58754',
+    email: 'info@exirpouyan.com',
+    headOffice: 'Теҳрон, кӯчаи Шаҳид Беҳиштӣ, бинои 202',
+    factoryAddress: 'Километри 17 роҳи Фараҳон, минтақаи саноатии №2, кӯчаи Арғавон 3, Арок, Эрон',
+    downloadCatalog: 'Боргирии каталоги маҳсулот',
+    downloadDatasheet: 'Боргирии шиносномаи бехатарӣ (MSDS)',
+    orderOnline: 'Фармоиши онлайнӣ',
+    quickLinks: 'Истинодҳои зуд',
+    contactUs: 'Тамос бо мо',
+    aboutExir: 'Дар бораи Эксир Пӯён',
+    aboutDesc:
+      'Ширкати Эксир Пӯён бо зиёда аз бист сол таҷрибаи истеҳсоли маводи кимиёвии органикӣ соли 2004 дар минтақаи саноатии №2 шаҳри Арок таъсис ёфта, имрӯз яке аз содиркунандагони пешсафи минтақа ба шумор меравад.',
+    allRightsReserved: 'Ҳамаи ҳуқуқҳо ба ширкати Эксир Пӯён тааллуқ доранд.',
+    readMore: 'Муфассалтар',
+    viewAllProducts: 'Ҳамаи маҳсулот',
+    productsTitle: 'Маҳсулоти асосии Эксир Пӯён',
+    applicationsTitle: 'Соҳаҳои татбиқи маҳсулоти мо',
+    standardsTitle: 'Озмоишгоҳи марҷаъ мутобиқи стандартҳои миллӣ ва байналмилалӣ',
+    honorsTitle: 'Ҷоизаҳо, ифтихорномаҳо ва сертификатҳо',
+    exhibitionsTitle: 'Чорабиниҳо ва намоишгоҳҳо',
+    nameField: 'Ном ва насаб',
+    companyField: 'Номи ширкат / ташкилот',
+    emailField: 'Почтаи электронӣ',
+    phoneField: 'Рақами телефон',
+    productField: 'Маҳсулоти дархостӣ',
+    packageField: 'Навъи бастабандӣ',
+    quantityField: 'Миқдори тахминӣ',
+    messageField: 'Шарҳи дархост ва макони таҳвил',
+    submitOrder: 'Ирсоли фармоиш',
+    orderSuccess: 'Фармоиши шумо бо муваффақият сабт шуд. Мутахассисони мо ба зудӣ бо шумо тамос мегиранд.',
+  },
+  uz: {
+    siteTitle: 'Exir Pouyan kimyo sanoati korxonasi',
+    siteSubtitle: 'Efir erituvchilar, uglevodorodlar va glikollar ishlab chiqaruvchisi',
+    arakPhone: '+98 (86) 33809 (20 liniya)',
+    tehranPhone: '+98 (21) 58754',
+    email: 'info@exirpouyan.com',
+    headOffice: 'Tehron sh., Shahid Beheshti koʻchasi, 202-uy',
+    factoryAddress: 'Farahon yoʻli 17-km, 2-sanoat zonasi, Argʻuvon 3-koʻchasi, Arak, Eron',
+    downloadCatalog: 'Mahsulot katalogini yuklab olish',
+    downloadDatasheet: 'Xavfsizlik pasportini (MSDS) yuklab olish',
+    orderOnline: 'Onlayn buyurtma',
+    quickLinks: 'Tezkor havolalar',
+    contactUs: 'Aloqa',
+    aboutExir: 'Exir Pouyan haqida',
+    aboutDesc:
+      'Organik kimyoviy moddalar ishlab chiqarishda yigirma yildan ortiq tajribaga ega Exir Pouyan kompaniyasi 2004-yilda Arak 2-sonli sanoat zonasida tashkil etilgan boʻlib, Markaziy Osiyo va xalqaro bozorlarga yetakchi yetkazib beruvchi hisoblanadi.',
+    allRightsReserved: 'Barcha huquqlar Exir Pouyan kompaniyasi tomonidan himoyalangan.',
+    readMore: 'Batafsil',
+    viewAllProducts: 'Barcha mahsulotlar',
+    productsTitle: 'Exir Pouyan asosiy mahsulotlari',
+    applicationsTitle: 'Mahsulotlarimizning qoʻllanilish sohalari',
+    standardsTitle: 'Milliy va xalqaro standartlar boʻyicha sinov laboratoriyasi',
+    honorsTitle: 'Mukofotlar va sertifikatlar',
+    exhibitionsTitle: 'Tadbirlar va koʻrgazmalar',
+    nameField: 'F.I.Sh.',
+    companyField: 'Kompaniya / Tashkilot nomi',
+    emailField: 'Elektron pochta',
+    phoneField: 'Telefon raqami',
+    productField: 'Soʻralayotgan mahsulot',
+    packageField: 'Qadoqlash turi',
+    quantityField: 'Taxminiy hajmi',
+    messageField: 'Buyurtma tafsilotlari va yetkazib berish manzili',
+    submitOrder: 'Buyurtmani yuborish',
+    orderSuccess: 'Buyurtmangiz muvaffaqiyatli qabul qilindi. Savdo boʻlimi mutaxassislari tez orada siz bilan bogʻlanadi.',
   },
   en: {
     siteTitle: 'Exir Pouyan Chemical Manufacturing Company',

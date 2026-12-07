@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Language, PRODUCTS_DATA, COMMON_TEXTS } from '@/lib/content';
 import { HOME_CONTENT } from '@/lib/home-data';
+import { safeAssetSrc } from '@/lib/utils';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import DirectionSync from '@/components/DirectionSync';
@@ -15,7 +16,7 @@ interface CategoryPageContentProps {
 export default function CategoryPageContent({ categorySlug, lang }: CategoryPageContentProps) {
   const texts = COMMON_TEXTS[lang] || COMMON_TEXTS.fa;
   const home = HOME_CONTENT[lang] || HOME_CONTENT.fa;
-  const prefix = lang === 'fa' ? '' : `/${lang}`;
+  const prefix = `/${lang}`;
   const isRtl = home.dir === 'rtl';
   const Chevron = isRtl ? ChevronLeft : ChevronRight;
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
@@ -82,7 +83,7 @@ export default function CategoryPageContent({ categorySlug, lang }: CategoryPage
                 <div>
                   <div className="aspect-square relative bg-black/40 overflow-hidden flex items-center justify-center p-6">
                     <img
-                      src={p.image}
+                      src={safeAssetSrc(p.image)}
                       alt={pt.title}
                       className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />

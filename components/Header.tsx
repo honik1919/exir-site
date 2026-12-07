@@ -8,12 +8,24 @@ import {
   SITE_LANGUAGES,
   COMMON_TEXTS,
 } from '@/lib/content';
+import { savePreferredLocale } from '@/lib/geo-routing';
 import { Menu, X, ChevronDown, Phone, Mail, Globe } from 'lucide-react';
 
 interface HeaderProps {
   lang: Language;
   isHome?: boolean;
 }
+
+const CITY_LABELS: Record<Language, { arak: string; tehran: string }> = {
+  fa: { arak: 'اراک:', tehran: 'تهران:' },
+  'fa-af': { arak: 'اراک:', tehran: 'تهران:' },
+  tg: { arak: 'Арак:', tehran: 'Теҳрон:' },
+  uz: { arak: 'Arak:', tehran: 'Tehron:' },
+  en: { arak: 'Arak:', tehran: 'Tehran:' },
+  tr: { arak: 'Arak:', tehran: 'Tahran:' },
+  ru: { arak: 'Арак:', tehran: 'Тегеран:' },
+  ar: { arak: 'أراك:', tehran: 'طهران:' },
+};
 
 export default function Header({ lang, isHome = false }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
@@ -22,6 +34,7 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
 
   const texts = COMMON_TEXTS[lang] || COMMON_TEXTS.fa;
+  const cities = CITY_LABELS[lang] || CITY_LABELS.fa;
   const menuItems = NAVIGATION_MENUS[lang] || NAVIGATION_MENUS.fa;
   const currentLangObj = SITE_LANGUAGES.find((l) => l.code === lang) || SITE_LANGUAGES[0];
 
@@ -44,12 +57,9 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
     setOpenSubmenu((prev) => (prev === title ? null : title));
   };
 
-  const getLanguageHref = (targetLang: Language) => {
-    if (targetLang === 'fa') return '/';
-    return `/${targetLang}`;
-  };
+  const getLanguageHref = (targetLang: Language) => `/${targetLang}/`;
 
-  const isRtl = lang === 'fa' || lang === 'ar';
+  const isRtl = lang === 'fa' || lang === 'fa-af' || lang === 'ar';
 
   return (
     <>
@@ -64,18 +74,14 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-[#fab207]" />
-              <span className="text-gray-400">
-                {lang === 'fa' ? 'اراک:' : lang === 'ar' ? 'أراك:' : lang === 'ru' ? 'Арак:' : 'Arak:'}
-              </span>
+              <span className="text-gray-400">{cities.arak}</span>
               <a href="tel:+988633809" className="hover:text-[#fab207]" dir="ltr">
                 {texts.arakPhone}
               </a>
             </span>
             <span className="flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-[#fab207]" />
-              <span className="text-gray-400">
-                {lang === 'fa' ? 'تهران:' : lang === 'ar' ? 'طهران:' : lang === 'tr' ? 'Tahran:' : lang === 'ru' ? 'Тегеран:' : 'Tehran:'}
-              </span>
+              <span className="text-gray-400">{cities.tehran}</span>
               <a href="tel:+982158754" className="hover:text-[#fab207]" dir="ltr">
                 {texts.tehranPhone}
               </a>
@@ -108,14 +114,17 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
 
             {langDropdownOpen && (
               <div
-                className="absolute top-full end-0 mt-1 w-36 bg-[#1c1c1c] border border-[#fab207]/30 shadow-2xl rounded py-1 z-50"
+                className="absolute top-full end-0 mt-1 w-48 bg-[#1c1c1c] border border-[#fab207]/30 shadow-2xl rounded py-1 z-50"
                 onMouseLeave={() => setLangDropdownOpen(false)}
               >
                 {SITE_LANGUAGES.map((l) => (
                   <Link
                     key={l.code}
                     href={getLanguageHref(l.code)}
-                    onClick={() => setLangDropdownOpen(false)}
+                    onClick={() => {
+                      savePreferredLocale(l.code);
+                      setLangDropdownOpen(false);
+                    }}
                     className={`flex items-center gap-2.5 px-3 py-1.5 text-xs hover:bg-[#fab207]/15 hover:text-[#fab207] transition-colors ${
                       l.code === lang ? 'text-[#fab207] font-bold bg-white/5' : 'text-gray-300'
                     }`}
@@ -123,9 +132,9 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
                     <img
                       src={l.flag}
                       alt={l.label}
-                      className="w-4 h-3 object-cover rounded-sm"
+                      className="w-4 h-3 object-cover rounded-sm shrink-0"
                     />
-                    <span>{l.label}</span>
+                    <span className="truncate">{l.label}</span>
                   </Link>
                 ))}
               </div>
@@ -138,7 +147,7 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         {/* Brand Logo */}
         <Link
-          href={lang === 'fa' ? '/' : `/${lang}`}
+          href={`/${lang}/`}
           className="flex items-center gap-3 shrink-0"
         >
           <img
@@ -193,10 +202,10 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
         </nav>
 
         {/* Action Button & Mobile Hamburger */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <Link
-            href={lang === 'fa' ? '/contact-us/online-ordering' : `/${lang}/contact-us/online-ordering`}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#18191b] bg-[#fab207] hover:bg-white rounded transition-all duration-300 shadow-md hover:shadow-lg"
+            href={`/${lang}/contact-us/online-ordering`}
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#18191b] bg-[#fab207] hover:bg-white rounded transition-all duration-300 shadow-md hover:shadow-lg whitespace-nowrap shrink-0"
           >
             {texts.orderOnline}
           </Link>
@@ -231,12 +240,15 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
               <Globe className="w-4 h-4 text-[#fab207]" />
               <span>Language / زبان:</span>
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {SITE_LANGUAGES.map((l) => (
                 <Link
                   key={l.code}
                   href={getLanguageHref(l.code)}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => {
+                    savePreferredLocale(l.code);
+                    setMobileMenuOpen(false);
+                  }}
                   className={`flex items-center gap-2 p-2 rounded text-xs border ${
                     l.code === lang
                       ? 'border-[#fab207] bg-[#fab207]/10 text-[#fab207] font-bold'
@@ -246,9 +258,9 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
                   <img
                     src={l.flag}
                     alt={l.label}
-                    className="w-4 h-3 object-cover rounded-xs"
+                    className="w-4 h-3 object-cover rounded-xs shrink-0"
                   />
-                  <span>{l.label}</span>
+                  <span className="truncate">{l.label}</span>
                 </Link>
               ))}
             </div>
@@ -326,7 +338,7 @@ export default function Header({ lang, isHome = false }: HeaderProps) {
               <span>{texts.email}</span>
             </div>
             <Link
-              href={lang === 'fa' ? '/contact-us/online-ordering' : `/${lang}/contact-us/online-ordering`}
+              href={`/${lang}/contact-us/online-ordering`}
               onClick={() => setMobileMenuOpen(false)}
               className="mt-2 text-center py-2.5 px-4 rounded bg-[#fab207] text-[#18191b] font-bold text-sm"
             >

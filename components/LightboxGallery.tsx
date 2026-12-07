@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { safeAssetSrc } from '@/lib/utils';
 
 export interface GalleryItem {
   src: string;
@@ -55,7 +56,7 @@ export default function LightboxGallery({ items }: LightboxGalleryProps) {
             className="text-start group relative cursor-pointer overflow-hidden rounded bg-[#1c1c1c] border border-white/5 aspect-4/3 transition-all duration-300 hover:border-[#fab207]/60 hover:shadow-2xl hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#fab207]"
           >
             <img
-              src={item.src}
+              src={safeAssetSrc(item.src)}
               alt={item.title}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               loading="lazy"
@@ -116,7 +117,7 @@ export default function LightboxGallery({ items }: LightboxGalleryProps) {
           {/* Main Active Image & Caption */}
           <div className="max-w-5xl max-h-[85vh] flex flex-col items-center">
             <img
-              src={items[activeIndex].src}
+              src={safeAssetSrc(items[activeIndex].src)}
               alt={items[activeIndex].title}
               className="max-w-full max-h-[75vh] object-contain rounded shadow-2xl border border-white/10"
             />

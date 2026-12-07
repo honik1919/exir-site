@@ -42,7 +42,7 @@ export interface OrderProcessResult {
 }
 
 const ALLOWED_PACKAGE_TYPES = new Set(['Bulk', 'IBC', 'Drum']);
-const ALLOWED_LANGS = new Set(['fa', 'en', 'tr', 'ru', 'ar']);
+const ALLOWED_LANGS = new Set(['fa', 'fa-af', 'tg', 'uz', 'en', 'tr', 'ru', 'ar']);
 
 /**
  * Strips HTML tags, angle brackets, and non-printable control characters,

@@ -1,5 +1,6 @@
 /**
- * Generates public/robots.txt and public/_headers based on NEXT_PUBLIC_ALLOW_CRAWLING.
+ * Generates public/robots.txt and public/_headers based on NEXT_PUBLIC_ALLOW_CRAWLING
+ * and NEXT_PUBLIC_SITE_DOMAIN ("exirpouyan.com" | "exirpouyan.ir").
  * Ensures staging deployments never get indexed by search engines while production allows full crawling.
  */
 import fs from 'node:fs';
@@ -11,6 +12,9 @@ const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
 const allowCrawling = process.env.NEXT_PUBLIC_ALLOW_CRAWLING === 'true';
+const rawDomain = (process.env.NEXT_PUBLIC_SITE_DOMAIN || 'exirpouyan.com').trim().toLowerCase();
+const siteDomain = rawDomain === 'exirpouyan.ir' || rawDomain.endsWith('.ir') ? 'exirpouyan.ir' : 'exirpouyan.com';
+const siteOrigin = `https://${siteDomain}`;
 
 fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 
@@ -18,7 +22,8 @@ const robotsContent = allowCrawling
   ? `User-agent: *
 Allow: /
 
-Sitemap: https://exirpouyan.com/sitemap.xml
+Host: ${siteDomain}
+Sitemap: ${siteOrigin}/sitemap.xml
 `
   : `User-agent: *
 Disallow: /
@@ -45,5 +50,5 @@ fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), robotsContent, 'utf-8');
 fs.writeFileSync(path.join(PUBLIC_DIR, '_headers'), headersContent, 'utf-8');
 
 console.log(
-  `[SEO] Generated robots.txt and _headers (ALLOW_CRAWLING=${allowCrawling})`
+  `[SEO] Generated robots.txt and _headers (DOMAIN=${siteDomain}, ALLOW_CRAWLING=${allowCrawling})`
 );
