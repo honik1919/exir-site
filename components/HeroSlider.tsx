@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { motion } from 'motion/react';
 
 export interface HeroSliderProps {
   lang?: 'fa' | 'en' | 'tr' | 'ru' | 'ar';
@@ -38,33 +39,36 @@ const SLIDER_TEXTS = {
   ar: {
     subtitle: 'تشغيل سنوي لأكثر من 200000 طن من التقطير والإنتاج',
     title: 'الهيدروكربونات الثقيلة والخفيفة',
-    labText: 'مختبر مرجعي لإجراء الاختبارات وفقاً للمعايیر الوطنية والدولية',
+    labText: 'مختبر مرجعي لإجراء الاختبارات وفقاً للمعايير الوطنية والدولية',
     prevLabel: 'الشريحة السابقة',
     nextLabel: 'الشريحة التالية',
   },
 };
 
 const SLIDES = [
-  { id: 1, image: '/slider-assets/slide1.jpg', hasText: true, type: 'hero' },
-  { id: 2, image: '/slider-assets/slide2.jpg', hasText: false, type: 'image' },
-  { id: 3, image: '/slider-assets/slide3.jpg', hasText: true, type: 'lab' },
-  { id: 4, image: '/slider-assets/slide4.jpg', hasText: false, type: 'image' },
-  { id: 5, image: '/slider-assets/slide5.png', hasText: false, type: 'image' },
-  { id: 6, image: '/slider-assets/slide6.jpg', hasText: true, type: 'hero' },
+  { id: 1, image: '/slider-assets/slide1.jpg', type: 'hero' as const },
+  { id: 2, image: '/slider-assets/slide2.jpg', type: 'image' as const },
+  { id: 3, image: '/slider-assets/slide3.jpg', type: 'lab' as const },
+  { id: 4, image: '/slider-assets/slide4.jpg', type: 'image' as const },
+  { id: 5, image: '/slider-assets/slide5.png', type: 'image' as const },
+  { id: 6, image: '/slider-assets/slide6.jpg', type: 'hero' as const },
 ];
+
+const REV_EASE: [number, number, number, number] = [0.645, 0.045, 0.355, 1];
+const PARALLAX_EASE: [number, number, number, number] = [0.215, 0.61, 0.355, 1];
 
 export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [animKey, setAnimKey] = useState(0);
+  const [animCycle, setAnimCycle] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const sliderRef = useRef<HTMLDivElement>(null);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const texts = SLIDER_TEXTS[lang] || SLIDER_TEXTS.fa;
 
   const changeSlide = useCallback((dir: number) => {
     setCurrentIdx((prev) => (prev + dir + SLIDES.length) % SLIDES.length);
-    setAnimKey((prev) => prev + 1);
+    setAnimCycle((prev) => prev + 1);
   }, []);
 
   const resetTimer = useCallback(() => {
@@ -79,14 +83,17 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [resetTimer, currentIdx]);
+  }, [resetTimer]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!sliderRef.current) return;
     const rect = sliderRef.current.getBoundingClientRect();
     const xNorm = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const yNorm = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    setParallax({ x: xNorm, y: yNorm });
+    setParallax({
+      x: Math.max(-1, Math.min(1, xNorm)),
+      y: Math.max(-1, Math.min(1, yNorm)),
+    });
   };
 
   const handleMouseLeave = () => {
@@ -97,37 +104,13 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
     <div
       ref={sliderRef}
       id="exir-hero-slider"
+      data-active-slide={currentIdx + 1}
       className="exir-slider-container relative w-full h-screen min-h-[620px] bg-[#1c1c1c] overflow-hidden select-none"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       <style jsx>{`
-        .exir-slide {
-          position: absolute;
-          inset: 0;
-          opacity: 0;
-          visibility: hidden;
-          transition: opacity 1s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 1s ease;
-          z-index: 1;
-          pointer-events: none;
-        }
-
-        .exir-slide.active {
-          opacity: 1;
-          visibility: visible;
-          z-index: 2;
-          pointer-events: auto;
-        }
-
-        .exir-slide-bg {
-          position: absolute;
-          inset: 0;
-          background-size: cover;
-          background-position: center center;
-          transform: scale(1);
-        }
-
-        .exir-slide-bg::after {
+        .exir-slide-bg-vignette::after {
           content: '';
           position: absolute;
           inset: 0;
@@ -140,23 +123,10 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           pointer-events: none;
         }
 
-        .exir-slide.active .exir-slide-bg {
-          animation: exirKenBurns 14s linear forwards;
-        }
-
-        @keyframes exirKenBurns {
-          0% {
-            transform: scale(1);
-          }
-          100% {
-            transform: scale(1.13);
-          }
-        }
-
         .exir-layers-box {
           position: absolute;
           top: 50%;
-          left: clamp(320px, calc(50% - 356px), 46%);
+          left: calc(50% - 356px);
           transform: translate(-50%, -50%);
           display: flex;
           flex-direction: column;
@@ -166,17 +136,10 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           z-index: 10;
         }
 
-        .exir-parallax-item {
-          transition: transform 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
-          will-change: transform;
-          max-width: 100%;
-        }
-
         .exir-layer-logo {
           width: 410px;
           max-width: 85vw;
           height: auto;
-          opacity: 0;
           margin-bottom: 6px;
           pointer-events: none;
           display: block;
@@ -184,7 +147,7 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
         }
 
         .exir-layer-sub {
-          background: rgba(0, 0, 0, 0.58);
+          background: rgba(0, 0, 0, 0.55);
           color: #ffffff;
           font-size: 20px;
           font-weight: 400;
@@ -194,12 +157,10 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           text-align: center;
           max-width: 100%;
           border-radius: 2px;
-          opacity: 0;
-          transform: translateX(-50px);
         }
 
         .exir-layer-title {
-          background: rgba(0, 0, 0, 0.62);
+          background: rgba(0, 0, 0, 0.6);
           color: #ffffff;
           font-size: 30px;
           font-weight: 400;
@@ -209,8 +170,6 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           text-align: center;
           max-width: 100%;
           border-radius: 2px;
-          opacity: 0;
-          transform: translateX(-50px);
         }
 
         .exir-layer-lab-wrap {
@@ -229,44 +188,7 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
           line-height: 1.5;
           padding: 18px 28px;
           text-align: center;
-          opacity: 0;
           border-radius: 2px;
-        }
-
-        .exir-slide.active .exir-layer-logo {
-          animation: exirFadeIn 0.59s cubic-bezier(0.645, 0.045, 0.355, 1) 2.14s forwards;
-        }
-
-        .exir-slide.active .exir-layer-sub {
-          animation: exirSlideIn 1s cubic-bezier(0.645, 0.045, 0.355, 1) 2.63s forwards;
-        }
-
-        .exir-slide.active .exir-layer-title {
-          animation: exirSlideIn 1s cubic-bezier(0.645, 0.045, 0.355, 1) 3.60s forwards;
-        }
-
-        .exir-slide.active .exir-layer-lab {
-          animation: exirFadeIn 1s ease 1.5s forwards;
-        }
-
-        @keyframes exirFadeIn {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-
-        @keyframes exirSlideIn {
-          from {
-            opacity: 0;
-            transform: translateX(-50px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
         }
 
         .exir-arrow {
@@ -338,103 +260,159 @@ export default function HeroSlider({ lang = 'fa' }: HeroSliderProps) {
         }
       `}</style>
 
-      {/* Render 6 Slides */}
+      {/* Render 6 Slides with Motion Cross-fade & Ken Burns */}
       {SLIDES.map((slide, idx) => {
         const isActive = idx === currentIdx;
+        const cycleKey = isActive ? `active-${slide.id}-${animCycle}` : `idle-${slide.id}`;
 
         return (
-          <div
-            key={`${slide.id}-${idx === currentIdx ? animKey : 'idle'}`}
-            className={`exir-slide ${isActive ? 'active' : ''}`}
+          <motion.div
+            key={slide.id}
+            initial={false}
+            animate={{ opacity: isActive ? 1 : 0 }}
+            transition={{ duration: 1.0, ease: REV_EASE }}
+            style={{
+              zIndex: isActive ? 2 : 1,
+              pointerEvents: isActive ? 'auto' : 'none',
+            }}
+            className="absolute inset-0"
             aria-hidden={!isActive}
           >
-            {/* Background image with Ken Burns */}
-            <div
-              className="exir-slide-bg"
+            {/* Ken Burns Background Image (1.0 -> 1.13 over 14s linear; reset immediately on exit) */}
+            <motion.div
+              key={cycleKey}
+              className="exir-slide-bg-vignette absolute inset-0 bg-cover bg-center will-change-transform"
               style={{ backgroundImage: `url('${slide.image}')` }}
+              initial={{ scale: 1.0 }}
+              animate={{ scale: isActive ? 1.13 : 1.0 }}
+              transition={
+                isActive
+                  ? { duration: 14.0, ease: 'linear' }
+                  : { duration: 0 }
+              }
             />
 
-            {/* Slide 1 & 6: Staggered Layers (Logo, Subtitle, Main Title) */}
-            {slide.type === 'hero' && (
-              <div className="exir-layers-box">
-                <div
-                  className="exir-parallax-item"
-                  style={{
-                    transform: `translate3d(${(parallax.x * 24).toFixed(1)}px, ${(parallax.y * 24).toFixed(1)}px, 0)`,
+            {/* Slide 1 & 6: Staggered Layers + Multi-Depth Mouse Parallax */}
+            {slide.type === 'hero' && isActive && (
+              <div key={`layers-${slide.id}-${animCycle}`} className="exir-layers-box">
+                {/* Logo: Delay 2.14s, Duration 0.59s, Parallax 24px */}
+                <motion.div
+                  className="max-w-full will-change-transform"
+                  animate={{
+                    x: parallax.x * 24,
+                    y: parallax.y * 24,
                   }}
+                  transition={{ duration: 0.4, ease: PARALLAX_EASE }}
                 >
-                  <img
-                    src="/slider-assets/logo.png"
-                    alt="Exir Pouyan Chemical Co."
-                    className="exir-layer-logo"
-                  />
-                </div>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ delay: 2.14, duration: 0.59, ease: REV_EASE }}
+                  >
+                    <img
+                      src="/slider-assets/logo.png"
+                      alt="Exir Pouyan Chemical Co."
+                      className="exir-layer-logo"
+                    />
+                  </motion.div>
+                </motion.div>
 
-                <div
-                  className="exir-parallax-item"
-                  style={{
-                    transform: `translate3d(${(parallax.x * 16).toFixed(1)}px, ${(parallax.y * 16).toFixed(1)}px, 0)`,
+                {/* Subtitle Box: Delay 2.63s, Duration 1.00s, Parallax 16px */}
+                <motion.div
+                  className="max-w-full will-change-transform"
+                  animate={{
+                    x: parallax.x * 16,
+                    y: parallax.y * 16,
                   }}
+                  transition={{ duration: 0.4, ease: PARALLAX_EASE }}
                 >
-                  <div className="exir-layer-sub">{texts.subtitle}</div>
-                </div>
+                  <motion.div
+                    initial={{ opacity: 0, x: -50 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 2.63, duration: 1.0, ease: REV_EASE }}
+                    className="exir-layer-sub"
+                  >
+                    {texts.subtitle}
+                  </motion.div>
+                </motion.div>
 
-                <div
-                  className="exir-parallax-item"
-                  style={{
-                    transform: `translate3d(${(parallax.x * 12).toFixed(1)}px, ${(parallax.y * 12).toFixed(1)}px, 0)`,
+                {/* Main Title Box: Delay 3.60s, Duration 1.00s, Parallax 12px */}
+                <motion.div
+                  className="max-w-full will-change-transform"
+                  animate={{
+                    x: parallax.x * 12,
+                    y: parallax.y * 12,
                   }}
+                  transition={{ duration: 0.4, ease: PARALLAX_EASE }}
                 >
-                  <h1 className="exir-layer-title">{texts.title}</h1>
-                </div>
+                  <motion.h1
+                    initial={{ opacity: 0, x: -50 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 3.6, duration: 1.0, ease: REV_EASE }}
+                    className="exir-layer-title"
+                  >
+                    {texts.title}
+                  </motion.h1>
+                </motion.div>
               </div>
             )}
 
-            {/* Slide 3: Centered Laboratory Box */}
-            {slide.type === 'lab' && (
-              <div className="exir-layer-lab-wrap">
-                <div
-                  className="exir-parallax-item"
-                  style={{
-                    transform: `translate3d(${(parallax.x * 18).toFixed(1)}px, ${(parallax.y * 18).toFixed(1)}px, 0)`,
+            {/* Slide 3: Centered Laboratory Text Box (Delay 1.5s, Duration 1.0s) */}
+            {slide.type === 'lab' && isActive && (
+              <div key={`lab-${slide.id}-${animCycle}`} className="exir-layer-lab-wrap">
+                <motion.div
+                  className="will-change-transform"
+                  animate={{
+                    x: parallax.x * 18,
+                    y: parallax.y * 18,
                   }}
+                  transition={{ duration: 0.4, ease: PARALLAX_EASE }}
                 >
-                  <div className="exir-layer-lab">{texts.labText}</div>
-                </div>
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.5, duration: 1.0, ease: 'easeOut' }}
+                    className="exir-layer-lab"
+                  >
+                    {texts.labText}
+                  </motion.div>
+                </motion.div>
               </div>
             )}
-          </div>
+          </motion.div>
         );
       })}
 
-      {/* Navigation Arrows: Left and Right (Unflipped by RTL) */}
-      <button
-        type="button"
-        className="exir-arrow exir-arrow-left"
-        onClick={() => {
-          changeSlide(-1);
-          resetTimer();
-        }}
-        aria-label={texts.prevLabel}
-      >
-        <svg viewBox="0 0 24 24">
-          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
-        </svg>
-      </button>
+      {/* Navigation Arrows: Geometric Left/Right SVGs never flipped in RTL */}
+      <div dir="ltr">
+        <button
+          type="button"
+          className="exir-arrow exir-arrow-left"
+          onClick={() => {
+            changeSlide(-1);
+            resetTimer();
+          }}
+          aria-label={texts.prevLabel}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+          </svg>
+        </button>
 
-      <button
-        type="button"
-        className="exir-arrow exir-arrow-right"
-        onClick={() => {
-          changeSlide(1);
-          resetTimer();
-        }}
-        aria-label={texts.nextLabel}
-      >
-        <svg viewBox="0 0 24 24">
-          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-        </svg>
-      </button>
+        <button
+          type="button"
+          className="exir-arrow exir-arrow-right"
+          onClick={() => {
+            changeSlide(1);
+            resetTimer();
+          }}
+          aria-label={texts.nextLabel}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }
